@@ -1,0 +1,647 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>general definition</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body,
+        textarea,
+        td {
+            font-size: 12px
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        div > p,
+        div > table{
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 3em;
+            margin-left: 10px;
+        }
+        
+        #important h4 {
+            margin-top: 1em;
+        }
+        
+        iframe {
+            padding: 0px;
+            width: 100%;
+            border: none;
+        }
+        
+        td.iframe {
+            padding: 0px !important;
+        }
+        
+        iframe[src="dst.html"] {
+            border-top: solid 1px #c0c0c0 !important;
+        }
+        
+        .template {
+            width: 1000px
+        }
+        
+        h3 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h3:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        ul.link li,
+        ul.index li {
+            display: inline-block;
+            font-size: 12px;
+        }
+        
+        ul.link,
+        ul.index {
+            font-size: 0px;
+            margin-left: -20px;
+        }
+        
+        ul.link li:nth-of-type(n+2) {
+            margin-right: 10px;
+        }
+        
+        ul.index li {
+            margin: 0px 10px 10px 0px;
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 3px;
+        }
+        
+        div#important {
+            margin-left: 30px;
+            padding: 0px 10px;
+            background: #F5F5F5;
+            display: inline-block;
+        }
+        
+        .caution {
+            padding-left: 1em;
+            text-indent: -1em;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Other general definitions</h2>
+    <div id="content">
+        <p>This is a different definition from the definition of an image. It is defined as having some kind of function, such as numbers, letters, graphics or buttons.<br>As with image definitions, you can use as many as you like.</p>
+        <ul class="index">
+            <li><a href="hanyou.html#src_number">#SRC_NUMBER</a></li>
+            <li><a href="hanyou.html#src_slider">#SRC_SLIDER</a></li>
+            <li><a href="hanyou.html#src_bargraph">#SRC_BARGRAPH</a></li>
+            <li><a href="hanyou.html#src_button">#SRC_BUTTON</a></li>
+            <li><a href="hanyou.html#src_onmouse">#SRC_ONMOUSE</a></li>
+            <li><a href="hanyou.html#src_text">#SRC_TEXT</a></li>
+        </ul>
+        <h3><a name="src_number">#SRC_NUMBER</a></h3>
+        <p>Numerical definition. See results, dates, etc.</p>
+        <p><img alt="src_number.png" src="src_number.png" border="0" height="33" width="897"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0" height="570">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">（NULL）</td>
+                    <td colspan="2" valign="top">Same as #IMAGE. In the definition of NUMBER, entering a value other than 0 has no meaning.</td>
+                    <td class="iframe" rowspan="9">
+                        <iframe noresize="" src="number.html" name="num" height="100%"></iframe>
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">gr</td>
+                    <td colspan="2" valign="top">
+                        <p>Since the file number.png is used, it is equal to 1 here.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">xywh</td>
+                    <td valign="top">
+                        <p>Same as IMAGE, but in the NUMBER definition specify “the coordinates of the entire number that will be used.”<br>Specify the range shown in the red box in the image on the right, divide it into div elements and use.<br>Therefore, it is necessary to keep the width of each number the same.</p>
+                        <p>*It is not possible to specify character spacing in CSV format, so add spaces when creating the image if necessary.</p>
+                    </td>
+                    <td align="center" valign="top"><img alt="number_xywh.png" src="number_xywh.png" border="0" height="56" width="165"></td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">divx_ div_y</td>
+                    <td colspan="2" valign="top">
+                        <p>The value of SRC_NUMBER multiplied by div_x and div_y must be one of the following:</p>
+                        <p>Multiples of 10: a set of characters from 0 to 9.<br>Multiples of 11: set of characters 0–9 and back 0.<br>Multiples of 24: a set of characters from 0 to 9 plus 0 and the + sign, and 0 to 9 if the value is negative, plus 0 and the - sign.</p>
+                        <p>"Zero" here refers to the 0 used to fill digits when the number of digits displayed is less than the specified number of digits.<br>In the example I made it semi-transparent to make it easier to understand, but it doesn't have to be transparent.<br>There is no particular problem even if you do not prepare the images after dividing into 11 parts.<br>
+                            <img alt="urazero.png" src="urazero.png" border="0" height="18" width="124"></p>
+                        <p>If you don't use tails of 0 in 11 divisions, it would be faster to divide them by 10 first.<br>If you want to access the value on the negative side and don't want to display the tail 0, use a method that divides the data into 24 parts and makes only the tail 0 transparent.</p>
+                        <p>*If the reverse side is numbered 0, depending on the alignment, it may not be possible to obtain an accurate value.</p>
+                        <p class="caution">* "Multiple ○" means div split animation can be used.<br>Also, according to the specifications, if it is divided by values ​​that are evenly divisible by any two of 10, 11, or 24, the 10-digit animation will take precedence.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">cycle</td>
+                    <td colspan="2" valign="top">Enter only for the numeric definition of the div split animation. Dropped from 0.<br>As with the IMAGE definition, specify the animation period.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">timer</td>
+                    <td colspan="2" valign="top">
+                        <p>Specify the start timer for the div split animation (loop value). For available timer values, see the timer.txt file in the documentation associated with the skin.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">num</td>
+                    <td colspan="2" valign="top">
+                        <p>Indicate which numeric data should be referenced in this numeric definition. See table to the right for available numeric values.</p>
+                        <p>*Of course, it will be difficult if you make a mistake.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">align</td>
+                    <td colspan="2" valign="top">
+                        <p>Placement specification for numerical determination.</p>
+                        <p>0: right align<br>1: left align<br>2: Center</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">keta</td>
+                    <td colspan="2" valign="top">
+                        <p>Specify the number of digits to display. If there are few chums, they may not display correctly, so<br>It's best to set "the maximum value that can be displayed by this definition."</p>
+                        <p>The documentation associated with the skin states that "chum is the number of digits, including the +- symbols"<br>The correct specification is "number of digits, not including the +- sign."</p>
+                        <p>In other words, if you use a 24-part NUMBER definition, you will need 5 digits of width to display the keta4 number.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The #DST_NUMBER value specifies the size of a single digit, and the number is displayed according to the alignment and chum from the DST_xy coordinates.</p>
+        <div id="important">
+            <h4>Definition of NUMBER: alignment and DST_xy coordinates</h4>
+            <p>When the alignment 0 to 2 of the NUMBER keta8 definition is located at the same DST_x coordinate with and without the 0 on the back, the display will be as shown below.<br>*Solid green line is the DST_x coordinate, dotted black line is an auxiliary line to confirm the coordinates.</p>
+            <p><img alt="number_align.gif" src="number_align.gif" border="0" height="174" width="253"></p>
+            <p>For the DST coordinate of a NUMBER definition, the w value of the entire definition is first calculated by multiplying the DST_w value by the number of kets, then the alignment is adjusted using the number of significant digits, and 0 is added at the end.<br>Currently, when using align1/2, the tail 0 appears to the right of the value for some reason, so not only is it inefficient, but the value will be incorrect.</p>
+            <p>Also, since the coded width is only taken when divided by 24, the calculated coordinates will be (ket value + 1) x DST_w value.<br>Please note that the characteristics are slightly different from other definitions.</p>
+        </div>
+        <p>
+            <br>
+        </p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="specification.html#dynamic_option">A function where the reference value differs only under certain conditions</a></li>
+            <li><a title="NUMBERdefinition ofalign2（centered）Special precautions" href="bug.html#number_align2">Notes regarding align2 (center alignment) in the NUMBER definition.</a></li>
+            <li><a title="NUMBERdefinition ofketaandalignSpecial references in combination with" href="application.html#number_align">Special reference to the combination of ket and alignment in the NUMBER definition</a></li>
+            <li><a title="NUMBERBar graph with definition" href="application.html#number2bargraph">Histogram using NUMBER definition</a></li>
+            <li><a title="At the time of full conversionMAXCOMBOFull control branching by differential detection" href="application.html#max_combo">Full conversion branching by detecting the MAXCOMBO difference after the full conversion is complete.</a></li>
+        </ul>
+        <h4>NUMBER definition template</h4>
+        <p>separated by commas<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="number_txt">//Definition of SRC,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,num,align,keta
+#SRC_NUMBER,0,0,0,0,0,0,1,1,0,0,0,0,0
+//Defining daylight saving time,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NUMBER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NUMBER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab-delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="number_csv">//Definition of SRC (NULL) gr x y w h div_x div_y loop timer num align kata
+#SRC_NUMBER 0 0 0 0 0 0 1 1 0 0 0 0 0
+//Defining daylight saving time (NULL) time x y w h acc a r g b blending filter angle central loop timer op1 op2 op3
+#DST_NUMBER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NUMBER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+        </p>
+        <h3><a name="src_slider">#SRC_SLIDER</a></h3>
+        <p>Slider to change parameters. You can freely change the value by clicking and selecting.</p>
+        <p><img alt="src_slider.png" src="src_slider.png" border="0" height="33" width="961"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0" height="452">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">（NULL）</td>
+                    <td valign="top">Same as #IMAGE. In a SLIDER definition, entering a value other than 0 has no meaning.</td>
+                    <td class="iframe" rowspan="10">
+                        <iframe noresize="" src="slider.html" name="slider" height="100%"></iframe>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">gr</td>
+                    <td valign="top">
+                        <p>Here we use 2 because we are using slider.png.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">xywh</td>
+                    <td valign="top">
+                        <p>Select the part that will move like a slider. Be careful, this is not a slider frame.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">divx_ div_y</td>
+                    <td valign="top">
+                        <p>As with the IMAGE definition, only specify this if you want to animate it. If omitted, both are 1.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">cycle</td>
+                    <td valign="top">Enter only to define div split animation. Dropped from 0.<br>As with the IMAGE definition, specify the animation period.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">timer</td>
+                    <td valign="top">
+                        <p>Specify the start timer for the div split animation (loop value). For available timer values, see the timer.txt file in the documentation associated with the skin.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">muki</td>
+                    <td valign="top">
+                        <p>Determines the direction of movement of the slider.</p>
+                        <p>0: top<br>1: True<br>2: Bottom<br>3: Left</p>
+                        <p>*When changing over time, this is the direction from the starting point, and when changing the value, this is the direction from the minimum value to the maximum.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">range</td>
+                    <td valign="top">
+                        <p>Specify the range of movement of the slider.<br>If the maximum value to be changed is determined, it will be more accurate to ensure that the dimensions match as closely as possible.</p>
+                        <p>*When I wrote this, I realized that the volume control has "101 steps" from 0 to 100... It doesn't move smoothly...</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">type</td>
+                    <td valign="top">
+                        <p>Specify the slider type. For available values, see the table on the right.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">disable</td>
+                    <td valign="top">
+                        <p>Indicates whether the value can be changed using the mouse.</p>
+                        <p>0: Can be changed<br>1: Cannot be changed</p>
+                        <p>*Only for those whose values ​​can be changed.<br>*If omitted, it will be considered 0.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The xy coordinates of #DST_SLIDER define the starting point or coordinates with a minimum value.<br>Set DST_wh to the same value as SRC if scaling is not performed. (The width of the slider movement is determined on the SRC side, so it is not necessary on the DST side)<br>The rest are the same as #DST_IMAGE.</p>
+        <h4>SLIDER Definition Template</h4>
+        <p>separated by commas<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="slider_txt">//Definition of SRC,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,muki,range,type
+#SRC_SLIDER,0,0,0,0,0,0,1,1,0,0,0,0,0
+//Defining daylight saving time,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_SLIDER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_SLIDER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab-delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="slider_csv">//Definition of SRC (NULL) gr x y w h div_x div_y loop timer range type muki
+#SRC_SLIDER 0 0 0 0 0 0 1 1 0 0 0 0 0
+//Defining daylight saving time (NULL) time x y w h acc a r g b blending filter angle central loop timer op1 op2 op3
+#DST_SLIDER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_SLIDER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea></p>
+        <h3><a name="src_bargraph">#SRC_BARGRAPH</a></h3>
+        <p>For drawing histograms. Please use it for grade-related visualizations.</p>
+        <p><img alt="src_bargraph.png" src="src_bargraph.png" border="0" height="33" width="833"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0" height="295">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">（NULL）</td>
+                    <td valign="top">Same as #IMAGE. In the BAGRAPH definition, entering a value other than 0 has no meaning.</td>
+                    <td class="iframe" rowspan="8">
+                        <iframe noresize="" src="bargraph.html" name="bargraph" height="100%"></iframe>
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">gr</td>
+                    <td valign="top">
+                        <p>3 is here because bargraph.png is used.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">xywh</td>
+                    <td valign="top">
+                        <p>Specify the image when the graph is 100%.<br>Since this is a histogram, it will almost certainly be scaled down, so if you add a box like in the sample, some values ​​won't show up properly.<br>If you really need a border, it's safer to make the black graph 2 pixels thick, move it 1 pixel, and position it at the bottom.<br>*However, this method does not provide transparency.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">divx_ div_y</td>
+                    <td valign="top">
+                        <p>As with the IMAGE definition, only specify this if you want to animate it. If omitted, both are 1.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">cycle</td>
+                    <td valign="top">Enter only to define div split animation. Dropped from 0.<br>As with the IMAGE definition, specify the animation period.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">timer</td>
+                    <td valign="top">
+                        <p>Specify the start timer for the div split animation (loop value). For available timer values, see the timer.txt file in the documentation associated with the skin.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">type</td>
+                    <td valign="top">
+                        <p>Specify the graph type. For available values, see the table on the right.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">muki</td>
+                    <td valign="top">
+                        <p>Indicate the direction in which the graph is growing.</p>
+                        <p>0: True<br>1: Bottom</p>
+                        <p>*Unlike the flour slider, directions are limited. If you want to change direction, set daylight saving time w or h to a negative value.<br>*I slightly changed the wording of the default skin description because it fits better.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>#DST_BARGRAPH omitted. xywh indicates the coordinates of the 100% state, such as SRC. Just pay attention to the values ​​of w and h.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="specification.html#dynamic_option">A function where the reference value differs only under certain conditions</a></li>
+        </ul>
+        <h4>BAGRAPH Definition Template</h4>
+        <p>separated by commas<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="bargraph_txt">//Definition of SRC,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,type,muki
+#SRC_BARGRAPH,0,0,0,0,0,0,1,1,0,0,0,0
+//Defining daylight saving time,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op1,op3
+#DST_BARGRAPH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BARGRAPH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab-delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="bargraph_csv">//Definition of SRC (NULL) gr x y w h div_x div_y loop timer type muki
+#SRC_BARGRAPH 0 0 0 0 0 0 1 1 0 0 0 0
+//Define daylight saving time (NULL) time x y w h acc a r g b blending filter angle central loop timer op1 op1 op3
+#DST_BARGRAPH 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BARGRAPH 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea></p>
+        <h3><a name="src_button">#SRC_BUTTON</a></h3>
+        <p>By clicking, you can change the value of the option, etc., and also change the button image depending on the value.<br>By disabling clicks, you can also display only the current status of the option.<br>Even if you rotate the pattern, the click detection will be in the non-rotated state.</p>
+        <p style="font-weight:bold;">*Only button definitions can switch images according to the "Current Sensor Type (HARD or LIGHT)" value.</p>
+        <p><img alt="src_button.png" src="src_button.png" border="0" height="33" width="961"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0" height="407">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">（NULL）</td>
+                    <td valign="top">Same as #IMAGE. In the BUTTON definition, entering a value other than 0 has no meaning.</td>
+                    <td class="iframe" rowspan="10">
+                        <iframe noresize="" src="button.html" name="button" height="100%"></iframe>
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">gr</td>
+                    <td valign="top">
+                        <p>4 is here because button.png is used.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">xywh</td>
+                    <td valign="top">
+                        <p>As with the NUMBER definition, specify all the required button images and divide them by the div value.<br>The required number of buttons (number of elements) varies depending on the button type, so be sure to check the button.txt file in the docs associated with the skin beforehand.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">divx_ div_y</td>
+                    <td valign="top">
+                        <p>The number of pieces is determined by the type of button, but the direction of division is not indicated.<br>If the number of elements is odd, the only option is to line them up vertically or horizontally, so the size takes up quite a bit.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">cycle</td>
+                    <td valign="top">
+                        <p>It is not possible to animate a div in a BUTTON definition, even if it is divided by an integer multiple of the given number.<br>For this reason, it makes no sense to enter anything other than 0.</p>
+                        <p>*The definition typically used is ONMOUSE.<br>*If you really want to animate it, you have no choice but to overlay multiple button definitions and set a timeout.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">timer</td>
+                    <td valign="top">
+                        <p>For the above reason, the timer is also fixed to 0.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">type</td>
+                    <td valign="top">
+                        <p>Specify the button type. For available values, see the table on the right.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">click</td>
+                    <td valign="top">
+                        <p>Specify whether the value can be changed by clicking a button.</p>
+                        <p>0: Cannot be changed<br>1: Can be changed</p>
+                        <p>*Clicking on the right half will increase the value, and clicking on the left half will increase the value -.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">panel</td>
+                    <td valign="top">If you specify a panel, it will only be available when the specified panel is displayed.<br>Also, if panel=-1, it will only be available when all panels are turned off.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">plusonly</td>
+                    <td valign="top">
+                        <p>For some reason it is not indicated in the characteristics, but if plusonly=1, then only the + value will work, and if plusonly=-1, then only the - value will work.<br>At this point, the click score will apply to the entire button.</p>
+                        <p>*Can be omitted.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>#DST omitted.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a title="Effector button pitch" href="specification.html#pitch">Effector button pitch</a></li>
+            <li><a title="Stacking order of button definitions" href="specification.html#double_button">Button definition order</a></li>
+            <li><a title="Uses of button definitions other than buttons" href="application.html#button_other">Using button definitions other than buttons</a></li>
+            <li><a title="Battle button image definition branch" href="application.html#battle_button">Battle button image definition branch</a></li>
+        </ul>
+        <h4>BUTTON definition template</h4>
+        <p>separated by commas<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="button_txt">//Definition of SRC,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,type,click,panel,plusonly
+#SRC_BUTTON,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//Defining daylight saving time,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BUTTON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BUTTON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab-delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="button_csv">//Definition of SRC (NULL) gr x y w h div_x div_y loop timer type click Panel plusonly
+#SRC_BUTTON 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+//Defining daylight saving time (NULL) time x y w h acc a r g b blending filter angle central loop timer op1 op2 op3
+#DST_BUTTON 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BUTTON 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea></p>
+        <h3><a name="src_onmouse">#SRC_ONMOUSE</a></h3>
+        <p>This is the only general purpose definition that has no explanation in the default skin or specifications.<br>As the name of the definition suggests, the part is only displayed when you hover the mouse over it.</p>
+        <p><img alt="src_onmouse.png" src="src_onmouse.png" border="0" height="33" width="1025"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">（NULL）</td>
+                    <td colspan="2" valign="top">Same as #IMAGE. In the ONMOUSE definition, entering a value other than 0 has no meaning.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">gr</td>
+                    <td colspan="2" valign="top">
+                        <p>5 is here because onmouse.png is used.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">xywh</td>
+                    <td colspan="2" valign="top">
+                        <p>Same as #IMAGE. Specify the part of the image to display.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">divx_ div_y</td>
+                    <td colspan="2" valign="top">
+                        <p>As with the IMAGE definition, only specify this if you want to animate it. If omitted, both are 1.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">cycle</td>
+                    <td colspan="2" valign="top">
+                        <p>Enter only to define div split animation. Dropped from 0.<br>As with the IMAGE definition, specify the animation period.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">timer</td>
+                    <td colspan="2" valign="top">
+                        <p>Specify the start timer for the div split animation (loop value). For available timer values, see the timer.txt file in the documentation associated with the skin.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">panel</td>
+                    <td colspan="2" valign="top">
+                        <p>If a panel is specified, it will only be displayed when the specified panel is displayed.<br>Also, it is only shown when Panel=-1 and only when all panels are turned off.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">x2y2w2h2</td>
+                    <td valign="top">
+                        <p>That's the problem.<br>In the ONMOUSE definition, these four values ​​define the mouse evaluation coordinates:<br>This x2y2 is a relative coordinate from xy. By the way, you can also use negative values ​​for x2 and y2.<br>I haven't tried it, but I think it can be done using WH.</p>
+                        <p>The picture on the right shows the entire image with the red area cropped out using SRC.<br>This is the relationship between each value when the green range is the mouse evaluation coordinate.<br>In other words<span style="font-weight:bold;">When the mouse cursor is over the green area, the red area will appear.</span>will be done.</p>
+                        <p>There are no problems, even if the evaluation coordinates at this moment are outside the cropped image.<br>(It is also possible to perform mouse evaluation only on the other side of the screen.)</p>
+                        <p>If the displayed part is at the same position and size as the mouse evaluation coordinates,<br>x2y2 can be 0 and w2h2 can have the same value as SRC,<br>The problem with this definition is that in many cases the sizes vary.</p>
+                        <p>I often failed to include the top left coordinate point of the green range in x2y2, but<br>x2y2 does not include the green range (mouse detection range). Be careful.</p>
+                    </td>
+                    <td valign="top">
+                        <p align="center"><img alt="onmouse_x2y2w2h2.png" src="onmouse_x2y2w2h2.png" border="0" height="214" width="212"></p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>#DST omitted.</p>
+        <h4>ONMOUSE definition template</h4>
+        <p>separated by commas<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="onmouse_txt">//Definition of SRC,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,panel,x2,y2,w2,h2
+#SRC_ONMOUSE,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0
+//Defining daylight saving time,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_ONMOUSE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_ONMOUSE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab-delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="onmouse_csv">//Defining SRC (NULL) gr x y w h div_x div_y loop timer panel x2 y2 w2 h2
+#SRC_ONMOUSE 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0
+//Defining daylight saving time (NULL) time x y w h acc a r g b blending filter angle central loop timer op1 op2 op3
+#DST_ONMOUSE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_ONMOUSE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea></p>
+        <h3><a name="src_text">#SRC_TEXT</a></h3>
+        <p>This is the definition of a string.<br>This is the only definition among the LR2 skin definitions that may display something unexpected to the creator.<br>If the width of the displayed line exceeds the DST w value, it will be automatically reduced. For this reason, a filter is practically necessary.<br>Additionally, drawing with rotation is not supported.</p>
+        <p><img alt="src_text.png" src="src_text.png" border="0" height="33" width="449"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0" height="197">
+            <tbody>
+                <tr>
+                    <td>（NULL）</td>
+                    <td>Same as #IMAGE. In the TEXT definition, entering a value other than 0 has no meaning.</td>
+                    <td class="iframe" rowspan="6">
+                        <iframe noresize="" src="text.html" name="text" height="100%"></iframe>
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">font</td>
+                    <td valign="top">
+                        <p>Same as gr in image definition. Specify the sequence number of the description in #LR2FONT.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">st</td>
+                    <td valign="top">
+                        <p>Specify the type of the reference string. For available values, see the table on the right.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">align</td>
+                    <td valign="top">
+                        <p>Specify the display position of the characters. Note that alignment changes the position of the X coordinate specified in the daylight saving time line.</p>
+                        <p>0: left alignment (x indicates the left edge of the line)<br>1: Centering (center)<br>2: Right Align (Right Edge)</p>
+                        <p>*Note that this is slightly different from the definition of NUMBER.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">edit</td>
+                    <td valign="top">
+                        <p>edit=1 allows click editing. However, there is no point in editing something that is not supported.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">panel</td>
+                    <td valign="top">Editing is only possible while the specified panel is running. It can only be edited if the panel is not activated with Panel=-1.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The size of the displayed line depends on the value of h on the daylight saving time side.</p>
+        <div id="important">
+            <h4>*Order of drawing characters</h4>
+            <p>DST_TEXT characters are drawn in order, starting with the left character,<br>If you set #M in lr2font to a large negative value and display the character string "1234" with all overlapping displayed character strings, 4 will be in the foreground.</p>
+            <h4>*Character display size</h4>
+            <p>In the lr2font file, the trim coordinates for each character are described as a #SRC definition:<br>The height of the cropped image is also scaled according to the #S value in lr2font, and then scaled and displayed according to the h value in DST_TEXT.<br>(Essentially, it depends on the height. The width ultimately depends on the value of w on the DST side, so scaling cannot be avoided entirely.)</p>
+            <p>For this reason, the display will be better if the h values, S values, and h DST_TEXT values ​​of all characters in lr2font are unified.<br>But, <a href="lr2font.html#fontutil">FontUtil</a> is difficult to use to output the desired size, so create lr2font first and then create the character definition.</p>
+        </div>
+        <p>
+            <br>
+        </p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a title="FONTconnection" href="lr2font.html">FONT related</a></li>
+            <li><a href="specification.html#dynamic_option">A function where the reference value differs only under certain conditions</a></li>
+            <li><a title="Number of fonts that can be referenced by skins" href="specification.html#lr2font">Number of fonts that skins can reference</a></li>
+            <li><a title="LR2Precautions when adjusting fonts" href="specification.html#lr2fontfile">Precautions when setting up LR2 fonts</a></li>
+            <li><a title="Text-linked parts" href="application.html#text_parts">Text related parts</a></li>
+            <li><a title="Bar graph with text definition" href="application.html#txt2bargraph">Histogram with text definition</a></li>
+        </ul>
+        <h4>TEXT definition template</h4>
+        <p>separated by commas<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="text_txt">//Definition of SRC,(NULL),font,st,align,edit,panel
+#SRC_TEXT,0,0,0,0,0,0
+//Definition of daylight saving time,(NULL),time,x,y,w,size,acc,a,r,g,b,blend,filter,(NULL),(NULL),loop,timer,op1,op2,op3
+#DST_TEXT,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_TEXT,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab-delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="text_csv">//Font definition SRC (NULL) editing panel st align
+#SRC_TEXT 0 0 0 0 0 0
+//Define daylight saving time (NULL) time x y w size acc a r g b blend filter (NULL) (NULL) loop timer op1 op2 op3
+#DST_TEXT 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_TEXT 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea></p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>LR2beta3 skin csv specification advanced edition</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body {
+            font-size: 12px;
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        p {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h4:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        .caution {
+            padding-left: 1em;
+            text-indent: -1em;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Specifications related</h2>
+    <div id="content">
+        <a id="div" name="div">
+            <h4>div_x/div_y parameters</h4>
+        </a>
+        <p>I think you can guess most of it by looking at the skin, but I'll add some additional information.<br>The order of split animations using div_x and div_y is horizontal.<br>I tried to make a diagram using the NUMBER definition to make it easier to understand, but this is always the case in LR2, not just in the NUMBER definition.</p>
+        <p>
+            <a target="_blank" href="number_split.png"><img alt="number" src="number_split.png" border="0" height="298" width="264">
+            </a>
+        </p>
+        <p>30 divisions is a 10 division NUMBER definition that blinks in 3 colors at the time specified by the cycle value (unit: ms).<br>
+            <br>Around 24 divisions, there are many divisors, so space can be used effectively, but with 11 divisions, either vertically or horizontally.<br>The only way to do this is to line them up in a single line, so no matter how hard you try, they will end up being a decent size.<br>Note that the NUMBER definition must be an integer multiple of 10, 11, or 24, and the BUTTON definition must strictly adhere to the number of divisions for each button type.<br>If there is too much or not enough, it will not work properly.</p>
+        <p>By the way, the button definition cannot be animated even if it is divided into integral multiples of the specified number like the NUMBER definition.<br>The only way to animate is to separate multiple button definitions by time and forcefully switch the display.<br>(Refer to LR2files/Theme/Classic/FX/FX-TYPE-1/TYPE-1.csv of Classic skin)<br>
+            <br>In addition, button type11 Current number of keys filter (all) etc. can be changed depending on the difficulty level filter or number of keys filter you are using.<br>The number of buttons that actually operate will vary, so please be careful when checking the operation.<br>
+            <br>I would also like to touch on the 3-color flashing.<br>It is easier on the eyes to mix the red, blue, and green three-color flashing parts with white to make them brighter.</p>
+        <p>
+            <a href="light.gif" target="_blank"><img src="light.gif" alt="light" border="0" height="12" width="86">
+            </a>
+        </p>
+        <a id="pitch" name="pitch">
+            <h4>Effector button pitch</h4>
+        </a>
+        <p>One thing to note regarding the number of button divisions.<br>Nine types of FX names from type 20 are written in button.txt, including pitch.<br>In the current LR2, pitch is not included here. It is separated into type 32 and 33 in a separate frame.</p>
+        <p class="caution">*However, even with 9 divisions, the pitch skips and returns to off, so there is no particular problem.</p>
+        <a id="lr2font" name="lr2font">
+            <h4>Number of fonts that can be referenced by skins</h4>
+        </a>
+        <p>A single skin can reference up to 10 LR2 fonts. Please note that depending on the environment, if you use a skin with 11 or more defined, it will crash immediately.<br>I don't think it's very likely that there will be more than 10 font definitions, but be careful about duplicate loading due to branching mistakes.</p>
+        <a id="lr2fontfile" name="lr2fontfile">
+            <h4>Precautions when adjusting LR2 fonts</h4>
+        </a>
+        <p>It seems that the lr2font file is handled differently from skin csv, images, videos, etc., and even if you change it while LR2 is running, it will not be applied.<br>(If you load the skin for even a moment, the lr2font file will be locked to LR2body.exe)<br>Therefore, you will need to restart LR2 even if you change the skin option.<br>
+        </p>
+        <p class="caution">*Due to the above-mentioned 10 font limit and process lock specifications, font switching by option is not possible for skins that have used up 10 LR2 fonts.<br>Since the number of loaded fonts instantly becomes 11, LR2 crashes the moment you switch.</p>
+        <p class="caution">*The image file referenced from the lr2font file is not locked, but<br>If you are using dxa compression, the entire package will be locked, so you will not be able to expand it while LR2 is running.</p>
+        <p>.RED's personal opinion is that this is the reason why LR2 tends to fail due to frequent skin changes.<br>In order to avoid loading another skin by mistake, keep only the skins you use regularly in the Theme folder.<br>I think this is one of the effective ways to avoid abnormal termination.</p>
+        <a id="filter" name="filter">
+            <h4>Scaling and filter values</h4>
+        </a>
+        <p>I'm mainly talking about effects, but if you use a filter for transparent (or additive) parts that gradually expand (shrink)<br>During animation, pixels outside the specified range of SRC may be visible.</p>
+        <p>
+            <a href="noize.png" target="_blank"><img src="noize.png" alt="noize" border="0" height="240" width="320">
+            </a>
+        </p>
+        <p>For this reason, if you want to blur scaled parts, you need to take measures such as not making them adjacent to other image parts on the SRC image side.<br>Also, if you want to fix the blurring, you can also blur the SRC image side in advance instead of using the filter on the body side.<br>(The LR2 filter is basically for BGA. Also, according to the specifications, the processing is heavy, so avoid using it frequently.)</p>
+        <p class="caution">*If you pursue image quality, you will end up with a lossless compressed video or div animation.</p>
+        <a id="gauge_option" name="gauge_option">
+            <h4>Options and branches related to gauge color</h4>
+        </a>
+        <p>This phenomenon often occurs with option values ​​that have different characteristics between the IF and the slot, that is, the value changes immediately after the skin operation starts and after a while.<br>For option values ​​related to gauge color (op42-45, op63-66), if "current gauge option" and "gauge option saved in replay" are different,<br>When you play that replay, the IF branch (immediately after the skin starts operating) will conform to the current gauge option, and the next moment the slot branch will switch to the replay-compliant gauge, and it will no longer change after that.</p>
+        <p>As mentioned above, implementing only slot branching has many restrictions and the scope of application is somewhat narrowed, but there are often situations where you want to branch based on the color of the gauge.<br>Be careful when implementing it.</p>
+        <a id="or_and_not" name="or_and_not">
+            <h4>OR branch and NOT branch using IF and SETOPTION instructions</h4>
+        </a>
+        <p>Both use one of only 99 skin-specific DST options, so it's a little unclear whether it's essential.<br>However, if there are about 2 conditions, there is no need to branch, but if there are 10 or 20 conditions, it is safer to create one.<br>
+        </p>
+        <ul>
+            <li>OR branch<br>If either condition A or condition B is ON, op900 is ON</li>
+            <p>#IF, condition A<br> #SETOPTION,900,1
+                <br> #ENDIF
+                <br>
+                <br>#IF, condition B<br> #SETOPTION,900,1
+                <br> #ENDIF
+                <br>
+            </p>
+        </ul>
+        <ul>
+            <li>NOT branch<br>op900 is ON unless condition A is met<br>
+                <p>#IF, condition A<br> #ELSE
+                    <br> #SETOPTION,900,1
+                    <br> #ENDIF
+                    <br>
+                </p>
+            </li>
+        </ul>
+        <p>The NOT branch is especially available only with ON in the DST option,<br>It is also useful when you want to branch out multiple definitions using IF.</p>
+        <a id="setoption" name="setoption">
+            <h4>Characteristics of the SETOPTION instruction</h4>
+        </a>
+        <p>SETOPTION definition can not only turn on a specific DST value but also turn it off.<br>If ON and OFF are declared in the same csv, the one written later will be applied. (Incidentally, the same applies to FLIPRESULT commands, etc.)<br>Also, it goes without saying that ON/OFF can only be controlled with SETOPTION for options in the 900 series.<br>
+            <br>However, if you link all normal options to the 900 series with SETOPTION and then create a skin<br>Normally optional functions can also be forcibly turned on.</p>
+        <a id="double_button" name="double_button">
+            <h4>Stacking order of button definitions</h4>
+        </a>
+        <p>If multiple button definitions are overlapped, clicking with the mouse will press the button that was written first in the csv.<br>If the stacked buttons are set to not be clickable, the button that is written first will also not be clickable, so this can be used to prevent accidental clicks.<br>At this time, only the buttons that can be used in that scene can be used.</p>
+        <p>Composite button definitions are used in RED BLET KEYCONFIG.<br>For details, search for "//TEST PLAY PANEL button body" in RED_BELT/KeyConfig/keyconfig.csv.<br>
+        </p>
+        <p class="caution">*Test play button operation details<br>When entering test play mode, be sure to set the key configuration selection to "OFF".<br>When I press the button during test play, it is assigned from one side,<br>There is no way to bring it to "OFF" with one click, so stack the buttons in the order of 1P1 key → keyboard change button plusonly=2 (reverse order),<br>Furthermore, the test play panel launch button is superimposed on top of that.</p>
+        <a id="sound" name="sound">
+            <h4>Audio references other than sound sets</h4>
+        </a>
+        <p>I thought that if I loaded a video with an audio track, the sound would come out, but that didn't work.<br>This also shows that the audio part of the video data referenced by LR2 will not be played. (The same goes for BGA)</p>
+        <a id="course" name="course">
+            <h4>Functions not available in course mode</h4>
+        </a>
+        <p>In course mode, images prepared by BMS such as STAGEFILE and BACKBMP and score data such as judgment rank and presence of soflan cannot be referenced. (BGA is possible)<br>The only thing you can refer to is the difficulty type (NORMAL/HYPER, etc.), but for some reason it doesn't display properly unless you properly branch out each course stage.</p>
+        <p class="caution">*Operation option analysis has revealed that it seems to work without having to branch as long as DX3 and DX+.</p>
+        <a id="dynamic_option" name="dynamic_option">
+            <h4>Function where the reference value differs only under certain conditions</h4>
+        </a>
+        <p>In LR2, some values ​​can be used as multiple values, and depending on the conditions, values ​​that are not the original reference values ​​may be displayed.<br>It looks like a button definition that cannot be clicked, but of course it is not a button definition.</p>
+        <ul>
+            <li>st20 Current song title<br>→IR message only for SRC_TEXT definition that uses timer152 when online<br>(Since it uses the timer152 result high score update timer, it is actually limited to result skins)</li>
+            <br>
+            <li>num100-158 and 170s<br>→Course results are for the entire course.</li>
+            <br>
+            <li>After graph20?<br>→Course results are for the entire course (numbers in the 30s are unconfirmed)</li>
+        </ul>
+        <a id="flip" name="flip">
+            <h4>DP FLIP and SP TO DP</h4>
+        </a>
+        <p>I was a little confused as to whether this was a specification or a defect, but I'll classify it as a specification.<br>The DP FLIP option is a function controlled on the main unit side, like RANDOM/MIRROR, etc., and there is no need to create a dedicated definition on the PlaySkin side.<br>So, I heard for the first time the other day that DP FLIP cannot be used when using the SP TO DP option.<br>This is probably because SP TO DP is also a function controlled by the main unit.</p>
+        <a id="skin_option" name="skin_option">
+            <h4>Where customization options are saved</h4>
+        </a>
+        <p>LR2 skin option settings are saved in xml format in the LR2files\SkinCustomize folder.<br>In addition to skin customization, this xml also includes screen options that can be called up and set using the number keys.</p>
+        <p>Even if you rewrite the skin title or author name, the settings will be carried over, so<br>A hash generated based on customization items? It is thought that this is used to identify the skin. (I don't know the details)</p>
+        <p>#CUSTOMOPTION only saves the option value, but #CUSTOMFILE records the selected item name, so<br>Exit LR2 with a file/folder with an appropriate prominent name selected,<br>If you perform a full text search on the xml in the SkinCustomize folder, you can find the settings file for that skin.<br>It doesn't make much sense though.</p>
+        <a id="skinselect" name="skinselect">
+            <h4>Characteristics of the skin selection screen</h4>
+        </a>
+        <p>This is more like trivia, but LR2's skin select skin has some unique specifications.<br>Here are some things that are surprisingly useful to know. (Assuming you are using skin preview)</p>
+        <p><span style="font-weight: bold;">■Inheritance of option values</span>
+            <br>The details are summarized in the application section, but in LR2, the next skin inherits most of the DST option values ​​of the previous skin.<br>Similarly, for skin selection, the option status of the previous skin (almost only the music selection skin) is reflected in the skin selection, that is, the skin preview.</p>
+        <p>For example, if you want to check the branching behavior during dan certification in course results, with the cursor on dan certification (op293 dan certification is ON),<br>If you go straight to the skin selection screen and select Course Results, you can see the ``Skin Preview for Dan Certification''.</p>
+        <p><span style="font-weight: bold;">■Clear judgment is in Skin Select</span>
+            <br>When you move to the skin selection screen, the preview operation of the 7keys play skin will start without exception.<br>At this time, if you wait until the song progress bar completely stops (=PlaySkin has finished operating), op90 Reza Clear will turn ON.<br>On the other hand, if you switch to another skin type without waiting for the operation to stop, 91 Liza Mis will be turned on at that point.</p>
+        <p>If you use it well, you can check the operation of the skin preview for both song clear results and clear failure results.<br>Using the example above, you can easily check whether the pass or fail operation is performed during dan certification, so keep this in mind.</p>
+        <p>In addition, the clear judgment for op90 or op91 is determined by the first preview when the skin select operation starts.<br>Therefore, if you want to switch the clear judgment option, you need to return to the song selection skin once.</p>
+        <p>Related links: <a href="application.html#option_change">DST option transition in LR2</a></p>
+        <a id="dark" name="dark">
+            <h4>Specifications for skin drawing restrictions</h4>
+        </a>
+        <p>LR2 PlaySkin has a function on the main body side called ``Skin Drawing Limit'' that can be set by pressing the number ``5'' key and using the up and down cursor keys. (commonly known as DARK mode)<br>Originally, it was a function to increase fps by restricting the drawing of specific definitions in order to reduce the operational load in low-spec environments, but these days many people use it regularly because Notes is easier to see.</p>
+        <p>There are two levels of DARK mode: DARK1 and DARK2, and most definitions are hidden in DARK2.<br>The definitions that disappear in each mode are as follows. In addition, in any mode, definitions that use bomb timers (timer50-89) are displayed regardless of their type.</p>
+        <ul>
+            <li>DARK1: DST_IMAGE definition</li>
+            <li>DARK2: Other than DST_NOWJUDGE, DST_NOWCOMBO, DST_LINE, DST_NOTE, DST_GROOVEGAUGE</li>
+        </ul>
+        <a id="time-1" name="time-1">
+            <h4>Definition before starting timer operation</h4>
+        </a>
+        <p>*From 803832's twitter</p>
+        <p>By setting the time value of the DST definition to -1, you can define the state before the timer of that definition starts operating.<br>At this time, even if you set the loop value to -1, it will not be possible to display the loop, and the display will disappear. It seems like there isn't much use for it.</p>
+        <p>This information came out when skin shops were discussing the handling of ``parts that are not displayed only in skin previews'' on Twitter.<br>If an unsupported timer is defined in the skin preview, that is, the timer before the operation starts is used as a trigger to display the part.<br>No other application methods have been found so far.</p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Extended version of the LR2beta3 skin CSV specification</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body {
+            font-size: 12px;
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        p {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h4:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Defect related</h2>
+    <div id="content">
+        <a id="if_op330" name="if_op330">
+            <h4>IF branch op330 series</h4>
+        </a>
+        <p>Op330 Score Update is an option for results starting with .<br>These options will not work properly in an IF branch if the playback result skin contains a #FLIPRESULT statement.<br>However, for some reason it works in the DST option slots (op1 to op3).<br>If you have a great skins store, you might be thinking, "I just need to use DISABLEFLIP."<br>Unfortunately, this problem cannot be avoided even with the DISABLEFLIP command.<br>
+            <br>Strictly speaking, it has various characteristics such as "it can only work normally if the number of misses is 0" and some options work without problems, but be careful when using it.</p>
+        <a id="number_align2" name="number_align2">
+            <h4>Notes regarding align2 (center alignment) in the NUMBER definition.</h4>
+        </a>
+        <p>If the value of w DST_NUMBER is odd, the image will contain errors if odd digits (1 digit or 3 digits) are displayed with justification = 2 without 0 behind.<br>Be careful when using center alignment in a 10-part NUMBER definition.</p>
+        <p>SRC image on the left, error image on the right<br>
+            <img alt="num_align_bug" src="num_align_bug.gif"></p>
+        <a id="op3" name="op3">
+            <h4>Notes on op3</h4>
+        </a>
+        <p>Please note that the OP3 cursor, which is mainly used in the song selection skin, is a course.<br>Normally this option is not a problem, but when viewing IR ratings it will be disabled.</p>
+        <p>It also appears that the course mode is internally treated as a song only when viewing ratings, and op2 is also automatically included.<br>The op290 heading mode works fine, so use 290 (or !290) to specify the op heading mode.<br>
+            <br>To properly transition between songs and courses, you need to transition using op2 AND op-290 and op290.</p>
+        <a id="assist" name="assist">
+            <h4>AUTO SCRATCH option branch in the result skin</h4>
+        </a>
+        <p> <s>"Option 142 AUTO SCRATCH (will disappear if cleared by automatic plate removal)" will not turn on until you return to the song selection screen after the results are displayed.<br>For this reason, RB Liza uses the AND condition for op55 AUTOSCRATCH 1P ON and op90 instead.</s>
+            <br>*When I checked again, everything was working fine. As far as I understand, this may not work depending on the situation.<br>By the way, it is a fairly well-known story that it does not disappear even if you clean it by automatically removing the plate.<br>Given the timing of this part of the definition, there is a possibility that the FLIPRESULT instruction mentioned above is involved, but I have not tried it.</p>
+        <a id="courseskin" name="courseskin">
+            <h4>Switching course result skin</h4>
+        </a>
+        <p>Although not directly related to skin creation, there is no place in the LR2 settings file to save the last used course result skin.<br>For this reason, course results skins included in LR2 may revert to their original state when LR2 is restarted.<br>To be more precise, the "lr2skin file of course Lisa with the smallest path" is preferably selected, so<br>If you add the HT course cut to the default skin it will work without issue, but if you add the RB course cut it will revert to the default skin.<br>
+            <br>The problem can be solved by simply changing the location of the lr2skin file, as long as the path is small, but you need to be kind and write a line in the readme.<br>(Essentially, no relative links are made in the lr2skin file, so the skin will work correctly no matter where the lr2skin file itself is located in the LR2files folder.)<br>
+        </p>
+        <a id="hidsud" name="hidsud">
+            <h4>HIDDEN and SUDDEN</h4>
+        </a>
+        <p>It does not work properly with the current version of DX+, but this is due to the csv configuration of the playback skin.<br>The HIDDEN/SUDDEN options in LR2 depend on the number of definitions written before the annotation definition.<br>An issue was reported on the LR2 support message board where the positions of notes appearing and disappearing change.<br>(After a quick test, it seems that the total number of definitions in the entire CSV also has an effect)<br>
+            <br>In other words, in DX+ the option is actually enabled, but the effect's position is off-screen.<br>Notes not showing up with HIDDEN and SUDDEN don't seem to have any effect.<br>Although this is often misunderstood, this does not mean that .RED does not implement HIDDEN and SUDDEN capabilities.<br>(First, these functions are controlled on the main side of the body, not on the skin, so they cannot be intentionally eliminated.)<br>
+            <br>However, with DX+ it will remain permanently unsupported because it will be impossible to do without completely removing the frame build and title effects, which are the most important aspects of .RED.<br>
+            <br>If the number of definitions before the description associated with the notes is too small, the appearance/disappearance position will be lowered, so<br>To place it in the middle of the band requires a fairly severe adjustment to the number of definitions.<br>This number of definitions is similar to the total number of skin definitions starting with #, so if you only increase daylight savings time you'll probably get the correct answer.<br>*Whatever I did with DX+ had no effect as long as the total number of definitions was taken into account, so I didn't check the details.</p>
+        <a id="random" name="hidsud">
+            <h4>RANDOM options and battle</h4>
+        </a>
+        <p>This is a fairly known issue, but in LR2, if you use separate music options (RANDOM, MIRROR, etc.) for the left and right sides during combat,<br>The left and right resulting notes will no longer match. (Strictly speaking, the last number of notes on each side will be reduced from the total number of notes, and this number will be added to the other side.)</p>
+        <p>The results will use the same notation, so the internal shared notes will be incorrect, but for some reason the full timer works with the original shared notes, so<br>If a problem occurs, one of the Full Con effects will start working before the end of the song, and the other Full Con effect will stop working.<br>Depending on the score, the 2P side may be reduced, and in rare cases may work normally, but the details are unknown.<br>This also happens with autostart, so be especially careful when checking the operation.</p>
+        <a id="fullcombo_failed" name="fullcombo_failed">
+            <h4>Branched Characteristics of Clear Judgment When Full Control Fails</h4>
+        </a>
+        <p>In LR2, if you go all the way down while in full control and fail to complete the game, an error called "Full Control Drop" will occur.<br>I previously mentioned P-ATTACK on Twitter, but when I looked at the bug reports for LR2BBS,<br>Nomage seems to have the same clear judgment, so it's probably the same bug.<br>
+            <br>This error itself cannot be avoided on the skin side, but additional branches currently vary depending on the definition.<br>If you create an op90 Clear op91 Clear Fail branch in an IF definition, it will be considered clear (op90 enabled), but<br>If you fork op90/91 in an option slot, it will be treated as an outright failure (op91 enabled).<br>
+            <br>*In addition, the specification on the main side of the case is clearly marked in a separate frame.</p>
+        <ul>
+            <li>If full control is lost while playing one song, the clear full control indicator will light up.</li>
+            <li>If the controller fails while playing on the field, the FAILED indicator will light up.</li>
+        </ul>
+        <p>It becomes.</p>
+        <a id="battle_lift" name="battle_lift">
+            <h4>ELEVATOR for battle</h4>
+        </a>
+        <p>If you use different coordinates for the 1P and 2P DST_LINE, the start of the clock line display on the 2P side will be delayed. (Displayed from the middle of the strip)<br>It looks like the DST_LINE value on the 1P side and the display origin coordinate are inversely proportional.</p>
+    </div>
+</body>
+
+</html>

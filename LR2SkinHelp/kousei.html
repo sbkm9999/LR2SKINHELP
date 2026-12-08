@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Basic composition of the LR2 skin</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body,
+        textarea,
+        td {
+            font-size: 12px
+        }
+        
+        html body > div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        div > p,
+        div > table {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 3em;
+            margin-left: 10px;
+        }
+        
+        h3 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h3:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        .caution {
+            padding-left: 1em;
+            text-indent: -1em;
+        }
+        
+        ul.link li,
+        ul.index li {
+            display: inline-block;
+            font-size: 12px;
+        }
+        
+        ul.link,
+        ul.index {
+            margin-left: -20px;
+            font-size: 0px;
+        }
+        
+        blockquote > p,
+        blockquote > table {
+            margin-left: 20px;
+        }
+        
+        blockquote ul.link {
+            margin-left: -20px;
+        }
+        
+        blockquote {
+            margin-bottom: 3em;
+        }
+        
+        table {
+            margin-bottom: 1em;
+        }
+        
+        blockquote div#if_box div#right_box ul.link {
+            margin-left: -20px;
+        }
+        
+        ul.link li:nth-of-type(n+2) {
+            margin-right: 10px;
+        }
+        
+        ul.index li {
+            margin: 0px 10px 10px 0px;
+        }
+        
+        div#left_box,
+        div#right_box {
+            display: inline-block;
+            vertical-align: top;
+            width: 49%;
+        }
+        
+        #left_box {
+            border-right-width: 1px;
+            border-right-style: solid;
+            border-right-color: black;
+        }
+        
+        #right_box {
+            margin-left: 15px;
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 3px;
+        }
+        
+        blockquote > h3 {
+            width: 600px;
+            margin-top: 3em;
+        }
+        
+        hr {
+            margin-top: 4em;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Basic composition of the LR2 skin</h2>
+    <div id="content">
+        <p>A typical LR2 skin consists of a combination of definition files and image (video) files.<br>Definition files (csv and lr2skin) are text data, so you can inspect and edit their contents by opening them with Notepad.<br>It's also possible to run it as a skin without using any images or video files, but I'll leave that out.</p>
+        <p>Additionally, by prioritizing definitions related to external files such as images and CSVs,<br>This makes it easier to understand what files the skin uses, or in other words the overall picture of the skin.<br>The definition of a link to an external file is as follows.</p>
+        <ul>
+            <li><a href="base.html#image">#IMAGE</a> (See image/video file)</li>
+            <li><a href="kakutyou.html#include">#INCLUDE</a> (See CSV file)</li>
+            <li><a href="lr2font.html#lr2font">#LR2FONT</a> (See file lr2font)</li>
+        </ul>
+        <p>Here we summarize the role of each file and its typical editing software.<br>We recommend that you continue reading by checking the actual files in the skin folder.</p>
+        <ul class="index">
+            <li><a href="kousei.html#lr2skin">lr2skin file</a></li>
+            <li><a href="kousei.html#csv">csv file</a></li>
+            <li><a href="kousei.html#png">image file</a></li>
+            <li><a href="kousei.html#movie">video file</a></li>
+            <li><a href="kousei.html#lr2font">lr2font file</a></li>
+            <li><a href="kousei.html#structure">Relationship between each file</a></li>
+        </ul>
+        <h3><a name="lr2skin">lr2skin file</a></h3>
+        <p>This is the main skin definition file for LR2, and also the file that LR2 itself looks for on startup.<br>The lr2skin file has several exclusive definitions, and based on this information, the main block categorizes each skin type and allows changes to be made on the skin selection screen.<br>By renaming the extension of this file, the main unit will not be able to recognize the skin.</p>
+        <p>The contents are plain text files and can be edited using a regular text editor such as Notepad.<br>Additionally, the format itself is csv (comma separated text), so it can be edited using spreadsheet software.<br>(However, when editing in Excel, the extension is automatically changed to csv when saving, so we recommend using a child csv *see below)</p>
+        <p>We've summarized some of the most popular free programs that can edit CSV.<br>I only use Excel so I don't have any specific recommendations, but the Cassava editor seems to have a good reputation.</p>
+        <ul>
+            <li><a href="http://www.asukaze.net/soft/cassava/">Cassava Editor</a></li>
+            <li><a href="http://projectkuto.web.fc2.com/work/kutocsveditor.html">Kuto Csv Editor</a></li>
+            <li><a href="http://smoothcsv.com/">SmoothCSV</a></li>
+            <li><a href="http://www.gigafree.net/tool/office/dmcsveditor.html">DMcsvEditor</a></li>
+            <li><a href="http://www.acot.net/csvgrided/index.html">CsvGridEd</a></li>
+            <li><a href="http://ja.libreoffice.org/">LibreOffice</a></li>
+        </ul>
+        <p>There is also a text editor, which is often heard in the world of LR2 skins.</p>
+        <ul>
+            <li><a href="http://sakura-editor.sourceforge.net/">Sakura editor</a></li>
+            <li>notebook</li>
+        </ul>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="kakutyou.html#information">#INFORMATION</a></li>
+            <li><a href="kakutyou.html#customize">Skin customization related to</a></li>
+        </ul>
+        <h3><a name="csv">csv file</a></h3>
+        <p>Most LR2 skins also use csv, so this seems necessary, but<br>There is no skin definition that can only be written in csv format, so there is no need to force one to be created.<br>(Definitions that can be written to csv will work without problems even if they are written in the lr2skin file.)</p>
+        <p>There are two main reasons to use CSV:</p>
+        <ul>
+            <li>When implementing complex conditional branching</li>
+            <li>When using Excel to edit skin definitions</li>
+        </ul>
+        <p>If a skin's UI varies greatly depending on conditions, such as switching the 1P/2P side of a game skin, it will be easier to manage by separating it into a separate CSV.<br>As mentioned above, Excel's reason is that when saving the lr2skin file, it is difficult to overwrite the extension.<br>In other words, if you want to create a simple skin using a text editor, you can complete it using just the lr2skin file and an image file.<br>Also, since this is not a file directly referenced by the main module, even if the CSV needed for the skin to work is missing, it will be shown when selecting the skin, so be careful.</p>
+        <p>CSV files also contain text data, so they can be edited using a word processor or spreadsheet software.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="kakutyou.html#include">#INCLUDE</a></li>
+            <li><a href="kakutyou.html#bunki">Conditional branching associated</a></li>
+        </ul>
+        <h3><a name="png">image file</a></h3>
+        <p>LR2 also supports the most common image formats such as jpg and bmp.<br>Most games, not just LR2, use formats like PNG, TGA and DDS, which can use transparency, i.e. alpha channels.<br>TGA and DDS are very professional formats that are not supported by many programs, but I have heard that they are ideal for moving them in games.<br>(I think this format was originally used for textures in 3D graphics, so it's probably easier to work with on a GPU, but I don't know the details.)<br>There is some data showing that the LR2 skin's performance is "slightly but definitely better" compared to the PNG format.<br>Since the growth rate is a few percent at most, even experienced skinners may find it difficult to feel the difference.</p>
+        <p>The standard image editing software for creating skin parts is Gimp for free and Photoshop for paid software.<br>Of course, you can use other programs, but in any case, it will be a hassle if you cannot edit and save transparent files.</p>
+        <ul>
+            <li><a href="http://forest.watch.impress.co.jp/library/software/gimp/">Gimp</a></li>
+            <li><a href="http://www.fenrir-inc.com/jp/pictbear/">PictBear</a></li>
+            <li><a href="http://hp.vector.co.jp/authors/VA033749/">AzPainter</a></li>
+        </ul>
+        <p>Image files can be used to cut out a reference range in a skin definition, so skin performance will improve if you combine multiple parts and reduce the number of files.<br>You won't be able to switch detailed parts of the image when customizing the skin, so the expandability will be reduced accordingly.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="base.html#image">#IMAGE</a></li>
+            <li><a href="other2.html#resolution">Resolution of part of the image and drawing area</a></li>
+        </ul>
+        <h3><a name="movie">video file</a></h3>
+        <p>With the LR2 skin, you can't cut video by specifying coordinates, extract by specifying time, or control playback stop, so the scope is relatively narrow.<br>In addition, since video links in the LR2 shell are OS dependent, such as BGA videos, there is a possibility that the video may not be able to play depending on the environment.<br>It's best not to aim for high image quality, as this often makes problems worse.</p>
+        <p>By the way, no matter what format you use, the audio track and alpha channel will be ignored.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="http://www.geocities.jp/red_without_right_stick/bga/index.html">How to make BGA video for LR2</a></li>
+        </ul>
+        <h3><a name="lr2font">lr2font file (dxa file)</a></h3>
+        <p>This is a special format used when displaying strings in LR2. The file itself is text data, but<br>It is intended to be used in conjunction with a paired symbol image, and both will be output using the special tools included in LR2.<br>The contents of files packaged with the dxa extension are usually similar to this. For more details<a href="lr2font.html">Here</a>。</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="lr2font.html#lr2font">#LR2FONT</a></li>
+            <li><a href="hanyou.html#src_text">#SRC_TEXT</a></li>
+        </ul>
+        <h3><a name="structure">Relationship between each file</a></h3>
+        <p>This is a correlation diagram between the main part and each file. The dotted line is a conditional branch.<br>I thought it would be easier to understand if I knew the download path, but I tried that and it turned out weird so I didn't have to think about it too much.</p>
+        <img src="kousei.gif" alt="Correlation diagram between the main body and each file">
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="other2.html#timing">File loading time in LR2 skin</a></li>
+        </ul>
+    </div>
+</body>
+
+</html>

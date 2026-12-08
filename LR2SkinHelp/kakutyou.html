@@ -1,0 +1,472 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>extended definition</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body,
+        textarea,
+        td {
+            font-size: 12px
+        }
+        
+        html > div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        div > p,
+        div > table{
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 3em;
+            margin-left: 10px;
+        }
+        
+        h3 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h3:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        .caution {
+            padding-left: 1em;
+            text-indent: -1em;
+        }
+        
+        ul.link li,
+        ul.index li {
+            display: inline-block;
+            font-size: 12px;
+        }
+        
+        ul.link,
+        ul.index {
+            margin-left: -20px;
+            font-size: 0px;
+        }
+        
+        blockquote > p,
+        blockquote > table {
+            margin-left: 20px;
+        }
+        
+        blockquote ul.link {
+            margin-left: -20px;
+        }
+        
+        blockquote {
+            margin-bottom: 3em;
+        }
+        
+        table {
+            margin-bottom: 1em;
+        }
+        
+        blockquote div#if_box div#right_box ul.link {
+            margin-left: -20px;
+        }
+        
+        ul.link li:nth-of-type(n+2) {
+            margin-right: 10px;
+        }
+        
+        ul.index li {
+            margin: 0px 10px 10px 0px;
+        }
+        
+        div#left_box,
+        div#right_box {
+            display: inline-block;
+            vertical-align: top;
+            width: 49%;
+        }
+        
+        #left_box {
+            border-right-width: 1px;
+            border-right-style: solid;
+            border-right-color: black;
+        }
+        
+        #right_box {
+            margin-left: 15px;
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 3px;
+        }
+        
+        blockquote > h3 {
+            width: 600px;
+            margin-top: 3em;
+        }
+        
+        hr {
+            margin-top: 4em;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>extended definition</h2>
+    <div id="content">
+        <p>I arbitrarily called it an extended definition, but it is not a definition that displays images or text, but a definition that defines the behavior of the skin itself.<br>Some elements are given appropriate names for clarification, but there are no specific names.<br>Depending on the definition, the types of leather that can be used are determined. Strictly speaking, #IMAGE also falls into this category.</p>
+        <ul class="index">
+            <li><a href="kakutyou.html#information">#INFORMATION</a></li>
+            <li><a href="kakutyou.html#customoption">#CUSTOMOPTION</a></li>
+            <li><a href="kakutyou.html#customfile">#CUSTOMFILE</a></li>
+            <li><a href="kakutyou.html#endofheader">#ENDOFHEADER</a></li>
+            <li><a href="kakutyou.html#if">#IF</a></li>
+            <li><a href="kakutyou.html#include">#INCLUDE</a></li>
+            <li><a href="kakutyou.html#setoption">#SETOPTION</a></li>
+            <li><a href="kakutyou.html#startinput">#STARTINPUT</a></li>
+            <li><a href="kakutyou.html#skip">#SKIP</a></li>
+            <li><a href="kakutyou.html#loadstart">#LOADSTART</a></li>
+            <li><a href="kakutyou.html#loadend">#LOADEND</a></li>
+            <li><a href="kakutyou.html#playstart">#PLAYSTART</a></li>
+            <li><a href="kakutyou.html#close">#CLOSE</a></li>
+            <li><a href="kakutyou.html#fadeout">#FADEOUT</a></li>
+            <li><a href="kakutyou.html#reloadbanner">#RELOADBANNER</a></li>
+            <li><a href="kakutyou.html#transcolor">#TRANSCOLOR</a></li>
+            <li><a href="kakutyou.html#flipside">#FLIPSIDE</a></li>
+            <li><a href="kakutyou.html#flipresult">#FLIPRESULT</a></li>
+            <li><a href="kakutyou.html#disableflip">#DISABLEFLIP</a></li>
+            <li><a href="kakutyou.html#scratch">#SCRATCH</a></li>
+        </ul>
+        <h3><a name="information">#INFORMATION</a></h3>
+        <p>Specify the skin type, skin name, etc. This should be declared inside the lr2skin file.</p>
+        <p>*It will not be recognized if it is declared in an #IF or #INCLUDE clause.</p>
+        <p><img alt="information.png" src="information.png" border="0" height="33" width="577"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">type</td>
+                    <td colspan="2" valign="top">
+                        <p>Please indicate your skin type number.</p>
+                        <p>0：7KEYS
+                            <br> 1：5KEYS
+                            <br> 2：14KEYS
+                            <br> 3：10KEYS
+                            <br> 4：9KEYS
+                            <br> 5：MUSICSELECT
+                            <br> 6：DECIDE
+                            <br> 7：RESULT
+                            <br> 8：KEYCONFIG
+                            <br> 9：SKINSELECT
+                            <br> 10：SOUNDSET
+                            <br> 12：5KEYS BATTLE
+                            <br> 13：7KEYS BATTLE
+                            <br> 15：COURSE RESULT</p>
+                        <p>Not supported from here<cite><br>
+                11：THEME<br>
+                14：COURSE EDIT<br>
+                16：9KEYS BATTLE<br>
+                17：OPENING<br>
+                18：MODE SELECT<br>
+                19：MODE DECIDE<br>
+                20：COURSE SELECT</cite></p>
+                        <p>*For some reason, in the system log there are places 14 and 15, but when created this value is correct.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">title</td>
+                    <td colspan="2" valign="top">
+                        <p>Enter the name of the skin.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">maker</td>
+                    <td colspan="2" valign="top">
+                        <p>Enter the name of the skin creator.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">thumbnail</td>
+                    <td colspan="2" valign="top">
+                        <p>Specify the skin thumbnail that will be displayed when preview is disabled when selecting a skin.</p>
+                        <p>*Can be omitted.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a title="Key configuration, skin selection and skin type" href="application.html#skin_type">Key configuration, skin selection and skin type</a></li>
+            <li><a href="bug.html#courseskin">Switching course result skin</a></li>
+        </ul>
+        <hr size="1px">
+        <h2><a name="customize">Skin customization related to</a></h2>
+        <p>This is the definition of so-called skin options. It must be declared inside the lr2skin file.<br>You can use up to 40 #CUSTOMOPTION and #CUSTOMFILE in one skin.<br>However, due to the characteristics of the host device, the #CUSTOMOPTION definition will not work properly even if it is defined after the 21st.<br>If the total number is greater than 21, you must first write #CUSTOMOPTION.</p>
+        <p>Additionally, if the total exceeds 21, configuration errors will occur, similar to DX+.<br>*It will not be recognized if it is declared in an #IF or #INCLUDE clause.</p>
+        <blockquote style="MARGIN-RIGHT: 0px" dir="ltr">
+            <h3><a name="customoption">#CUSTOMOPTION</a></h3>
+            <p><img alt="customoption.png" src="customoption.png" border="0" height="49" width="321"></p>
+            <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td align="center" valign="top">title</td>
+                        <td colspan="2" valign="top">
+                            <p>Provide a name for the option. This is the element that appears on the skin selection screen, so I'll make it as clear and concise as possible.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">dst_op</td>
+                        <td colspan="2" valign="top">
+                            <p>Specifies the daylight saving time setting value that will be assigned to this appearance setting.</p>
+                            <p>*OP values ​​available for CUSTOMOPTION are only in the 900s. You can actually only use 99 elements, so be careful when adding features.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">op_label</td>
+                        <td colspan="2" valign="top">
+                            <p>Provide an optional element name.<br>Op values ​​will be assigned sequentially, starting with the value specified in dst_op, for the number of elements defined here.</p>
+                            <p>In this example, op920 ADVANCED MODE OFF op921 ADVANCED MODE ON,<br>Specifying 960 for dst_op will result in op960 and op961 respectively.</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>When you select an option item on the skin setup screen on LR2, the assigned dst_op value will be enabled.<br>Then use the #IF definition and each op value, which will be described later, to create a branch on the skin side so that it behaves as the element name indicates.</p>
+            <ul class="link">
+                <li>Related links:</li>
+                <li><a href="kakutyou.html#if">#IF (#ELSEIF / #ELSE / #ENDIF)</a></li>
+                <li><a href="specification.html#skin_option">Where are the settings saved?</a></li>
+            </ul>
+            <h3><a name="customfile">#CUSTOMFILE</a></h3>
+            <p><img alt="customfile.png" src="customfile.png" border="0" height="49" width="257"></p>
+            <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td align="center" valign="top">title</td>
+                        <td colspan="2" valign="top">
+                            <p>Provide a name for the option. This is the element that appears on the skin selection screen, so I'll make it as clear and concise as possible.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">path</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify files/folders to switch using this option.<br>By using the wildcard "*" in the path or file name, the host device will list files and folders that match the conditions.<br>Also, if CUSTOMFILE is defined, in addition to the prepared files and folders, the “RANDOM” option is added.</p>
+                            <p>If you specify the same path for #IMAGE and #INCLUDE, the "*" in the path will be replaced by the element specified in the appearance parameter.</p>
+                            <p>example<br>For file specification<br> LR2files\Theme\OA_DX+\parts_AC\frame_AC\*.png
+                            </p>
+                            <p>When specifying a folder<br> LR2files\Bgm\*
+                            </p>
+                            <p>When specifying files, you can filter by extension.<br>Specifying a folder will also reference data other than the folder, so be careful not to put it in any folder other than the one you want to use.</p>
+                            <p class="caution">*Even if they both specify the same files, such as \LR2files\… and LR2files\…,<br>Parts cannot be swapped unless the path notations in #CUSTOMFILE and #IMAGE (#INCLUDE) match exactly.</p>
+                            <p class="caution">*Since the element name is automatically substituted, compound branching using two or more “*” characters is not possible due to technical specifications.<br>(Requires a fairly complex implementation. For more information, see <a href="http://lapislazuri-4.dyndns.info/pms/">LP EX</a>. See related links.)</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">default</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the source selection file.<br>Normally when you switch elements they switch in path order, but<br>If the default file/folder exists, this file/folder will be selected on first launch after installing the skin.</p>
+                            <p>*Can be omitted.</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>The path to the file/folder selected on the skin setup screen will be changed in the skin.<strong>Same path designation</strong>will be assigned to the #IMAGE or #INCLUDE definition.</p>
+            <p>Since it is commonly used to switch images, it is necessary to standardize the image standards (size of each part and file format).<br>By switching each reference folder using the #INCLUDE definition, you can switch the image and the child CSV file at the same time, so you can use different formats and movements.</p>
+            <p><img alt="folder_select.gif" src="folder_select.gif" border="0" height="166" width="337"></p>
+            <ul class="link">
+                <li>Related links:</li>
+                <li><a href="kakutyou.html#if">#IF (#ELSEIF / #ELSE / #ENDIF)</a></li>
+                <li><a href="specification.html#skin_option">Where are the settings saved?</a></li>
+                <li><a href="application.html#include_csv">Child random branch of a csv set with multiple elements</a></li>
+                <li><a href="application.html#customfile_include">Synchronously branch an image and child CSV using the CUSTOMFILE statement.</a></li>
+            </ul>
+            <h3><a name="endofheader">#ENDOFHEADER</a></h3>
+            <p dir="ltr">Please enter it at the end of #INFORMATION and #CUSTOMIZE.<br>While this is not necessary, it will speed up loading times.</p>
+        </blockquote>
+        <hr size="1px">
+        <h2><a name="bunki">Conditional branching associated</a></h2>
+        <p>Actually the conditional branching goes from #IF to #ENDIF, but I summed them up because they are often used as a set.<br>Note that this is a very special example, so I'll write it first, but it is not possible to conditionally fork an IF definition for any audio file definition used in a sound set.</p>
+        <blockquote style="MARGIN-RIGHT: 0px" dir="ltr">
+            <h3><a name="if">#IF / #ELSEIF / #ELSE / #ENDIF</a></h3>
+            <div id="if_box">
+                <div id="left_box">
+                    <p>Unlike op1–op3 in the DST definition, the branch is only done once when the skin is loaded.<br>Therefore, this does not affect parameters that change while the skin is running.</p>
+                    <p>The transition condition to the right of #IF and #ELSEIF. <a title="dst_optionvalue" href="dst.html">dst_option value</a> Describe.<br>If multiple options are specified, this will be a conditional AND branch, and the branch will only occur if all options are enabled.</p>
+                    <p>At this time, reading a range that does not meet the conditions will be skipped.<br>Note that if you do a read branch with #IMAGE etc, the value of gr may get shifted.<br>On the other hand, write errors such as ELSE cause multiple branches to occur at the same time.<br>It is possible that a problem may arise when loading multiple definitions that can only be used once.</p>
+                    <p>*Unlike branching option slots, there is no minus sign or "!" in the option price. " does not result in a negative conditional branch.</p>
+                    <p>Basic format<br>
+                        <img alt="if.png" src="if.png" border="0" height="225" width="193">
+                        <br>
+                        <br>#IF to #ENDIF is a series of branches, and the branch ends with ENDIF.</p>
+                    <p style="font-weight: bold;">*If you forget #ENDIF it will be a big disaster, so when you write #IF you should also create a set of #ENDIF.</p>
+                    <p>In this example, the definition of one row is branched, but the number of rows in the branch is not limited.<br>In addition, branched definitions include not only general definitions, but also special and extended definitions.<br>You can toggle the loaded image using #IMAGE, or toggle the behavior of the skin itself, branching out definitions related to time management.<br>*#INFORMATION, #CUSTOMOPTION, #CUSTOMFILE and audio file definitions in general cannot be branched.</p>
+                    <p>#ELSE can only be used once per branch, but #ELSEIF has no limit on the number of instances.<br>Some skins often have 30 parallel branches.</p>
+                    <p>*#ELSEIF and #ELSE can be omitted.<br>*Depending on the setting, unless you enable #ELSE solely for skin selection, an error may only occur during skin selection.</p>
+                    <p>Related links:<a title="IFcommand andSETOPTIONused a commandORbranch andNOTbranch" href="specification.html#or_and_not">OR and NOT branch using IF and SETOPTION statements.</a></p>
+                    <p>
+                        <br>
+                    </p>
+                    <p>As shown in the basic format above, usually the side of the main body <a title="dst_optionvalue" href="dst.html">dst_option value</a> Create a conditional branch using<br>For a parameter value in the range of 900 defined in the skin parameter, using the example of the #CUSTOMOPTION case mentioned above:</p>
+                    <p>#CUSTOMOPTION definition<br>
+                        <img alt="customoption.png" src="customoption.png" border="0" height="49" width="321"></p>
+                    <p>For the #IF definition branch</p>
+                    <p>#IF definition<br>
+                        <img title="ADVANCE MODE #IFbranch" alt="ADVANCE MODE #IFbranch" src="advance_sample.gif"></p>
+                    <p>It will look like this.<br>*Because this is an ON/OFF branch, the #ELSE definition is omitted.</p>
+                </div>
+                <div id="right_box">
+                    <h4>Addition: Branch of additional slots</h4>
+                    <p>Like the #IF definition, the DST definition has an option specification in the form of a conditional branch depending on the value of the option at that moment.<br>Common to all daylight saving time definitions: Enter the values ​​of the parameters that serve as operating conditions in the three rightmost columns of the first row of the daylight saving time definition.</p>
+                    <p><img alt="op_slot" src="teigi05.gif"></p>
+                    <p>
+                        <br>
+                    </p>
+                    <p>Same as #IF definition</p>
+                    <ul>
+                        <li>on the main side of the body <a title="dst_optionvalue" href="dst.html">dst_option value</a> and you can use custom parameter values ​​on the skin side</li>
+                        <li>If multiple options are specified, they will be treated as an AND condition (up to 3 option slots).</li>
+                    </ul>
+                    <p>
+                        <br>
+                    </p>
+                    <p>#Differences from the definition of IF</p>
+                    <ul>
+                        <li>The negative condition (NOT) can be used alone (for example, the opposite of op50 = -50 or !50).<br>*If you are using Excel, there is a risk of running the calculation, so we recommend using "!" as much as possible.</li>
+                        <li>The definition unit is read in advance and displayed when the parameter value matches.<br>(The #IF definition only branches when the skin is loaded, so it does not support changing parameter values ​​while the skin is running.)</li>
+                        <li>Since it only controls show/hide (the reading itself is done), it cannot be used for special definition systems where only one declaration can be made per csv.<br>(According to the specifications, only the last written definition will work)</li>
+                        <li>Cannot be used for declarative definitions that do not have a daylight saving time string.</li>
+                    </ul>
+                    <p>
+                        <br>
+                    </p>
+                    <p>In most cases, either the IF branch or the slot branch will work without problems,<br>Compared to slot branches, which branch after the definition is read, IF branches, which terminate at the beginning of the skin operation, take precedence.<br>According to the specifications, to reduce the load, IF branching is proposed, allowing the definition of the operation to be narrowed in advance.<br>In the definition of "details whose display you want to change according to option values ​​that change in real time during skinning"<br>There is no point in not using slot branching.</p>
+                    <p>Remember that the IF branch enables/disables reading, and the slot branch enables/disables display.</p>
+                    <ul class="link">
+                        <li>Related links:</li>
+                        <li><a title="LR2atDSTOption transition" href="application.html#option_change">Daylight Saving Time in LR2</a></li>
+                    </ul>
+                </div>
+            </div>
+            <h3><a name="include">#INCLUDE</a></h3>
+            <p>These are instructions for linking to other CSV files. Skins can be written to several files.<br>Please note that if you specify yourself using #INCLUDE, an infinite loop may occur and the entire Windows may die.</p>
+            <p>Basic format<br>
+                <img alt="include.png" src="include.png" border="0" height="17" width="449"></p>
+            <p class="caution">*It is usually used in combination with #IF to transition using the DST option, but<br>You can opt out of customizing the skin by setting the target to a csv file in the CUSTOMFILE definition.</p>
+            <p>Related links:<a title="CUSTOMFILEImage and child by instructioncsvsynchronous branch of" href="application.html#customfile_include">Synchronously branch an image and child CSV using the CUSTOMFILE statement.</a></p>
+            <h3><a name="setoption">#SETOPTION</a></h3>
+            <p>Controls enabling/disabling of 900 series options.<br>The option value specified in the #CUSTOMOPTION definition is also<br>It can be overwritten by writing #SETOPTION after #CUSTOMOPTION.</p>
+            <p>Basic format<br>
+                <img alt="setoption.png" src="setoption.png" border="0" height="33" width="193"></p>
+            <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td align="center" valign="top">dst_op</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the operation value that will be monitored.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">switch</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify on or off.</p>
+                            <p>0: off<br>1: On</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <ul class="link">
+                <li>Related links:</li>
+                <li><a href="specification.html#or_and_not">OR and NOT branch using IF and SETOPTION statements.</a></li>
+                <li><a title="SETOPTIONCharacteristics of instructions" href="specification.html#setoption">Characteristics of the SETOPTION statement</a></li>
+            </ul>
+        </blockquote>
+        <p dir="ltr">Even if you insert another #IF~#ENDIF between #IF~#ENDIF, branching will not be possible.<br>Conditional branching #IF and #INCLUDE If you are reading csv, it is possible to branch IF within IF.</p>
+        <hr size="1px">
+        <h2><a name="time">Related to time control</a></h2>
+        <p>Indicate the time of skin movement. All units of measurement are ms. Affects the start time of some timers.<br>Essentially, each skin is only used once, but you can expand the options using #IF.</p>
+        <blockquote style="MARGIN-RIGHT: 0px" dir="ltr">
+            <h3><a name="startinput">#STARTINPUT</a></h3>
+            <p>Specify the time from the start of the skin to the start of receiving button clicks.<br>If the specified time has not passed, the button will not respond even if you press it. (you can't miss it either)</p>
+            <p>Usually there is only one, but only result skins and course result skins can specify three.</p>
+            <p><img alt="result_start.png" src="result_start.png" border="0" height="33" width="257"></p>
+            <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td align="center" valign="top">start</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the time from the start of the skin to the start of receiving button clicks.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">rank (results only)</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the time from the moment the rank is displayed until input is accepted.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">update (results only)</td>
+                        <td colspan="2" valign="top">Specify the time from the time the update screen is displayed until the input signal begins to be received.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Adjusting the time with the 150 series timer is very troublesome. Choose a value that is easy to calculate.</p>
+            <h3><a name="skip">#SKIP</a></h3>
+            <p>Special leather. After this time, you can skip it.<br>*#STARTINPUT takes precedence, so it has no meaning unless you accept a larger value.</p>
+            <h3><a name="loadstart">#LOADSTART</a></h3>
+            <p>Only for game skin. Specify the time from the start of the skin to the start of downloading song data.</p>
+            <h3><a name="loadend">#LOADEND</a></h3>
+            <p>Only for game skin. Specify the minimum time from the start of the download to the end of the download.<br>If you want the parts to move according to the loading time, use the 40 READY timer to adjust the timing.<br>*This is the shortest possible time and actual download time will vary depending on the song data size and format.</p>
+            <h3><a name="playstart">#PLAYSTART</a></h3>
+            <p>Only for game skin. Specify the time from the end of loading to the start of the song.<br>This is the time from the firing of timer 40 to the firing of timer 41.</p>
+            <h3><a name="close">#CLOSE</a></h3>
+            <p>Only for game skin. Once this time passes during the closing time, you will move on to the next skin.</p>
+            <h3><a name="fadeout">#FADEOUT</a></h3>
+            <p>After this time, it will move on to the next skin during the fadeout.<br>*There is no fade-out between song selection and confirmation.</p>
+        </blockquote>
+            <ul class="link">
+                <li>Related links:</li>
+                <li><a href="tokusyu.html#play">game skin</a></li>
+                <li><a href="tokusyu.html#result">skin result</a></li>
+            </ul>
+        <hr size="1px">
+        <h2><a name="other">Other definitions</a></h2>
+        <p>This is a different definition from the one above. I feel like this won't change much. Basically, you either use it or you don't.<br>This is also only used once per skin, but can be expanded with #IF.</p>
+        <blockquote style="MARGIN-RIGHT: 0px" dir="ltr">
+            <h3><a name="reloadbanner">#RELOADBANNER</a></h3>
+            <p>If you access the banner in the music selection skin, it will not switch when you move the cursor unless you enable this definition.<br>By the way, even if I detect it correctly, it sometimes does not switch. (Specifications)</p>
+            <h3><a name="transcolor">#TRANSCOLOR</a></h3>
+            <p>Specify the transparent color of a portion of the image using RGB values. However, it is only transparent if the DST definition blending value is 0.<br>*It seems that this cannot be ignored.</p>
+            <p><img alt="transcolor.png" src="transcolor.png" border="0" height="33" width="257"></p>
+            <h3><a name="flipside">#FLIPSIDE</a></h3>
+            <p>Only for game skin.<br>If a definition for 1P and a definition for 2P exist and that definition is declared, the definitions for 1P and 2P will be swapped.</p>
+            <p class="caution">*DP FLIP is essentially combat-only because the left and right sides are swapped even without that definition.<br>(Firstly, DP FLIP does not have a special OP value, so it cannot be forked on the skin side)</p>
+            <h3><a name="flipresult">#FLIPRESULT</a></h3>
+            <p>Can be used with game skins and result/course skins.<br>This is the resulting version of #FLIPSIDE, but it is a very rare definition that can carry an ad into PlaySkin.</p>
+            <p>*If you use this definition, the #IF branch of the op330 series will not work properly as a result.</p>
+            <h3><a name="disableflip">#DISABLEFLIP</a></h3>
+            <p>#Disable FLIPRESULT.<br>Since #FLIPRESULT takes over the announcement in the game skin,<br>A definition used to prevent unintentional changes to the results of other game skins.</p>
+            <h3><a name="scratch">#SCRATCH</a></h3>
+            <p>Only for game skin. Indicate the side of the scratch.<br>Typically #DST_NOTE determines the coordinates where the notes will fall, so you can play even if you haven't aligned them properly.<br>This is the determination of whether to skip two tracks on the left or two tracks on the right when playing a 5-key score with a 7-key skin.<br>0 - left, 1 - right. Since it says "default 0" I think if I omit it the 2 bars on the left will be cut off.</p>
+            <p><img alt="scratch.png" src="scratch.png" border="0" height="33" width="193"></p>
+        </blockquote>
+    </div>
+</body>
+
+</html>

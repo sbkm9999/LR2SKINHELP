@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head><title>TIMER</title>
+<meta name="author" content=".RED">
+<meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+<meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+<style type="text/css">
+body {FONT-SIZE: 12px;}
+</style></head>
+<body>
+<p>0 main timer<br>Fires at the start of the scene.</p>
+<p>1 Input start timer<br>It fires after the time defined by #STARTINPUT.</p>
+<p>2 Fade out timer<br>Activates during fade out.<br>When the time defined by #FADEOUT has passed, the scene will move to the next scene.</p>
+<p>3 Closing timer<br>It operates when the store is closed.<br>When the time defined by #CLOSE has passed, the scene will move to the next scene.</p>
+<p>4
+Character input end timer<br>It will work once the character input is complete.<br>It is basically used within the program, and I feel that it has little practical use on the skin side.</p>
+<p><br></p>
+<p><br>10 Song list movement timer<br>Activates when starting to move the song list.<br>It turns off when the song list stops moving.</p>
+<p>11 Song change timer<br>It fires after the time defined by #STARTINPUT.<br>The timer is reset every time the song changes.</p>
+<p><br>12 Move timer on song list (not yet)<br>Activates when starting to move up the song list.<br>It turns off when you finish moving up the song list.</p>
+<p>13 Song list down movement timer (not yet)<br>Activates when moving down the song list.<br>It turns off when you finish moving down the song list.</p>
+<p>14 Song list stop timer
+(not yet)<br>It fires after the time defined by #STARTINPUT.<br>Activates when moving from song list moving state to stopped state.<br>It turns off when you start moving the song list.</p>
+<p>15 Read Me Start Timer<br>Activates at the beginning of the accompanying text display.<br>Turns off when closed.</p>
+<p>16 Read Me End Timer<br>Activates when the attached text display ends.<br>It turns off when you open it.</p>
+<p>17 Course selection start timer<br>18 Course selection end timer</p>
+<p><br></p>
+<p>21-29 Panel 1-9 launch<br>It is activated when the panel 1-8 activation button is pressed.<br>It turns off when the panel is closed.<br>21
+Panel 1 start<br>22 Launch panel 2<br>23 Launch panel 3<br>24 Panel 4 launch<br>25 Launch panel 5<br>26 Panel 6 launch<br>27
+Panel 7 launches<br>28 Panel 8 launch<br>29 Launch panel 9</p>
+<p>31-39 Control panel 1-9 exit<br>Activates when panels 1-9 are closed.<br>31 End of panel 1<br>32 End of panel 2<br>33
+Panel 3 ends<br>34 End of panel 4<br>35 End of panel 5<br>36 End of panel 6<br>37 End of panel 7<br>38 End of panel 8<br>39
+Panel 9 ends</p>
+<p>40 
+READY<br>The time defined in #LOADEND of the play skin has passed,<br>And it will work if loading in the background is completed.</p>
+<p>41 Start playing<br>Activates when the specified time has passed since READY activation.<br>This is the main timer for bms performance.</p>
+<p>42 Gauge rise timer 1P<br>43 Gauge rise timer 2P<br>This is a timer that activates when the gauge rises during judgment.</p>
+<p>44 Gauge Max Timer 1P<br>45 Gauge Max Timer
+2P<br>This is a timer that activates when the gauge reaches 100%. It stops every time the gauge goes down and starts working again when it reaches 100%.</p>
+<p>46 Judge Timer 1P<br>47 Judge Timer 2P<br>This is a timer that operates at the time of judgment.</p>
+<p>48 Full control timer 1P<br>49 Full control timer 2P<br>This is a timer that operates when full control is achieved.</p>
+<p>50- Bomb timer<br>Activates when judged as GREAT or higher.<br>50 1P Bomb Timer Dish<br>51 1P bomb timer 1 key<br>52
+1P bomb timer 2 keys<br>53 1P bomb timer 3 keys<br>54 1P bomb timer 4 keys<br>55 1P bomb timer 5 keys<br>56 1P Bomb Timer
+6 keys<br>57 1P bomb timer 7 keys<br>58 1P bomb timer 8 keys<br>59 1P bomb timer 9 keys</p>
+<p>60 2P Bomb Timer Dish<br>61 2P bomb timer 1 key<br>62 2P bomb timer 2 keys<br>63 2P bomb timer 3 keys<br>64
+2P bomb timer 4 keys<br>65 2P bomb timer 5 keys<br>66 2P bomb timer 6 keys<br>67 2P bomb timer 7 keys<br>68 2P Bomb Timer
+8 keys<br>69 2P bomb timer 9 keys</p>
+<p>70- Hold effect timer<br>Activates when a long note hold starts and stops when the hold ends.<br>70 1PLN Effect Timer
+dish<br>71 1PLN Effect Timer 1 key<br>72 1PLN Effect Timer 2 keys<br>73 1PLN Effect Timer 3 keys<br>74
+1PLN effect timer 4 keys<br>75 1PLN Effect Timer 5 keys<br>76 1PLN Effect Timer 6 keys<br>77
+1PLN effect timer 7 keys<br>78 1PLN Effect Timer 8 keys<br>79 1PLN Effect Timer 9 keys</p>
+<p>80 2PLN Effect Timer Dish<br>81 2PLN Effect Timer 1 key<br>82 2PLN Effect Timer 2 keys<br>83
+2PLN effect timer 3 keys<br>84 2PLN Effect Timer 4 keys<br>85 2PLN Effect Timer 5 keys<br>86
+2PLN effect timer 6 keys<br>87 2PLN Effect Timer 7 keys<br>88 2PLN Effect Timer 8 keys<br>89
+2PLN effect timer 9 keys</p>
+<p>100- Key on timer<br>It works when the key is turned on.<br>It will stop when the key is off.<br>100 1P key-on timer
+dish<br>101 1P key-on timer 1 key<br>102 1P key-on timer 2 keys<br>103 1P key-on timer 3 keys<br>104
+1P key-on timer 4 keys<br>105 1P key-on timer 5 keys<br>106 1P key-on timer 6 keys<br>107 1P key-on timer
+7 keys<br>108 1P key-on timer 8 keys<br>109 1P key-on timer 9 keys</p>
+<p>110 2P key-on timer plate<br>111 2P key-on timer 1 key<br>112 2P key-on timer 2 keys<br>113 2P key-on timer
+3 keys<br>114 2P key-on timer 4 keys<br>115 2P key-on timer 5 keys<br>116 2P key-on timer 6 keys<br>117
+2P key-on timer 7 keys<br>118 2P key-on timer 8 keys<br>119 2P key-on timer 9 keys</p>
+<p>120- Key off timer<br>It works when the key is turned off.<br>Stop when the key is on.<br>120 1P key off timer
+dish<br>121 1P key off timer 1 key<br>122 1P key off timer 2 keys<br>123 1P key off timer 3 keys<br>124
+1P key off timer 4 keys<br>125 1P key off timer 5 keys<br>126 1P key off timer 6 keys<br>127 1P key off timer
+7 keys<br>128 1P key off timer 8 keys<br>129 1P key off timer 9 keys</p>
+<p>130 2P key off timer plate<br>131 2P key off timer 1 key<br>132 2P key off timer 2 keys<br>133 2P key off timer
+3 keys<br>134 2P key off timer 4 keys<br>135 2P key off timer 5 keys<br>136 2P key off timer 6 keys<br>137
+2P key off timer 7 keys<br>138 2P key off timer 8 keys<br>139 2P key off timer 9 keys</p>
+<p>140
+rhythm timer<br>This is a timer when one beat is 1000.<br>It operates at the same time as the song starts.<br>It is reset each time a measure changes.</p>
+<p>143 Last note timer 1P<br>144 Last note timer 2P<br>Activates when the last note is judged.</p>
+<p><br></p>
+<p>150 Result graph drawing start timer<br>Activates when graph drawing starts in the result.</p>
+<p>151
+Result graph drawing end timer (play rank display timer)<br>Activates when the graph drawing ends in the result.<br>If you press the key while drawing a graph, it will skip and the timer will start running immediately.</p>
+<p>152 Result high score update timer<br>It will work if you press any key after drawing the graph in the result.</p>
+<p>170 Database loading timer<br>171 Database load completion timer</p>
+<p>172 IR connection start timer<br>173 IR Connection Success Timer<br>174 IR Connection Failure Timer</p>
+<p>180 Course Editor Start Timer<br>181 Course editor end timer<br>
+</p></body></html>

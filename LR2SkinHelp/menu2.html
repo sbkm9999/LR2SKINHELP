@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>menu2</title>
+    <meta content=".RED" name="author">
+    <style type="text/css">
+body,
+textarea.memo {  
+  font-size: 12px;
+}
+
+div {  
+  margin-left: 9px;
+}
+
+ul {  
+  margin-left: -30px;
+}
+
+.dir1 {  
+  margin-left: 10px;
+}
+
+a.ex:link, a.ex:visited {  
+  color: red;
+}
+
+html{
+  height: 100%;
+}
+
+textarea{
+  resize: vertical;  
+  height: 100px;
+}
+
+div.box {
+  width: 85%;
+  min-width: 250px;
+  padding: 10px 10px 10px 0px;
+}
+</style></head>
+  <body>
+    <ul>
+      <li><a target="index_main" href="specification.html">Specifications related</a>
+        <div class="dir1">
+          <a target="index_main" href="specification.html#div">div_x/div_y parameters</a><br>
+          <a target="index_main" href="specification.html#pitch">Effector button pitch</a><br>
+          <a target="index_main" href="specification.html#lr2font">Number of fonts that can be referenced by skins</a><br>
+          <a target="index_main" href="specification.html#lr2fontfile">Precautions when adjusting LR2 fonts</a><br>
+          <a target="index_main" href="specification.html#filter">Scaling and filter values</a><br>
+          <a target="index_main" href="specification.html#gauge_option">Options and branches related to gauge color</a><br>
+          <a target="index_main" href="specification.html#or_and_not">OR/NOT branch using IF and SETOPTION instructions</a><br>
+          <a target="index_main" href="specification.html#setoption">Characteristics of the SETOPTION instruction</a><br>
+          <a target="index_main" href="specification.html#double_button">Stacking order of button definitions</a><br>
+          <a target="index_main" href="specification.html#sound">Audio references other than sound sets</a><br>
+          <a target="index_main" href="specification.html#course">Functions not available in course mode</a><br>
+          <a target="index_main" href="specification.html#dynamic_option">Function where the reference value differs only under certain conditions</a><br>
+          <a target="index_main" href="specification.html#flip">DP FLIP and SP TO DP</a><br>
+          <a target="index_main" href="specification.html#skin_option">Where customization options are saved</a><br>
+          <a target="index_main" href="specification.html#skinselect">Characteristics of the skin selection screen</a><br>
+          <a target="index_main" href="specification.html#dark">Specifications for skin drawing restrictions</a><br>
+          <a target="index_main" href="specification.html#time-1">Definition before starting timer operation</a></div>
+      </li>
+    </ul>
+    <ul>
+      <li><a target="index_main" href="bug.html">Defect related</a>
+        <div class="dir1"><a target="index_main" href="bug.html#if_op330">IF branch of op330 series</a><br>
+          <a target="index_main" href="bug.html#number_align2">Notes specific to align2 (center alignment) in NUMBER definition</a><br>
+          <a target="index_main" href="bug.html#op3">Notes on op3</a><br>
+          <a target="index_main" href="bug.html#assist">AUTO SCRATCH option branch in result skin</a><br>
+          <a target="index_main" href="bug.html#courseskin">Switching course result skin</a><br>
+          <a target="index_main" href="bug.html#hidsud">HIDDEN and SUDDEN</a><br>
+          <a target="index_main" href="bug.html#random">RANDOM options and battle</a><br>
+          <a target="index_main" href="bug.html#fullcombo_failed">Branching characteristics of clear judgment when full control falls</a><br>
+          <a target="index_main" href="bug.html#battle_lift">LIFT for battle</a></div>
+      </li>
+    </ul>
+    <ul>
+      <li><a target="index_main" href="application.html">Application definition</a>
+        <div class="dir1"><a target="index_main" href="application.html#skin_type">Key configuration, skin selection and skin type</a><br>
+          <a target="index_main" href="application.html#option_change">DST option transition in LR2</a><br>
+            <a target="index_main" href="application.html#dummy">Pseudo judge/pseudo combo definition</a><br>
+          <a class="ex" target="index_main" href="application.html#triple">3 row combo</a><br>
+            <a class="ex" target="index_main" href="application.html#3rdmix">Combo digit branching using pseudo definition and genuine definition</a><br>
+          <a target="index_main" href="application.html#bar_body">Coordinate interpolation and special placement of DST_BAR_BODY definition</a><br>
+          <a target="index_main" href="application.html#button_other">Uses of button definitions other than buttons</a><br>
+          <a target="index_main" href="application.html#text_parts">Text-linked parts</a><br>
+          <a target="index_main" href="application.html#number_align">Special reference using keta and align in NUMBER definition</a><br>
+          <a class="ex" target="index_main" href="application.html#txt2bargraph">Bar graph with text definition</a><br>
+            <a class="ex" target="index_main" href="application.html#number2bargraph">Bar graph using NUMBER definition</a><br>
+          <a target="index_main" href="application.html#include_csv">Child csv random branch of set with multiple items</a><br>
+          <a target="index_main" href="application.html#customfile_include">Synchronous branching of image and child csv using CUSTOMFILE instruction</a><br>
+          <a target="index_main" href="application.html#battle_button">Battle button image definition branch</a><br>
+          <a class="ex" target="index_main" href="application.html#oa_dx_link">Clear mark update branch in cooperation with play skin in results</a><br>
+          <a class="ex" target="index_main" href="application.html#max_combo">Full conversion branching by detecting MAXCOMBO difference when full conversion is complete</a></div>
+      </li>
+    </ul>
+    <ul>
+      <li><a target="index_main" href="other2.html">others</a>
+        <div class="dir1"><a target="index_main" href="other2.html#timing">File loading timing in LR2 skin</a><br>
+          <a target="index_main" href="other2.html#abend">Skin type and ease of removal</a><br>
+          <a target="index_main" href="other2.html#fps">DST definition and fps</a><br>
+          <a target="index_main" href="other2.html#resolution">Image part resolution and drawing area</a><br>
+          <a target="index_main" href="other2.html#memory">Skin parts and memory load</a></div>
+      </li>
+    </ul>
+    <div class="box" ><textarea class="memo" placeholder="Memo field that disappears when the browser is closed" style="width:100%;"></textarea></div>
+  </body>
+</html>

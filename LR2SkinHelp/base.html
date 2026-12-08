@@ -1,0 +1,413 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Basic definition</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body,
+        textarea,
+        td {
+            font-size: 12px
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        div > p,
+        div > table {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 3em;
+            margin-left: 10px;
+        }
+        
+        #important h4 {
+            margin-top: 1em;
+        }
+        
+        iframe {
+            padding: 0px;
+            width: 100%;
+            border: none;
+        }
+        
+        td.iframe {
+            padding: 0px !important;
+        }
+        
+        iframe[src="dst.html"] {
+            border-top: solid 1px #c0c0c0 !important;
+        }
+        
+        .template {
+            width: 1000px
+        }
+        
+        h3 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h3:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        .caution {
+            padding-left: 1em;
+            text-indent: -1em;
+        }
+        
+        ul.link li,
+        ul.index li {
+            display: inline-block;
+            font-size: 12px;
+        }
+        
+        ul.link,
+        ul.index {
+            margin-left: -20px;
+            font-size: 0px;
+        }
+        
+        ul.link li:nth-of-type(n+2) {
+            margin-right: 10px;
+        }
+        
+        ul.index li {
+            margin: 0px 10px 10px 0px;
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 3px;
+        }
+        
+        div#important {
+            margin-left: 30px;
+            padding: 0px 10px;
+            background: #F5F5F5;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Basic form in csv of LR2 skin</h1>
+    <div id="content">
+        <p>Each definition that draws parts of the csv skin,</p>
+        <ol>
+            <li>From a file defined with #IMAGE</li>
+            <li>Cut a specific range with the definition #SRC_XX,</li>
+            <li>Paste it into the LR2 screen with the definition #DST_XX.</li>
+        </ol>
+        <p>Currently #SRC_XX and #DST_XX will not work properly unless they are set to the same definition type.</p>
+        <p>You can also leave spaces between lines and write other definitions between them, but<br>For example, an image cropped with #SRC_IMAGE can only be used in the #DST_IMAGE definition declared immediately after it.</p>
+        <p>There are several definitions for LR2 skins, but the most commonly used ones are #SRC_IMAGE and #DST_IMAGE.<br>We'll then explain the definition of #IMAGE so you can handle files with those definitions.</p>
+        <p>The #SRC_IMAGE definition has many similarities with other SRC definitions.<br>All definitions of summer time are unified, so understanding them correctly will make your work easier in the future.</p>
+        <p class="caution">*All lines starting with "/" are comment lines. Also, if there is a “/” in the middle of a line, the values ​​after that will not be read.<br>There are a growing number of skins that remove comments to speed up loading times, but to be honest this doesn't make them as fast, so I think it's best left for later.</p>
+        <ul class="index">
+            <li><a href="base.html#image">#IMAGE</a></li>
+            <li><a href="base.html#src_image">#SRC_IMAGE</a></li>
+            <li><a href="base.html#dst_image">#DST_IMAGE</a></li>
+            <li><a href="base.html#quick">Parameters Quick Reference Table</a></li>
+            <li><a href="base.html#animation">animation sample</a></li>
+        </ul>
+        <h3><a name="image">#IMAGE</a></h3>
+        <p>#IMAGE is a definition that specifies the image/video file that the cover image references. You can write up to 100 points.<br>Numbers are automatically assigned from the main block as 0, 1, 2, etc. in the order in which they are written.<br>Specifying this number in the gr value of a skin definition specifies the image file to be used in that definition.</p>
+        <p>This gr value is actually used in the skin definition, so always keep track of which file is being written and in what order.<br>According to the specifications, an assigned gr value cannot be confirmed unless it is actually determined.<br>When creating #IMAGE, we recommend writing the gr value as a comment, as shown in the image below.</p>
+        <p>I took the opportunity to separate all the images used for explanation.</p>
+        <p><img alt="image_teigi.png" src="image_teigi.png" border="0" height="129" width="257"></p>
+            <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                <tbody>
+                    <tr align="center" valign="center">
+                        <td align="center" valign="middle"><img alt="image.png" src="image.png" border="0" height="56" width="97"></td>
+                        <td align="center" valign="middle"><img alt="number.png" src="number.png" border="0" height="56" width="165"></td>
+                        <td align="center" valign="middle"><img alt="slider.png" src="slider.png" border="0" height="56" width="51"></td>
+                        <td align="center" valign="middle"><img alt="bargraph.png" src="bargraph.png" border="0" height="56" width="70"></td>
+                        <td align="center" valign="middle"><img alt="button.png" src="button.png" border="0" height="62" width="67"></td>
+                        <td align="center" valign="middle"><img alt="onmouse.png" src="onmouse.png" border="0" height="56" width="60"></td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="middle">image.png</td>
+                        <td align="center" valign="middle">number.png</td>
+                        <td align="center" valign="middle">slider.png</td>
+                        <td align="center" valign="middle">bargraph.png</td>
+                        <td align="center" valign="middle">button.png</td>
+                        <td align="center" valign="middle">onmouse.png</td>
+                    </tr>
+                </tbody>
+            </table>
+        <p>This skin will now be able to use these image files.</p>
+        <div id="important">
+            <h4>Example of reference to gr value</h4>
+            <p>For example, the gr value of a definition that uses "number.png" declared second in #IMAGE is 1.<br><img alt="gr_sample1.gif" src="gr_sample1.gif" border="0" height="31" width="258"></p>
+            <p>The gr value of the definition using the "button.png" file declared fifth in #IMAGE is 4.<br><img alt="gr_sample2.gif" src="gr_sample2.gif" border="0" height="31" width="258"></p>
+        </div>
+        <p class="caution">*In general, specify a relative path from LR2.exe. For a description of the method, refer to the existing skin.<br>Specifying a relative path to the executable file is common to all files used in skins, but<br>Only the image file written in the lr2font file will have a relative path specified as "from lr2font file".<br>Also, common skins use the LR2files/Theme folder, but there are no strict rules regarding their placement.</p>
+        <p>File definition is complete.</p>
+        <h4>*#IMAGE CONTINUE declaration</h4>
+        <p>If CONTINUE is written in the #IMAGE file path, the file with the same skin image number that was launched in the previous scene will be inherited and loaded.</p>
+        <p><img alt="continue.png" src="continue.png" border="0" height="17" width="257"></p>
+        <p>It is often thought that since there is no reloading, the skin loading operation can be completed faster.<br>In reality, parts loaded in the previous skin will load quickly even without a CONTINUE declaration, so from a speedup perspective this doesn't make much sense. (a little more stable)<br>It's best to avoid using it too often, as it requires interaction with a specific skin and the versatility of a single skin is reduced.</p>
+        <p>Related links:<a href="application.html#oa_dx_link">Clear tag update thread combined with game skin in results</a></p>
+        <h3><a name="src_image">#SRC_IMAGE</a></h3>
+        <p>First, let's cut out the word "TEST" from image.png.</p>
+        <p><img alt="teigi02.png" src="teigi02.png" border="0" height="33" width="897"></p>
+        <p>Now let's look at each value individually.</p>
+            <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td align="center" valign="top">（NULL）</td>
+                        <td colspan="2" valign="top">It's a little confusing at first, but you can ignore it.<br>Depending on the definition, this may be "index", in which case only enter the specified value. Typically set to 0.<br>
+                            <br>*The index value in a special definition specific to skin type is<a href="tokusyu.html">Here</a>。</td>
+                        <td class="iframe" rowspan="7" valign="top">
+                            <iframe src="timer.html" name="timer" height="675"></iframe>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">gr</td>
+                        <td colspan="2" valign="top">Specify the "file description sequence number used in this definition" for the image/video defined in #IMAGE.<br>Here we will use the first registered image.png file, so set it to 0.<br>
+                            <br>[GR Special Number]<br> 100：STAGEFILE
+                            <br> 101：BACKBMP
+                            <br> 102：BANNER
+                            <br>105: Thumbnail when selecting a skin<br>110:1 black dot<br>111: White 1 point<br>
+                            <br>*I haven't tried it, but I think that means you can only use up to 100 pieces.<p>Related links:<a href="specification.html#course">Features not available in course mode</a></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">xywh</td>
+                        <td valign="top">
+                            <p>Specify cutting coordinates in the SRC image. See figure on the right for the indicated range.<br>
+                                <br>Selecting a Range Using Image Editing Software<br>The coordinates should appear somewhere, so enter those values.<br>
+                                <br>If you specify -1 for wh you will get the entire SRC image.<br>When used in defining a background image, etc., it becomes unnecessary to specify the size of the image being prepared.<br>(Although usage is limited, it is also possible to specify -1 for w only and -1 for h only.)</p>
+                            <p>*Negative values ​​cannot be used for xy.<br>*Video files are forced to have a value of -1 for both wh and h. (Can't cut)</p>
+                        </td>
+                        <td valign="top">
+                            <p align="center"><img style="WIDTH: 247px; HEIGHT: 145px" alt="src_xywh.png" src="src_xywh.png" border="0" height="119" width="200"></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">div_x div_y</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the number of horizontal and vertical divisions of the image portion.<br>Used in div split animation, NUMBER definition, button definition and some special definitions.</p>
+                            <p>For example, if you set div_x=4 here, it will be split horizontally by 4, resulting in a 4-frame T→E→S→T animation.<br>At this time, DST indicates the value after the division. This part will not be animated, so the div_x and div_y values ​​are 1.</p>
+                            <p>Related links:<a href="specification.html#div">parameters div_x/div_y</a></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">cycle</td>
+                        <td colspan="2" valign="top">Specify the playback period of the div split animation in ms. This determines the replay speed as it determines the time required for one round.<br>Taking the above horizontal division into 4 elements as an example, if cycle = 2000, each character will be displayed for 500ms.<br>It makes one revolution for a total of 2000 ms, returns to the first T, and then repeats. 0 here.<br>
+                            <br>*Basically, div split animations cannot be stopped.</td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">timer</td>
+                        <td colspan="2" valign="top">Specify the start timer for the div split animation (loop value). For available timer values, see the timer.txt file in the documentation associated with the skin.<br>
+                            <br>*I don't think it will be used for anything other than a beat timer.</td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">op1～3</td>
+                        <td colspan="2" valign="top">Not available. (Spec says "reserved". Probably not implemented)</td>
+                    </tr>
+                </tbody>
+            </table>
+        <p>The image labeled "TEST" is cropped and uploaded.<br>Image cropping is complete.</p>
+        <h3><a name="dst_image">#DST_IMAGE</a></h3>
+        <p>Then paste it onto the LR2 screen.</p>
+        <p><img alt="teigi03.png" src="teigi03.png" border="0" height="33" width="1304"></p>
+            <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0" height="1555">
+                <tbody>
+                    <tr>
+                        <td align="center" valign="top">（NULL）</td>
+                        <td colspan="2" valign="top">Same as IBS. Typically set to 0.</td>
+                        <td class="iframe" rowspan="14">
+                            <iframe noresize="" src="timer.html" name="timer" height="50%"></iframe>
+                            <br>
+                            <iframe noresize="" src="dst.html" name="dst_option" height="50%"></iframe>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">time</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the operating time after the condition set by the timer on the daylight saving time detection side is met. The unit of measurement is ms.<br>For example, when moving a part, two DST lines are needed to describe the first time and coordinates and the last time and coordinates.<br>This is usually relatively easy to understand, but in reality this alone is not enough, so the timer will explain this in detail.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">xywh</td>
+                        <td valign="top">
+                            <p>Specify the insertion coordinates on the LR2 screen. See figure on the right for the indicated range.</p>
+                            <p>It won't display on screen unless its resolution falls within the 640x480 range, but unlike SRC you can use negative xy values.<br>In other words, it can be specified even outside the screen. Used for animations in which parts move off-screen.<br>It is also possible to use a negative value for the WH value, but the image will not be flipped vertically or horizontally.<br>(If you use a negative value for WH, the specified x and y coordinate position will only change from the top left corner of the part to the bottom right corner.)<br>
+                                <br>If you specify a WH value different from the value on the SRC side, it will be automatically scaled on the main body side.<br>(It's hard to notice a 1 pixel error)<br>
+                                <br>The scaling method at this time is tied to the nearest neighbor,<br>If you want anti-aliasing (blur), you must use a filter value.</p>
+                        </td>
+                        <td valign="top">
+                            <p align="center"><img alt="dst_xywh.png" src="dst_xywh.png" border="0" width="100%" height="auto"></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">acc</td>
+                        <td colspan="2" valign="top">Specify the acceleration to change parameters in the daylight saving time definition, as described in the explanation of contour values ​​below.<br>This is simply an acceleration specification for temporary changes to parameters that can be specified in the daylight saving time definition, such as coordinate movement, transparency, and color.<br>This value does not determine the playback speed of the video or div split animation.<br>(Firstly, LR2 can't control video play/stop. Only ON/OFF is displayed)<br>
+                            <br>0: Constant speed<br>1: Acceleration<br>2: Slowdown<br>3: Intermittent<br>
+                            <br>*Rarely used. Plus, he has a surprisingly strong habit, so he probably won't behave the way you want him to.</td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">a</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the transparency of the part. (0-255)<br>However, if you want to specify the transparency of a part with this value, the transition value must be other than 0.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">rgb</td>
+                        <td colspan="2" valign="top">
+                            <p>Specify the color of the part. (0-255)<br>Both rgb and b have a value of 255, making it the same color as the SRC image, but since you can only decrease each RGB value from there, there is no point in changing the values ​​if the SRC image is black.<br>Conversely, if the SRC image is white, it can be created in any color. If the color is not changed, then everything is 255.<br>
+                                <br>*If you specify color using RGB values, it is not often used in elaborate skins because it requires editing the CSV if the user wants to change the color.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">blend</td>
+                        <td colspan="2" valign="top">
+                            <p>This is what image editing software calls a "layer composition mode."<br>When specifying transparency using the value a, the blend parameter must be set to a value other than 0. Additionally, <a href="base.html#transcolor">Transparent Color Settings</a> The color specified in the parameter is transparent only when blend=0.<br>
+                                <br>0: No<br>1: Alpha<br>2: Additive drawing<br>3: Subtraction pattern<br>4: Pattern multiplication<br> 6：XOR
+                                <br>9: Multiply by the reciprocal of the target color.<br>10: Reverse pattern<br>11: Alpha-channel aware multiplication</p>
+                            <p>*When using fade in or fade out, it's hard to fail if you use "1" first.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">filter</td>
+                        <td colspan="2" valign="top">Blur filter when zooming. If you don't scale it up, the image will just be blurry. It seems to be quite heavy.<br>
+                            <br>0: No<br>1: Yes<p>Related links: <a href="specification.html#filter">Scaling and filtering values</a></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">angle</td>
+                        <td colspan="2" valign="top">Sets the angle of rotation of the part. The center of rotation is specified by the center value. One circle at 360.</td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">center</td>
+                        <td colspan="2" valign="top">Specify the center of rotation of the part. It supports 10 keymaps, for example 3 of them will rotate in the bottom right corner of the image.<br>If it is 0, it will be in the middle of the part. (same as 5)<br>
+                            <br>It is not possible to specify the coordinates of a center point in pixel units, so if you want to specify the rotation axis, you need to set the SRC range so that the target point is the center.</td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">loop</td>
+                        <td colspan="2" valign="top">Specify "repeat time" when all daylight saving time lines in that part of the image have finished running. This is a little complicated, so let's give a specific example.<br>I tried to create a random flash file, but it doesn't have a play button, so if you want to play it from the beginning, please reload the entire page.<br>
+                            <br>Suppose there is a two-line definition of daylight saving time in which only the transparency changes depending on the time.<br>
+                            <br>
+                            <img alt="teigi04.png" src="teigi04.png" border="0" height="49" width="769">
+                            <br>
+                            <br>At this time, if loop = 1000, it will disappear 1 second after it starts running and continue to be displayed. (repetition time = 1000)<br>
+                            <embed src="loop1000.swf" loop="true" height="17" width="44">
+                            <br>
+                            <br>If cycle = 0, it will appear for 1 second from the start, then return to time = 0, the display will disappear once, then appear again for 1 second, and it will repeat from then on.<br>In other words, it will flash and fade in for 1 second from a=0 to 255.<br>
+                            <embed src="loop0.swf" loop="true" height="17" width="44">
+                            <br>
+                            <br>If cycle = 500, it will fade in 1 second from the start, return to time = 500, and repeat the fade in 0.5 seconds from a = 128 to 255.<br>
+                            <embed src="loop500.swf" loop="true" height="17" width="44">
+                            <br>
+                            <br>Also, only if loop=-1 will the part be hidden after the operation is completed. (In this example, it appears for 1 second and then suddenly disappears.)<br>
+                            <br>In other words, the daylight saving time line always operates on all defined lines, then returns to a specific time using the loop value, and repeats the daylight saving time operation from there.<a href="loop.png">Illustrations that are difficult to understand</a>
+                            <br>As mentioned in the example, if you make a mistake the behavior will be completely different, so be careful.<br>
+                            <br>*Can only be specified once per daylight saving time definition.</td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">timer</td>
+                        <td colspan="2" valign="top">The value itself is similar to the timer on the SRC side, but the timer value on the DST side is the reference timer for the time value defined by DST.<br>For example, if you specify 48 for "full conversion timer timer48 1P", the moment of full conversion for that part of the image will be "time = 0"<br>The daylight saving time determination operation then begins at the specified time.<br>
+                            <br>Most parts use "start timer skin operation 0" so you can change the running time by changing the time.<br>Even if time=0 is the same, if the timer is different, the start time of the operation will be different, so be careful.<br>
+                            <br>*Can only be specified once per daylight saving time definition.</td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">op1～3</td>
+                        <td colspan="2" rowspan="1" valign="top">Specify the value of the DST parameter as the display condition. See the table on the right for available operation values.<br>For example, if you enter 50 for "op50 offline", it will display offline.<br>
+                            <br>You can define up to three, but these are AND conditions, so if you define more than one, it will only work if all the conditions are met.<br>Additionally, !50 and -50 result in a negative result (NOT condition).<br>*The dst option includes "op51 online", so op51=op!50=op"-50".<br>
+                            <br>*Can only be specified once per daylight saving time definition.<p>Related links:<a href="kakutyou.html#if">#IF (#ELSEIF / #ELSE / #ENDIF)</a></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" valign="top">op4
+                            <br>
+                        </td>
+                        <td colspan="2" valign="top">This is a special option that can be rotated according to the rotation of the scratch. Usually not used.<br>It probably won't be used for anything other than being a so-called turntable mascot.<br>
+                            <br>1: side scratch 1P<br>2: side scratch 2P<br>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        <p>The insertion is complete.<br>Combining SRC and DST results in a common CSV definition of the LR2 skin.</p>
+        <p><img alt="teigi01.png" src="teigi01.png" border="0" height="65" width="1304"></p>
+        <h4>The order of installation of each part</h4>
+        <p>In the LR2 skin CSV, the definitions written in the CSV are displayed in order.<br>When displaying two definitions, Image A and Image B, overlapping each other,</p>
+        <p><img alt="dst_ab_01.png" src="dst_ab_01.png" border="0" height="54" width="109"></p>
+        <p>If you write the image definition in CSV first, it will look like this.</p>
+        <p><img alt="dst_ab_02.png" src="dst_ab_02.png" border="0" height="71" width="73"></p>
+        <p>
+            <br>
+        </p>
+        <p>Additionally, if you declare multiple definitions that can only be used in one skin, the last definition will be applied.</p>
+        <h4>IMAGE definition template</h4>
+        <p>separated by commas<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="image_txt">//Definition of SRC,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_IMAGE,0,0,0,0,0,0,1,1,0,0
+//Defining daylight saving time,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_IMAGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_IMAGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab-delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="100" readonly="readonly" name="image_csv">//Definition of SRC (NULL) gr x y w h div_x div_y loop timer
+#SRC_IMAGE 0 0 0 0 0 0 1 1 0 0
+//Defining daylight saving time (NULL) time x y w h acc a r g b blending filter angle central loop timer op1 op2 op3
+#DST_IMAGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_IMAGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+        </p>
+        <h3><a name="quick">Parameters Quick Reference Table</a></h3>
+        <p><img alt="teigi06.gif" src="teigi06.gif" border="0" height="300" width="1304"></p>
+        <h3><a name="animation">animation sample</a></h3>
+        <p>When animating using skin csv parameters, several lines of DST are required.<br>Because the parameter values ​​change on each row, the values ​​between them are automatically interpolated.</p>
+        <p>This is a very important characteristic because it is used in the blinking animation using the cycle value mentioned above.<br>Below are examples of image changes depending on each parameter. I think if you keep this in mind, you can broaden your horizons.</p>
+        <h4>No animation</h4>
+        <p><img alt="csv_default.gif" src="csv_default.gif" border="0" height="76" width="1177"></p>
+        <p><img alt="motion_default.gif" src="motion_default.gif" border="0" height="120" width="240"></p>
+        <h4>Coordinate movement</h4>
+        <p><img alt="csv_move_x.gif" src="csv_move_x.gif" border="0" height="91" width="1177"></p>
+        <p><img alt="motion_move_x.gif" src="motion_move_x.gif" border="0" height="120" width="240"></p>
+        <h4>color change</h4>
+        <p><img alt="csv_color.gif" src="csv_color.gif" border="0" height="91" width="1177"></p>
+        <p><img alt="motion_color.gif" src="motion_color.gif" border="0" height="120" width="240"></p>
+        <h4>rotate</h4>
+        <p><img alt="csv_angle.gif" src="csv_angle.gif" border="0" height="91" width="1177"></p>
+        <p><img alt="motion_angle.gif" src="motion_angle.gif" border="0" height="120" width="240"></p>
+        <h4>transparency</h4>
+        <p><img alt="csv_alpha.gif" src="csv_alpha.gif" border="0" height="91" width="1177"></p>
+        <p><img alt="motion_alpha.gif" src="motion_alpha.gif" border="0" height="120" width="240"></p>
+        <h4>acceleration</h4>
+        <p><img alt="csv_acc.gif" src="csv_acc.gif" border="0" height="91" width="1177"></p>
+        <p><img alt="motion_acc.gif" src="motion_acc.gif" border="0" height="120" width="240"></p>
+        <h4>Zoom in/Zoom out</h4>
+        <p><img alt="csv_wh.gif" src="csv_wh.gif" border="0" height="91" width="1177"></p>
+        <p><img alt="motion_wh.gif" src="motion_wh.gif" border="0" height="120" width="240"></p>
+        <h4>No interpolation</h4>
+        <p>Since the Acc value cannot be specified in detail, if you want to move parts quickly, you need to shorten the time in 1ms intervals or use div split animation.</p>
+        <p><img alt="csv_non_interpolation.gif" src="csv_non_interpolation.gif" border="0" height="226" width="1177"></p>
+        <p><img alt="motion_non_interpolation.gif" src="motion_non_interpolation.gif" border="0" height="120" width="240"></p>
+    </div>
+</body>
+
+</html>

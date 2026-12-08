@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>LR2beta3 skin csv specification advanced edition</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body {
+            font-size: 12px;
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        p {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h4:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>others</h2>
+    <div id="content">
+        <a id="timing" name="timing">
+            <h4>File loading timing and operation timing in LR2 skin</h4>
+        </a>
+        <p>There are two patterns for the timing of loading image files in LR2 skin.<br>Since it does not depend on the OS or the main unit version, we can only say that it "depends on the PC" at present.<br>Either when the skin action starts or when the definition action starts. It's not skin dependent, which is a little annoying.<br>
+            <br>In the latter case, especially if it is a play skin, there will be more parts to refer to after the song starts,            <br>Just in case you use a large image so that it works fine in either case. <a title="DX3+cb6" target="_blank" href="http://www.geocities.jp/cbrk803832/">DX3+cb6</a> Let's preload the parts like this.<br>(If the first note stutters on PlaySkin, this is the cause.)<br>
+            <br>In other words, making a skin compatible with OA DX+ LINK may put some pressure on memory.<br>I boasted on Twitter that "the load doesn't change," but I only recently learned that there are two ways to do it. sorry.</p>
+        <h4><a id="abend" name="abend"></a>Skin type and ease of removal</h4>
+        <p>In my experience, the less background processing there is, the higher the tolerance for abnormal terminations, except for ``abnormal terminations for which the reason is completely unknown.''<br>With most skins, the main unit operates at its limit, so if you perform a poor operation or use an unreasonable skin configuration, it will easily fall off.<br>Result-type skins only internally display play results and communicate with LR2IR, so even if you stuff a lot of things into them, they work surprisingly normally.</p>
+        <a id="fps" name="fps">
+            <h4>DST definition and fps</h4>
+        </a>
+        <p>This is probably a story limited to XP environments.<br>In the LR2 skin, the output fps will drop when displaying a huge amount of parts at the same time. In severe cases, it can go down to about half. DX+'s title effect TYPE-6 is a typical example.<br>(1050 images move in 1.5 seconds, then 1050 images move in 1.5 seconds)</p>
+        <p>The title effect completely stops the operation with an OP branch and loop=-1 after the operation is finished, but once the fps drops, it will not return to its original state while the skin is running.<br>Also, in terms of the number of csv lines, TYPE-3 has almost the same length, but the time specification is more complicated here, and the number of definitions is 350, so there was no significant fps drop.<br>In other words, it has nothing to do with the number of rows in the csv.<br>This result shows that the output fps depends on the maximum instantaneous production definition number.<br>
+            <br>From the behavior when using vertical synchronization, the output fps is considered to be the minimum key input interval of LR2, so<br>Lower output fps = blurred key input timing = lower score. Make the play skin as light as possible.            <br>Reference: <a href="http://stairway.sakura.ne.jp/bms/delay.htm">Introduction to LR2 delay countermeasures - Stairway</a>. Consideration at the bottom of</p>
+        <p>Win7's maximum output fps is inferior to XP, but unlike XP, fps is stable, and even if the number of production definitions increases, the rate of decrease in fps is much smaller than that of XP.<br>In addition, the fps that drops during skinning will return to normal once the parts have finished working.<br>
+            <br>In theory, if the fps is higher than the refresh rate of the monitor, there should be no effect on the appearance, but<br>On XP, where the value fluctuates greatly depending on the load, notes often drop frames even if the speed is around 2600fps while playing a song. (Especially noticeable with 2pss encoded video BGA)</p>
+        <p>From experience, Notes' falling animation will be more stable if there is less variation in fps than if the maximum fps is simply high.<br>Regarding skin behavior, I think Win7 is more suitable for LR2.</p>
+        <a id="resolution" name="resolution">
+            <h4>Image part resolution and drawing area</h4>
+        </a>
+        <p>I thought that the skin load depended on the actual resolution of the image file, but it seems that it is actually closely related to the drawing resolution.<br>(Even if the image file is the same, reducing the size on the DST side will reduce the load)<br>Also, the parts that protrude outside the screen<u>drawing is not done</u>Apparently, it cannot be directly related to the decrease in fps.<br>*It will be slightly affected by the number of production definitions above.<br>
+            <br>By the way, when I loaded an 8192x8192 image, RB song selection worked normally, but DX+ died instantly.<br>I think there is a reading resolution limit somewhere on the main body side.<br>I haven't looked into the details because the font image is probably involved, but even if I loaded 8192x8192, the RB song selection did not change.<br>It seems that it can withstand about 2048x2048x16 sheets.</p>
+        <a id="memory" name="memory">
+            <h4>Skin parts and memory load</h4>
+        </a>
+        <p>I don't know the details, but since it's a program,<br>If the total resolution of all image files used in a skin increases, memory consumption will surely increase. Additionally, fps will drop as well.<br>
+            <br>The default song selection font says "Size is recommended to be a multiple of 256", so<br>It would be more stable if skin images also adopted this format to some extent.<br>That's what I thought, but there wasn't much of a difference in the actual fps, so I ignored the gun for my skin.<br>Wouldn't it be better if it were a multiple of 16? That's about it.<br>(It may be different if all image sizes are the same.)<br>
+            <br>It is said that it is desirable for the image size used in PC games, not just LR2, to be a power of 2.<br>This seems to be related to the fact that the minimum unit of image file resolution that can be read is a power of 2.<br>For example, when referencing a 257x257 image, it seems to be 512x512 internally. (I don't know the details)</p>
+        <p>In addition to this, it may be possible to make it even more lightweight by using a "format for textures" such as tga/dds.<br>I suspect this is the reason why the LR2 Defoskin is unusually light.<br>
+            <br>Also, for our skin, all image files use the highest compression of PNG format, with an emphasis on versatility.<br>When uncompressed TGA was compressed by DXA, the rendering was slightly faster, and the fps increased by about 3%.<br>(With DXA compression, even uncompressed TGA can be reduced to almost the same size as PNG format depending on the number of colors)</p>
+        <p>In an environment where the file loading speed is negligible, such as when booting from an SSD,<br>The rendering speed is mostly dependent on the GPU, so it's not bad, but it's also a good idea to deploy DXA every time you make corrections.<br>Basically, it may be safe to use it only in font images.<br>(The folder expansion speed on the song selection screen may be slightly faster, so there is no reason to use it for anything other than fonts.)</p>
+        <p>I didn't understand the difference between TGA and DDS at all, but the VRAM usage was the same in bytes as in PNG format, so<br>I don't think changing the image format will prevent LR2 from crashing anyway.<br>
+            <br>The memory leak is a problem on the LR2 main unit, so it cannot be avoided even by adding memory.<br>If you worry too much about it, you won't be able to release it no matter how long it takes, so it's easier to produce if you take it to a certain extent.<br>If you avoid the operations that cause it to fall, it won't fall that much in the first place, and on the other hand, no matter how light skin you use, it will fall if you load extremely heavy BMS.</p>
+    </div>
+</body>
+
+</html>

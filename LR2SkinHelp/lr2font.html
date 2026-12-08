@@ -1,0 +1,517 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>Extended definition</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body,
+        textarea,
+        td {
+            font-size: 12px
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        div > p,
+        div > table {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 3em;
+            margin-left: 10px;
+        }
+        
+        h3 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h3:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        li h4 {
+            margin-bottom: 0px;
+        }
+        
+        ul.link li,
+        ul.index li {
+            display: inline-block;
+            font-size: 12px;
+        }
+        
+        ul.link,
+        ul.index {
+            margin-left: -20px;
+            font-size: 0px;
+        }
+        
+        ul.link li:nth-of-type(n+2) {
+            margin-right: 10px;
+        }
+        
+        ul.index li {
+            margin: 0px 10px 10px 0px;
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 3px;
+        }
+        
+        td ul li {
+            margin-bottom: 1.1em;
+        }
+        
+        blockquote > p,
+        blockquote > table {
+            margin-left: 20px;
+        }
+        
+        blockquote > h3 {
+            width: 600px;
+            margin-top: 2em;
+        }
+        
+        span.strike {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="content">
+        <h2>Registering fonts in LR2</h2>
+        <p>In LR2 skins, the image files to be used are specified with #IMAGE, and similarly, the fonts to be used are specified with the definition #LR2FONT.<br>At this point, you specify the lr2font file, which is a special format used for displaying text in LR2.<br>The entire string is converted into an image and stored, and based on that, each character is referenced on the main unit side and displayed as a string.<br>This alone functions similarly to a skin CSV, as it loads image file definitions and specifies each string using xywh.<br>This makes it possible to display text with gradients, which was not possible with LRem, and to color the outlines of characters.</p>
+        <p>If the lr2font file does not exist, or if image fonts are disabled in the LR2 SET UP options,<br>The "font installed on the PC" specified in the #FONT definition is used,<br>Although it may seem like it, the name value in the FONT definition is not actually recognized, so the font specified in the LR2 SET UP option is used.</p>
+        <ul class="index">
+            <li><a href="#lr2font">#LR2FONT</a></li>
+            <li><a href="#font">#FONT</a></li>
+            <li><a href="#lr2font_more">lr2font file specification details</a></li>
+            <li><a href="#fontutil">FontUtil</a></li>
+            <li><a href="#r">Identification characters for certain functions</a></li>
+            <li><a href="#dxa">Font data and DXA compression</a></li>
+        </ul>
+        <h3><a name="lr2font">#LR2FONT</a></h3>
+        <p>It's almost the same as the #IMAGE definition. Enter the "relative path from LR2body.exe" for the lr2font file you want to specify.<br>And like #IMAGE, numbers are automatically assigned from the main body side in the order they are written: 0, 1, 2… and this value (font value in the case of TEXT definition) is specified with SRC_TEXT.<br>If the next character in the path is 1, the setting to disable image fonts will be overridden, and image fonts will always be used.</p>
+        <p><img title="#LR2FONT" alt="#LR2FONT" src="lr2font.gif"></p>
+        <p>At this point, it will be useful later if you also include the font size of each lr2font as a comment, in addition to the font value.</p>
+        <p>Link Sensibility:<a href="hanyou.html#src_text">#SRC_TEXT</a></p>
+        <h3>#FONT</h3>
+        <p>The lr2font file specified in the #LR2FONT definition does not exist, or the #LR2FONT definition itself does not exist.<br>Alternatively, it is only used if the "Disable image fonts" option is checked in SET UP.<br>As with #LR2FONT, font values are assigned in the order they are written: 0, 1, 2... (Counted independently of the number of #LR2FONT definitions)</p>
+        <p>The format is the same as LRem, the predecessor of LR2, and since it uses fonts installed on the PC, it has less load and more stable operation than image fonts.<br>
+      <span class="strike">However, if you don't have the font, it will be displayed using an alternative font, and it's not uncommon for the appearance to change with each display size.<br>I've never seen an LR2 skin that uses this as the main skin. You can't even specify the character spacing.</span></p>
+        <p>When I actually tried using it, I found that specifying the font by the name value did not work.<br>The reference font seems to be fixed to the "Font when image font is disabled" specified in the LR2 SETUP option.</p>
+        <p>Also, the string defined in #FONT is rendered at the size specified by the size value, and then further scaled to the h value of #DST_TEXT before being displayed.<br>If the font sizes are different, it is better to divide them into separate font definitions as much as possible for a cleaner display.</p>
+        <p><img alt="font.png" src="font.png" border="0" height="33" width="385"></p>
+        <p>Here are the details of each parameter.</p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">size</td>
+                    <td valign="top">Size is specified in pixels. It's just as it says.<br>As mentioned above, it will be displayed more clearly if it is aligned with the h value of #DST_TEXT.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">thick</td>
+                    <td valign="top">Specify thickness. Is this also in px units?</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">aa/edge</td>
+                    <td valign="top">
+                        <p>Options for display characters.
+</p>
+                        <p>0: Normal
+                            
+<br> 1: With outline
+                            
+<br> 2: Anti-aliasing (blurring)
+                            
+<br> 3: Outline + Anti-aliasing
+</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">name</td>
+                    <td valign="top">
+                        <p>Not available.
+                            
+<br><span style="text-decoration:line-through;">Specify the font name. You must enter the exact font name.
+<br>                You can set any number of alternative fonts in the cells to the right of this one, in case the specified font is not available.</span></p>
+                        <p><span style="text-decoration:line-through;">Options for display characters.
+<br>0: Normal
+                            
+</span></p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p> 1: With outline
+                            
+<a href="hanyou.html#src_text">#SRC_TEXT</a></p>
+        <h3><a name="lr2font_more"> 2: Anti-aliasing (blurring)
+                            
+</a></h3>
+        <p> 3: Outline + Anti-aliasing
+<br>Not available.
+                            
+</p>
+        <blockquote style="MARGIN-RIGHT: 0px" dir="ltr">
+            <h3><a name="Size">#S</a></h3>
+            <p><img title="S" alt="S" src="s.png"></p>
+            <p>Specify the font name. You must enter the exact font name.
+<br>                You can set any number of alternative fonts in the cells to the right of this one, in case the specified font is not available.</p>
+            <h3><a name="customfile">#M</a></h3>
+            <p><img title="M" alt="M" src="m.png"></p>
+            <p>Options for display characters.
+</p>
+            <h3><a name="t">#T</a></h3>
+            <p><img title="T" alt="T" src="t.png"></p>
+            <p>0: Normal
+                            
+<br> 1: With outline
+                            
+<br> 2: Anti-aliasing (blurring)
+                            
+<br> 3: Outline + Anti-aliasing
+</p>
+            <p>Not available.
+                            
+</p>
+            <h3><a name="r">#R</a></h3>
+            <p><img title="R" alt="R" src="r.png">
+                <p/>
+                <p>Specify the font name. You must enter the exact font name.
+<br>                You can set any number of alternative fonts in the cells to the right of this one, in case the specified font is not available.</p>
+                <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                    <tbody>
+                        <tr>
+                            <td>Options for display characters.
+</td>
+                            <td>0: Normal
+                            
+<br> 1: With outline
+                            
+<ul>
+                                    <li>0 ～ 255
+                                        <br> 2: Anti-aliasing (blurring)
+                            
+</li>
+                                    <li>256 ～ 8126
+                                        <br> 3: Outline + Anti-aliasing
+</li>
+                                    <li>8127 ～ 15306
+                                        <br>Not available.
+                            
+</li>
+                                </ul>Specify the font name. You must enter the exact font name.
+</td>
+                        </tr>
+                        <tr>
+                            <td>                You can set any number of alternative fonts in the cells to the right of this one, in case the specified font is not available.<br>
+                            </td>
+                            <td>Options for display characters.
+<br>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">xywh
+                                <br>
+                            </td>
+                            <td>0: Normal
+                            
+<br>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p> 1: With outline
+                            
+<br> 2: Anti-aliasing (blurring)
+                            
+</p>
+                <p> 3: Outline + Anti-aliasing
+<br>Not available.
+                            
+<span style="font-weight: bold;">Specify the font name. You must enter the exact font name.
+</span></p>
+                <p>                You can set any number of alternative fonts in the cells to the right of this one, in case the specified font is not available.</p>
+                <p>Options for display characters.
+</p>
+        </blockquote>
+        <h3><a name="fontutil">FontUtil</a></h3>
+        <p>0: Normal
+                            
+<br> 1: With outline
+                            
+<br> 2: Anti-aliasing (blurring)
+                            
+<a target="_blank" href="http://wikinavi.net/vipgamecreator/index.php?%E3%82%B2%E3%83%BC%E3%83%A0%E3%81%AB%E4%BD%BF%E3%81%88%E3%82%8B%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88"> 3: Outline + Anti-aliasing
+</a>。</p>
+        <p>Not available.
+                            
+<br>Specify the font name. You must enter the exact font name.
+</p>
+        <p><img alt="FontUtil" src="fontutil.png"></p>
+        <blockquote style="MARGIN-RIGHT: 0px" dir="ltr">
+            <h3>                You can set any number of alternative fonts in the cells to the right of this one, in case the specified font is not available.</h3>
+            <p>Specify SHIFT-JIS.txt, which is in the sample folder.
+                
+<br> It is not known what will happen if something other than this is used.
+            
+</p>
+            <h3>Map file
+</h3>
+            <p>Specify the bmp file for the gradient or texture.
+                
+<br> At first glance, it looks like it is fixed at 64x64, but in reality, a texture of a size that matches the output font size is required.
+                
+<br>
+                <br> Example: Preview when applying a 64x64 black and white texture to size 50 characters
+                
+<br>
+                <img alt="texture_size" src="texture_size.gif">
+                <br>
+            </p>
+            <h3>Output data name
+</h3>
+            <p>This is the name of the lr2font file to be output.<br>Specify SHIFT-JIS.txt, which is in the sample folder.
+                
+</p>
+            <h3> It is not known what will happen if something other than this is used.
+            
+</h3>
+            <p>Map file
+<br>Specify the bmp file for the gradient or texture.
+                
+</p>
+            <h3> At first glance, it looks like it is fixed at 64x64, but in reality, a texture of a size that matches the output font size is required.
+                
+</h3>
+            <p> Example: Preview when applying a 64x64 black and white texture to size 50 characters
+                
+<br>
+                <br>Output data name
+<br>This is the name of the lr2font file to be output.<br>Specify SHIFT-JIS.txt, which is in the sample folder.
+                
+<br>
+                <br> It is not known what will happen if something other than this is used.
+            
+<br>Map file
+<br>Specify the bmp file for the gradient or texture.
+                
+<br> At first glance, it looks like it is fixed at 64x64, but in reality, a texture of a size that matches the output font size is required.
+                
+<br>
+                <br> Example: Preview when applying a 64x64 black and white texture to size 50 characters
+                
+<br>
+                <img alt="Extrusion example" src="font_oshidashi.gif">
+                <br>
+                <br>Output data name
+<br>This is the name of the lr2font file to be output.<br>Specify SHIFT-JIS.txt, which is in the sample folder.
+                
+<br>
+                <br> It is not known what will happen if something other than this is used.
+            
+<br>
+                <img alt="RBDan Riza Font" src="rb_grade.png"></p>
+            <h3>Map file
+</h3>
+            <p>Specify the bmp file for the gradient or texture.
+                
+<br> At first glance, it looks like it is fixed at 64x64, but in reality, a texture of a size that matches the output font size is required.
+                
+<br> Example: Preview when applying a 64x64 black and white texture to size 50 characters
+                
+<br>Output data name
+</p>
+        </blockquote>
+        <h3><a name="r">This is the name of the lr2font file to be output.</a></h3>
+        <p>This is a dedicated identifier mainly used for RB results and rank results.
+            
+<br> For how to use, refer to each skin csv and lr2font.
+        
+</p>
+        <h4>Identifier for background branching by rank for rank results
+</h4>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;"><strong>Character number
+</strong></td>
+                    <td style="text-align: center;"><strong>Character string
+</strong></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3913</td>
+                    <td style="text-align: center;">First
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">5041</td>
+                    <td style="text-align: center;">Second
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3599</td>
+                    <td style="text-align: center;">Third</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3628</td>
+                    <td style="text-align: center;">Four
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3228</td>
+                    <td style="text-align: center;">Five
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">6170</td>
+                    <td style="text-align: center;">Saturday
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3701</td>
+                    <td style="text-align: center;">Seven
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">5226</td>
+                    <td style="text-align: center;">Eight
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">2979</td>
+                    <td style="text-align: center;">Nine
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3868</td>
+                    <td style="text-align: center;">Ten
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">2566</td>
+                    <td style="text-align: center;">All</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">5229</td>
+                    <td style="text-align: center;">Sent
+</td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>Identifier for IR message branching
+</h4>
+        <p>*Excerpted from the binary of LR2body.exe
+</p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;"><strong>Character number
+</strong></td>
+                    <td style="text-align: center;"><strong>Character string
+</strong></td>
+                    <td><strong>Content
+</strong></td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">625</td>
+                    <td style="text-align: center;">Th
+</td>
+                    <td>This song cannot be registered in IR.</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">788</td>
+                    <td style="text-align: center;">S
+</td>
+                    <td>Failed to connect to the server
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">792</td>
+                    <td style="text-align: center;">S
+</td>
+                    <td>Score sent
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">4624</td>
+                    <td style="text-align: center;">Solo
+</td>
+                    <td>Songs that have never been played solo will not be registered in the IR.
+</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">4664</td>
+                    <td style="text-align: center;">Delay
+</td>
+                    <td>The score will not be saved because the delay rate exceeded the specified value.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>In RB Results, "Server maintenance is currently underway" has also been created, but this is probably not a message for the Results screen, so it has been omitted.
+</p>
+        <ul class="link">
+            <li>Related links:
+</li>
+            <li><a href="hanyou.html#src_text">#SRC_TEXT</a></li>
+            <li><a href="application.html#text_parts">Text-linked parts
+</a></li>
+            <li><a href="application.html#txt2bargraph">Bar graph using text definitions
+</a></li>
+        </ul>
+        <h3><a name="dxa">Font data and DXA compression
+</a></h3>
+        <p>The file extension will be .dxa. I think it's probably DirectX Archive.
+            
+<br> You can think of it as a dedicated compression format that allows you to directly reference the contents from the DirectX library.
+            
+<br> You can compress with LR2files\Skin-related documents\DxaEncode.exe and decompress with DxaDecode.exe.<br> Since the path specification can be used as-is in its pre-compression state, it is common to use DXA compression when distributing.
+        
+</p>
+        <p>In LR2, DXA compression is not recognized for any files other than image files in general and lr2font files.
+            
+<br> Normally, even with DXA compression, the file size hardly changes, but in the case of TGA format without RLE compression, it can be compressed to about the same as the highest compression PNG format.
+        
+</p>
+        <span style="margin-left: 10px;font-weight: bold;">Advantages
+</span>
+        <ul>
+            <li>Reduction in the number of files
+</li>
+            <li>(In the case of the aforementioned uncompressed TGA) Faster image data loading
+</li>
+        </ul>
+        <span style="margin-left: 10px;font-weight: bold;">Disadvantages
+</span>
+        <ul>
+            <li>Since the lr2font is locked by the LR2 process across the entire DXA, it is also impossible to edit text string images while the skin in question is being used in LR2 (because DXA cannot be expanded).</li>
+            <li>Extraction and recompression are cumbersome when making changes or modifications</li>
+        </ul>
+    </div>
+</body>
+
+</html>

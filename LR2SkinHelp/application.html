@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8>
+    <title>Extended version of the LR2beta3 skin CSV specification</title>
+    <meta name="author" content=".RED">
+    <meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <style type="text/css">
+        body {
+            font-size: 12px;
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        p,
+        video {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h4:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        h4.expert {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(red, black);
+            background: -webkit-gradient(linear, left top, left bottom, from(red), to(black));
+            background: -ms-linear-gradient(top, red, black);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#FF0000', endColorstr='#000000', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+            color: white;
+            wont-weight: bold;
+        }
+        
+        h4.expert:before {
+            width: 5px;
+            display: inline-block;
+            background: #FF8000;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        .entry2 {
+            margin-left: 30px;
+        }
+        
+        .caution {
+            padding-left: 1em;
+            text-indent: -1em;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Application Definition</h2>
+    <div id="content">
+        <a id="skin_type" name="skin_type">
+            <h4>Key configuration, skin selection and skin type</h4>
+        </a>
+        <p>Because there are no skin-specific definitions for key configuration and skin selection.<br>Some functions can be referenced regardless of skin type, so they can be "pseudo-implemented in another skin", such as RB song selection.<br>
+            <br>
+            <span style="text-decoration: line-through;">The skin preview in the current version of LR2 no longer uses special definitions, so it was possible to implement this using RB song selection, but the reason we decided against this was because there was not enough space.<br>(Parts of the skin preview always reload in the background when you switch skins or skin options, so the loading doesn't change even if you hide the preview.)<br>Also, I didn't save the key configuration because I don't use it often and it would be a problem if the mouse or buttons failed.<br>
+            <span style="font-size:x-small;">Looking back, I think it would have been more like CS if skin selection and key customization were combined into one.</span></span>
+        </p>
+        <p>It looks like there are other restrictions besides the skin in question. The skin preview cannot be used outside of Skin Select, and the keymap cannot be changed outside of Key Config.<br>Although this is not very practical, it is possible.</p>
+        <p>
+            <a href="effector_play.png" target="_blank"><img src="effector_play.png" alt="effector_play" border="0" height="240" width="320">
+            </a>
+        </p>
+        <p>*Image is for illustrative purposes only.</p>
+        <a id="option_change" name="course">
+            <h4>Daylight Saving Time in LR2</h4>
+        </a>
+        <p>I originally should have written this in the specs section, but it was pretty interesting so I decided to implement it.<br>In LR2, song-related parameters generally do not change between song selection → decision → playback → result (→ course result).<br>(The state of the song parameter in the current skin will be saved in the next skin)<br>It's obvious for now, but I put it together the other day. <a title="DSTOptional motion analysis system" target="_blank" href="https://twitter.com/right_stick/status/408613442119950336">Optional DST Motion Analysis System</a> When I tried different things, I found that most of the option values ​​carried over between the results and the song selection.<br>Having tried several patterns, it seems that most of the options from op70 to 349 can be transferred.<br>Some options already return strange values ​​on the song selection screen right after launching LR2, so I think it would be better to have an environment where you can independently analyze the working DST options when implementing it.<br>
+            <br>For now, I’ll just summarize the results of a quick test at home. When using this method, avoid using the following values ​​as much as possible.</p>
+        <ul>
+            <li>The OP80 series does not work properly with anything other than the game skin.</li>
+            <li>It is not possible to determine whether the values ​​op100–145 are current.</li>
+            <li>For the op280 series, one of the values ​​is always on in any scene (usually 280 or 289)</li>
+            <li>Updated op333 trial not working properly except results (almost always ON)</li>
+        </ul>
+        <p>*Control options have slightly different slot fanout and IF fanout characteristics. (Everything listed here represents the results of IF branch measurements)</p>
+        <p>Using this, for example, you can accurately determine the background of the song selection screen after clearing AAA at a score of ☆12 or higher using the red scale.<br>I can't help with the choice of background music, so I can't deny that it feels like it's still a step away from the old CS series, but my dreams are expanding. I wish I had known sooner.<br>
+            <br>Additionally, it appears that results cannot be transferred from the course.<br>Since this was moved from the skin selection results preview, I think it will be faster to check the operation from here.</p>
+        <p class="caution">*To display a clear preview of the result in the skin preview, display a preview of the playing skin immediately after starting the skin selection operation.<br>You need to keep an eye on the song progress bar until it stops. If you switch to another skin before this time, it will be considered FAILED.<br>The results screen displayed using this method will inevitably be a completely clean competition with 100% score/score.<br>By the way, this is the only way to view the results screen during autoplay.</p>
+        <p>Related links: <a href="specification.html#skinselect">Characteristics of the skin selection screen</a></p>
+        <a id="dummy" name="dummy">
+            <h4>Definition of pseudo-judge/pseudo-combo</h4>
+        </a>
+        <p>Typically the judge and combo use the definitions NOWJUDGE_1P and NOWCOMBO_1P respectively.<br>Since only one of the evaluation options in op240 and 260 (1P PERFECT to 1P empty POOR, 2P PERFECT to 2P empty POOR) will be included in any situation,<br>timer46 1P By combining the rating timer and each rating option and referring to the rating image,<br>You can customize a solution definition without using the NOWJUDGE definition.</p>
+        <p>Similarly, you can create a combination definition by combining timer46 and each evaluation option and defining a NUMBER num104 1P nowcombo definition.<br>(However, the value of num104 nowcombo may be delayed compared to the real combo)<br>
+        </p>
+        <p>Since the original definition is a special definition, operation slot branching cannot be used, so the movement for each solution will be the same from start to finish.<br>If you use pseudo-defines, you can dynamically change the movement depending on the operation slot (although the combo will sometimes be delayed).<br>It can be used in a variety of ways, such as to switch ratings based on rank and number of calibers.</p>
+        <p>Putting this together, I realized that special definitions such as NOWJUDGE and NOWCOMBO,<br>When using noshift0, the judge and combo are treated as one definition and only need to center the whole thing.<br>If noshift1, that is, the shift of the x coordinate to the left depending on the number of digits in the combination, is not taken into account, then this definition does not need to be used at all.<br>(The activation conditions for determination based on the index value of NOWJUDGE and NOWCOMBO are the same as for op240 and 260 series)</p>
+        <a id="triple" name="triple">
+            <h4 class="expert">3-row combination</h4>
+        </a>
+        <p>Example of using 1 pseudo-judge and combo.<br>
+            <iframe style="border:solid 1px #CCC;" src="http://ext.nicovideo.jp/thumb/sm19690951" frameborder="0" height="176" scrolling="no" width="312">&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; ;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;a mp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;a href="http://www.nicovideo.jp/watch/sm19690951"&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;am p;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; mp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; LEAR&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; p;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/a&amp;amp;amp;amp;amp;amp;amp; mp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp; amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;</iframe>
+            <br>
+            <a href="http://lapislazuri-4.dyndns.info/pms/" target="_blank" title="LP EX">LP EX</a> Although I did give Misty some tips when implementing the three row combination in<br>I'm not sure, since the actual definition was much more complex than .RED expected, but I'll give it a quick rundown.<br>
+        </p>
+        <ul>
+            <li>Refer to the solution symbol and combination meaning with the definition using op240 series and timer46.</li>
+            <li>When the 1–3/7–9 key timer is running, close the combination display track cover on the opposite side.</li>
+            <li>When the 456-key timer is activated, the center combination display takes priority.</li>
+        </ul>
+        <p>
+            <br>I think that's basically true.<br>I tried to make a 3D diagram of the alley's structure, but it was too complicated and didn't make much sense...</p>
+        <p>
+            <a href="3line_judge.png" target="_blank"><img src="3line_judge.png" alt="3line_judge" border="0" height="256" width="320">
+            </a>
+        </p>
+        <p>The three-column judging display is now available. <a href="http://lapislazuri-4.dyndns.info/pms/" target="_blank" title="LP EX">LP EX</a> Since it is implemented in<br>See OA_LP_EX/standard/common_csv/3line_frame.csv and 3line_judge.csv for details.<br>
+            <br>Due to a structural flaw, notes appear on top of the combo display and the combo display moves to the side momentarily.<br>A wonderful technique that slightly exceeds the capabilities of the 9-key .RED skin for LR2.</p>
+        <a id="3rdmix" name="3rdmix">
+            <h4 class="expert">Combined digit branching using pseudo-definition and true definition</h4>
+        </a>
+        <p>An example of using 2 pseudo-judges and a combo. This is a reference to the number of digits when used in conjunction with a real judge.<br>The specific behavior is something like: "When 10 combinations are exceeded, the score letters begin to glow" in a certain version of a certain game.<br>(At that time there was no concept of Picagra, and the letters of the sentence simply flashed by.)</p>
+        <p>The most important features of this application are NOWJUDGE and NOWCOMBO.<br>This is mostly a bug and not a specification, but the key to this method is to take advantage of it.</p>
+        <p>The relationship between NOWJUDGE and NOWCOMBO parameters and display coordinates is shown in the figure below.</p>
+        <p>
+            <img src="combo_align.gif" alt="NOWJUDGEandNOWCOMBORelationship between parameters and display coordinates" width="272" height="358" borde="0">
+        </p>
+        <p>If you think of it simply as defining a skin, align0 is useless regardless of noshift.<br>If you look closely, the only thing you can see is that raising a digit creates a space in the original position.<br>The X move width at this time is equal to the value of DST_NOWCOMBO_w/2, that is, if you create NOWCOMBO using 10 1280 pixel wide numeric images.<br>As soon as the number goes up, the numerical coordinates of the combination are shifted to the left by 640 pixels and automatically disappear from the screen.<br>If you set NOWJUDGE to noshift 0, it will shift to the left the same width as NOWCOMBO and disappear from the screen.<br>If you put a pseudo judge and a pseudo combo on the back, it becomes a "decision that changes when you connect 10 combos."</p>
+        <p>The layout configuration image is like this. The xy coordinates of NOWCOMBO are relative coordinates of NOWJUDGE, so the calculations are a little tricky.</p>
+        <p>
+            <a target="_blank" href="extra_judge.gif"><img src="extra_judge.gif" alt="NOWCOMBOSpecified coordinates of definition" width="843" height="60" borde="0">
+            </a>
+        </p>
+        <p>Also, the NOWCOMBO reference image is made using keta5,<br>This is done to ensure that the numbers do not get stuck and return to the screen when the combination value exceeds the ket. (This characteristic is similar to the definition of NUMBER)</p>
+        <p>Please note that it is not compatible with transparency or scaling as it is only capped at the top.<br>Since it is impossible to stop a pseudo definition from running, it will always run under the real definition.<br>If the motion is too bright, even if it contains less than 10 combinations, it may deviate from the original resolution and appear flickering.</p>
+        <p class="caution">*I tried setting up the pseudo-judge definition using the NUMBER + num104 definition, thinking I could find another way by referencing it by number of digits, but<br>It's possible that the load on detecting a 1280px wide NUMBER with 3 cycles x 3 blink colors was too high and even with forward detection the first note might stutter.</p>
+        <a id="bar_body" name="bar_body">
+            <h4>Coordinate interpolation and special placement of the DST_BAR_BODY definition</h4>
+        </a>
+        <p>When the DST_BAR_BODY definition is enabled or disabled, it moves by interpolating coordinates between the previous and next index values ​​when scrolling through the song list.<br>In addition, all dynamic elements displayed in the song panel, such as the song title and song difficulty, are specified using relative coordinates that are defined separately.<br>Regardless of the size of the song bar itself, it is always displayed in a fixed position.<br>For this reason, by making the song panel itself large enough and adjusting its position, you can display an image of the recording in the background of the song selection.</p>
+        <p>
+            <a target="_blank" href="5keys_select.gif"><img alt="5keys_select" src="5keys_select.gif" border="0" height="289" width="466"></a>
+        </p>
+        <p>The black part is the LR2 window, the gray frame is the size of one song bar, the ☆ sign and the song name are dynamic elements with relative coordinates, respectively.<br>The red arrow is the DST_BAR_BODY definition index value stream, and the orange ● is the recording image that will be placed in the song bar.<p>The green ☆ and ● are the surfaces of the record labels, which are played with a huge display of the difficulty level. A total of 50 colors can be used in 10 ways from 0 to 9 x 5 ways from beginner to crazy.<br>If this is implemented, two-digit difficulty levels will no longer be displayed.</p>
+        </p>
+        <p>If you directly connect the index value from point a (the end of the song list) to point d, then when scrolling the list it will cross the screen diagonally, so we will go to point b (off the right screen).<br>After that, position the song strip so that only the recording image from point c to point d is displayed on the screen so that it does not overlap the screen.</p>
+        <p>In the reference image, only three entries are displayed in the LR2 window, but the coordinates of point d and point h are also prepared to account for the movement of the coordinates when they disappear from the screen.<br>In other words, in a music selection skin with this configuration, the number of entries you want to display on the screen + 4 coordinates when moving off screen (b, c, d, h) is the number of definitions needed in addition to the actual list of songs.<br>With the DST_BAR_BODY definition you can have up to 30 bars of songs, so in this case the number that can be used as a list of songs is 30-3-4, which means 23.</p>
+        <video autoplay loop height="272px" width="480px">
+          <source src="5th_sample.webm" type="video/webm">
+          <source src="5th_sample.mp4" type="video/mp4">
+          <p>To play the video, you will need a browser that supports the video tag.</p>
+        </video>
+        <p class="caution">*In fact, if you don't use a large enough x-coordinate value for point b, you may see it "disappear" as it disappears from the screen, so be careful.<br>Also, if the x-coordinate of point b is infinitely large, it is very likely that there is no need to define point c. (I haven't tried)</p>
+        <p class="caution">*If the song title is too long, it may appear on the screen, especially in step f.</p>
+        <p class="caution">*If you create a song panel definition with a size that includes recordings, you will inevitably need to create a folder panel, course panel, etc. of the same size.</p>
+        <a id="button_other" name="button_other">
+            <h4>Using button definitions other than buttons</h4>
+        </a>
+        <p>In DX+ I used it to flash the % symbol when using HAZARD/P-ATTACK/G-ATTACK, so I'll explain using that as a reference.<br>With the DST option you can only change between normal and red gauges, so you can't use conditions like "only when using HARD".<br>Therefore, we use a pseudo-behavior modification technique by treating the sensor selection button as part of the image.</p>
+        <p>
+            <a target="_blank" href="groove_button.png"><img alt="groove_button" src="groove_button.png" border="0" height="90" width="362">
+            </a>
+        </p>
+        <p>Place some fields labeled % as button images in part of the frame.<br>If you overlay this on top and display it blinking, it will appear as if the % number itself is blinking.<br>(For details, search DX+ AC7left.csv for "G-ATTACK Groove Cover")</p>
+        <p>Essentially, you can only "cover it on top", that is, show or hide it if the conditions are met.<br>Because it has only limited uses, it requires some ingenuity to implement, but it has a wide range of uses.<br>
+            <br>A similar method can also apply effects to groove gauge, but<br>The blinking of the pressure gauge is not translucent, but bright and dark, so you have to turn it again.<br>Also be aware that sensor related branches are difficult to maintain consistency with replays due to LR2 specifications.</p>
+        <p class="caution">*Normal/Red scale branching due to Daylight Saving Time Playskin will give priority to the scale option being used at that time in the IF branching.<br>(Daylight saving time settings associated with the sensor in replays have a delay when switching to one tempo)</p>
+        <a id="text_parts" name="text_parts">
+            <h4>Text related parts</h4>
+        </a>
+        <p>As an example, here is an explanation of the results from the RB course outcome assessments.<br>It's quite difficult to think about changing the background image based on rank, but I'm using the lr2font file to "represent only the kanji digits of the rank as a 640x480 image".<br>Using lr2font, define separate images for the kanji numbers 1 to 10 and the "Minna" character (hereafter referred to as the ID character) for Kaiden, use 1x480 images for all other characters, and set the definition of #M (character spacing) to -1.<br>This offsets each character by -1px, so regardless of the total number of characters, images of the first through tenth characters can be displayed at the specified position.</p>
+        <p class="caution">*If other characters are not properly defined, the behavior will be strange.</p>
+        <p>In the RB course results, we also assign the word "Hatsu" a 640x480 transparent image, shifting it 640 pixels to the right for the Insanity stage only, and displaying separate images for the Insanity and Normal levels.<br>For this reason, the width of each character is 1280x480 for both crazy and regular characters.</p>
+        <p>
+            <a target="_blank" href="course_result_font.png"><img alt="course_result_font" src="course_result_font.png" border="0" height="232" width="480">
+            </a>
+        </p>
+        <p>5 days before v1.00 was released, I realized that it was possible to display different images for insanity and normal use.<br>RB Course Liza uses different colors for display, but of course they don't have to be different colors.<br>
+            <br>As noted in the manual, when using this method only one character can be displayed at any time, the identification character on the left inevitably takes precedence.<br>For example, in the case of "15th Dan Certification", the result for 10th Dan will be displayed.<br>Additionally, although we received several requests upon release, it does not support half/full width alphanumeric designation for rank numbers.<br>The main reason was that it was just a hassle, but I couldn't immediately come up with a solution to the "10-step" notation.<br>
+            <br>An lr2font file in this format will be approximately the same regardless of who created it, so if you would like to use it, please contact us.<br>The file location is LR2files/Theme/RED_BELT/font/Gradefont_SPBG.lr2font.<br>Additionally, this lr2font file also uses relative links to the top hierarchy, so refer to it if you want to use a file in a slightly remote folder.<br>To define text on the cover side, look for "Treat text as background image" in LR2files\Theme\RED_BELT\CourseResult\grade.csv.<br>
+            <br>*The words "align right" in the comments next to the corresponding definitions are from the development stage, and alignment 0 (align left) is appropriate for the current format.<br>
+        </p>
+        <p class="caution">*I didn't realize this until some time after its release, but Kayden doesn't usually exist in the official LR2 ranks.<br>When using this method, Kaiden's results will only appear in the official Hakyou Kaiden rankings. Please note that he is rarely seen.</p>
+        <p class="caution">*I didn't implement this because the half/full width/uppercase/lowercase letters were problematic, but it is possible to create results for overjoy using any of the characters in "overjoy".<br>I stopped doing this because there was a high chance of an accidental explosion and I couldn't come up with an illustration of the top of a gorilla.</p>
+        <p class="caution">*The identification characters shown in the RB IR result message are different, but the same method is used.</p>
+        <a id="number_align" name="number_align">
+            <h4>Special reference to the combination of ket and alignment in the NUMBER definition</h4>
+        </a>
+        <p>align specifies whether the number is right (=0), left (=1), or center (=2) aligned, but if there are not enough numbers displayed, the value displayed will differ depending on the alignment.<br>
+            <br>Example: if keta=2 is used for an element that initially appears as 1234.</p>
+        <ul>
+            <li>If align=0, only 12 is displayed.</li>
+            <li>If align=1, only 34 is displayed.</li>
+            <li>When alignment = 2, only 12 is displayed.</li>
+        </ul>
+        <p>This allows you to reference only the first/last digit of a numeric value with the definition NUMBER keta=1, allowing for patterns that are not normally possible when using the DST option.<br>(If you refer to off-screen coordinates using a stupid numeric image, you may be referencing other digits than the first/last *<a title="Described later" href="#txt2bargraph">Described later</a>）
+            <br>
+            <br>Example. Display "No Misses" when the number of misses is 0.<br>　 Look at the number of misses using align0keta1 and enter "No Misses" only in the zero part of the number image.<br>→If the error is 10 or 20, the image will not be displayed as it will be 1 or 2, and the image will only be displayed if it is 0.<br>
+            <br>It can be used mainly for results such as displaying all of Lisa's RBs and clearing borders.<br>It's too expensive to reference anything other than the first/last numbers, so be careful when citing anything other than the results.<br>In addition, when previously in RB Lisa there was a problem with this reference method, we assumed that "the characteristics change depending on the direction of division."<br>Subsequent investigation later revealed that this was simply an error in the alignment indication. I apologize for any problems in this section.</p>
+        <p>
+            <br>
+        </p>
+        <a id="txt2bargraph" name="txt2bargraph">
+            <h4 class="expert">Histogram with text definition</h4>
+        </a>
+        <p>For more details <a title="ht51 -Deep Forest- v2" target="_blank" href="http://ht3217835367723874.web.fc2.com/index.html">ht51 -Deep Forest- song selection skin v2</a> link. Search ht51v2_select.csv for the phrase “madness bar.”<br>The key to this method is to "reference numerical data by number of digits using textual definitions."<br>Basic concept <a href="http://overactive.nobody.jp/" target="_blank" title="fivemania">fivemania</a> This method is similar to the dancer, but has the advantage that it does not require a black coating.<br>Since the definition of NUMBER can refer to numeric values ​​other than EX LEVEL, this method is essentially exclusive to EX LEVEL, but<br>This use of align can be applied to various other definitions, so it's worth keeping in mind.<br>
+            <br>Even when selecting RB songs, the EX LEVEL display function now needs to be adjusted so that it does not display "0" only when EX LEVEL = 0.<br>Since EX LEVEL can only be called with a text definition, I use the same technique to refer to a different image for each number of digits.<br>
+            <br>This is easier to visualize, so I'll explain it using RB's song selection as an example. (Strictly speaking, the illustration here is considered as the NUMBER of the definition of the text definition)<br>Bold black text is EX LEVEL, and green, red and blue symbols represent different definitions of text.<br>The figure shows the relevance and role of each definition. Note that although the y positions of each are offset in the figure, they actually appear at the same height.</p>
+        <p>
+            <a target="_blank" href="keta.png"><img alt="keta" src="keta.png" border="0" height="270" width="640">
+            </a>
+        </p>
+        <ul>
+            <li>When EX LEVEL is single digit (top of chart, EX LEVEL = 5)<br>The definition of red and green are shifted left and right respectively, so if it is a single digit, it will appear off-screen. (i.e. not displayed)<br>The screen in the center shows only blue resolution, and the madness level is 5.</li>
+        </ul>
+        <ul>
+            <li>When EX LEVEL consists of two digits (bottom of figure, EX LEVEL = 25).<br>The first and second digits of the red and green color definition appear on the screen, and at the same time, the blue definition extends beyond the screen.<br>The display at this time will show insanity level 25.</li>
+        </ul>
+        <p>If you make the blue definition "0" transparent, it will be defined as "the level number itself is not shown only when the insanity level is 0."<br>In ht51, use it in conjunction with the "NUMBER Definition Histogram Help" in the following explanation:<br>By defining TEXT → NUMBER processing → BARGRAPH processing, we implemented an almost perfect crazy level bar.<br>To put it here in explainer style, it is a combination of two definitions of application. Moge-laa is a true genius.<br>(If you look closely at the image, you will see that the display gets weird when EX LEVEL reaches 3 digits)<br>
+            <br>The only thing to be careful with is adjusting the width so that the clarity of the blue disappears from the screen when it is two digits long.<br>Although the definition itself is extremely difficult to understand, its stability is one of the highest among applied definitions.<br>Using this method, it is theoretically possible to create a graph using all the numbers that can be referenced in the text definition.<br>If the maximum value is fixed, you can probably create a pseudo slider.<br>This requires more overhead than "special reference to keta and alignment in the NUMBER definition" and consumes a significant number of font definitions.<br>If you want to implement this, then if you do not include it at the design stage, adding it later will be quite troublesome.</p>
+        <a id="number2bargraph" name="number2bargraph">
+            <h4 class="expert">Histogram using NUMBER definition</h4>
+        </a>
+        <p>It is also possible to implement NUMBER-defined plots and sliders using roughly the same structure as above.<br>The key here is to refer to separate images for the first and second digits.<br>I can't think of any interesting uses for .RED other than the groove size reference, so I'll use it as an example for now.<br>
+            <br>Refer to the first and second digits in separate NUMBER definitions and define them as overlapping.<br>The second number is similar to the bottom half of ht51 -Deep Forest- v2/Select/hakkyo_bar/hakkyo_bar_dai.png.<br>Please note that a special image of the sensor is required, with a hole cut only to display the first digit.<br>
+            <br>Depending on the alignment, the display position will shift unless it is the definition of a NUMER divided by 11 (with a 0 at the back).<br>Also, like the text definition above, you need to increase the width so that it doesn't actually overlap on the screen.</p>
+        <p>
+            <a target="_blank" href="graph.png"><img alt="graph" src="graph.png" border="0" height="200" width="500">
+            </a>
+        </p>
+        <p>When it reaches three digits (at 100%), the image will be the same as at 00%, so use op240 1P 100% to overlay the 100% scale on top.<br>
+            <br>Although it is somewhat heavy, in addition to the fact that the number of grains can be changed to any number, unlike the definition of GROOVEGAUGE,<br>You can turn off the animation on the right edge of the scale, which will make it a little more interesting.<br>However, the groove value specified in the NUMBER definition is in 2% increments, so even with this method the maximum is 50 grains.<br>If it's just for looks, you can use 100 grains, but they will still only move 2%.<br>
+            <br>In addition, although the clarity and size of the image will increase, it is possible to realize the original caliber animation by dividing the first digit of the caliber by branching by the size of the caliber of the grooves in the OP230 series.<br>In this case, you can set individual loops and timers in 10% increments so that you can create irregular animation patterns such as BPM lock, DJ rank lock, scale value lock, etc.<br>By the way, it is confirmed that the animation of the Classic scale will be tied to the BPM from the next version. The prototype was very good.<br>
+            <br>*You want a numeric image that shifts to the right one step per 2% increase.<br>
+            <br>
+        </p>
+        <p style="margin-left: 40px;">I've tried different things, but due to the characteristics of the main block, the split definition gives priority to the horizontal direction, so<br>Eventually the size will become dangerous if you don't determine the NUMBER of the horizontal division, so adjust the shape with the vertical division first and then<br>
+            <a href="gauge_row.png" target="_blank"><img src="gauge_row.png" alt="gauge_row" border="0" height="200" width="78">
+            </a>
+            <br>
+            <br>Sort horizontally<br>
+            <a href="gauge_column.png" target="_blank"><img src="gauge_column.png" alt="gauge_column" border="0" height="50" width="490">
+            </a>
+            <br>
+            <br>The easiest way is to copy it vertically and then create an animation template.<br>
+            <a target="_blank" href="gauge_animation.png"><img alt="gauge_animation" src="gauge_animation.png" border="0" height="200" width="490">
+            </a>
+            <br>
+        </p>
+        <p class="caution">*You can probably figure this out by looking at it, but it requires a much larger view compared to the original definition of the LR2 sensor.<br>(The prototype uses a size of about 1000x2000)</p>
+        <p>*In addition to the green and red indicator, you must create a green → red gauge (scale about 80%).<br>*Counting the number of grains is extremely difficult if it differs from 50 grains. (In addition to the above, a 4/5 grain mixed pattern is required)<br>
+            <br>Note that sensor related branches are difficult to maintain consistency with replays due to LR2 specs, so be careful.</p>
+        <p class="caution">*Normal/Red scale branching due to Daylight Saving Time Playskin will give priority to the scale option being used at that time in the IF branching.<br>(Daylight saving time settings associated with the sensor in replays have a delay when switching to one tempo)</p>
+        <a id="include_csv" name="include_csv">
+            <h4>Accidentally access a set of multiple child CSV files (double INCLUDE)</h4>
+        </a>
+        <p>① Branching one CSV</p>
+        <table style="margin-left: 30px;" border="0">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;">...aaa\test-1\bbb.csv
+                        <br> ...aaa\test-2\bbb.csv
+                        <br> ：
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="entry2">With the above file structure<br> #INCULUDE ...aaa\test-*\bbb.csv
+            <br>Random branching cannot be used.<br>
+            <br>But</p>
+        <table style="margin-left: 30px;" border="0">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;">...aaa\bbb\test-1.csv
+                        <br> ...aaa\bbb\test-2.csv
+                        <br> ：
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="entry2">With this configuration<br> #INCLUDE ...aaa\bbb\test-*.csv
+            <br>This may be accidental.</p>
+        <p class="entry2">
+            <br>
+        </p>
+        <p>② Synchronous branching of multiple CSV files.</p>
+        <p class="entry2">Based on ①<br>
+        </p>
+        <table style="margin-left: 30px;" border="0">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;">...aaa\bbb\test-1.csv
+                        <br> ...aaa\bbb\test-2.csv
+                        <br> ：
+                        <br> ...aaa\ccc\test-1.csv
+                        <br> ...aaa\ccc\test-2.csv
+                        <br> ：
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="entry2">If you want to randomly select CSV files with the same name from these files at the same time,<br> #INCLUDE ...aaa\bbb\test-*.csv
+            <br> #INCLUDE ...aaa\ccc\test-*.csv
+            <br>
+            <br>The only option is to do this, but this creates the possibility of linking to individual CSV files.<br>
+            <br>There<br>
+        </p>
+        <table style="margin-left: 30px;" border="0">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;"> ...aaa\include\test-1.csv
+                        <br> ...aaa\include\test-2.csv
+                        <br> ：
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="entry2">Create and link each CSV file to a child CSV file using INCLUDE.</p>
+        <a id="customfile_include" name="customfile_include">
+            <h4>Synchronously branch an image and child CSV using the CUSTOMFILE statement.</h4>
+        </a>
+        <p>When I tried this before, I felt like I failed. <a title="LPforWide" target="_blank" href="http://lapislazuri-4.dyndns.info/pms/">LPforWide (currently LP EX)</a> I found the correct answer by looking at the settings.<br>By setting the target to CUSTOMFILE as a folder and placing the child CSV file and the image in which the IMAGE command is written in that folder,<br>When the folder is fixed on the skin options side, the image and child CSV are switched together.<br>The problem is that creating differentials requires a child csv, so the versatility is somewhat reduced (the complexity of creating the differential increases).<br>It's expandable enough to cover that. (Using a special build motion for each frame, etc.)<br>Additionally, because you can switch the child CSV file referenced by CUSTOMFILE, there is no need to use the CUSTOMOPTION command.<br>This also means that you can implement over 20 additional branch elements.<br>
+            <br>I tried specifying a child CSV file from CUSTOMFILE for the first time in a long time and it worked fine, so this seems to be better for functions that might add parameters later.<br>It's tempting to not use the 900 series options and just create a child CSV file and place it in a folder.<br>However, the reason it was not adopted in the v2.8 series is that it cannot be fixed directly from SETOPTION like a preset.</p>
+        <a id="battle_button" name="battle_button">
+            <h4>Battle button image definition branch</h4>
+        </a>
+        <p>The fight button has different functions depending on the SP/DP/9 keys, so<br>Battle select button element names typically switch button symbols dynamically using text definitions.<br>Although it's a bit forced, you can display individual button images using the following method.<br>
+            <br>When DOUBLE BATTLE, GHOST BATTLE and SP TO DP are enabled, the original data types are SP and DP, so<br>You can use this to your advantage and create branches for each keyboard type.<br>
+        </p>
+        <table style="margin-left: 20px;" border="1" cellpadding="3" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;">op160 and op!162 The original data is 7 keys, and the original data is not 14 keys.<br> or
+                        <br>op161 and op!163 The original data is 5 keys, and the original data is not 10 keys.</td>
+                    <td style="text-align: center;">Battle options for SP (BATTLE~)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">op!160 and op162. The original data is 14 keys, the original data is not 7 keys.<br> or
+                        <br>op!161 and op163 The original data is 10 keys, and the original data is not 5 keys.</td>
+                    <td style="text-align: center;">Combat options for DP (PARA~)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">op160 and op162. Initial data - 7 keys, initial data - 14 keys.<br> or
+                        <br>op161 and op163. Initial data - 5 keys, initial data - 10 keys.</td>
+                    <td style="text-align: center;">Battle options for SP (BATTLE~)<br> ※DOUBLE BATTLE or GHOST BATTLE or SP TO DP</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">op164 raw data - 9 keys</td>
+                    <td style="text-align: center;">Combat options for 9 keys (~9 TO 7~)</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>For some reason, GHOST BATTLE was not showing up properly in the results skin for this thread.<br>Since branching using option slots can only set up to 3 conditions, each definition of this method requires 4 conditions.<br>Reference methods involving transparency, such as alpha blending and addition, require all branch patterns (7 definitions).<br>
+            <br>I use it to select songs and RB results, but I'm sure the results are easier to understand, so look for RED_BELT/Result/result.lr2skin with a picture of the // button (battle 7keys)."<br>
+            <br>Also, since the source keyboard type does not change except for the song selection skin, it may be possible to go to the OR branch using the #IF command. (unconfirmed)</p>
+        <a id="oa_dx_link" name="oa_dx_link">
+            <h4 class="expert">Clear tag update thread combined with game skin in results</h4>
+        </a>
+        <p>Regarding the game skin, please read the clear mark image before playing with OP100 series.<br>Inherit this image using the CONTINUE command, and then go to op100 again on the resulting skin side to define the update.<br>To implement a similar feature in course mode, consider the case where you return to playing the skin after receiving the result.<br>Since the replay side of the skin must also use the CONTINUE instruction, the branch reading must be done in the skin's solve phase. (RB SKIN LINK option)<br>
+        </p>
+        <table style="margin-left: 20px;" border="1" cellpadding="1" cellspacing="1">
+            <tbody>
+                <tr>
+                    <td style="text-align: center;">
+                        <br>
+                    </td>
+                    <td style="text-align: center;">skin solutions</td>
+                    <td style="text-align: center;">game skin</td>
+                    <td style="text-align: center;">skin result</td>
+                    <td style="text-align: center;">course results</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">When playing one song</td>
+                    <td style="text-align: center;">―</td>
+                    <td style="text-align: center;">reading the thread</td>
+                    <td style="text-align: center;">branch display</td>
+                    <td style="text-align: center;">―</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">While playing on the field</td>
+                    <td style="text-align: center;">reading the thread</td>
+                    <td style="text-align: center;">CONTINUE</td>
+                    <td style="text-align: center;">CONTINUE</td>
+                    <td style="text-align: center;">branch display</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            <a target="_blank" href="oa_dx_link.png"><img alt="oa_dx_link" src="oa_dx_link.png" border="0" height="358" width="432">
+            </a>
+        </p>
+        <p>Also, although not shown in the reference image, the OP100 series was originally an option to display a clear notch on the song selection screen, so<br>Because this specification is overwritten by a higher level clear label (reference to lower level clear labels is not possible),<br>In addition to these clear labels, a set of scale selection buttons are also loaded into a separate frame for branching in the event of a clearing failure.<br>(op102 EASY CLEARED will not turn on even if you clear the hard cleared account with EASY. To do this branch as an option, use the op60 series.)<br>Please check the actual skin picture for details.</p>
+        <p>Reading branch - OA_DX+/setting/result_parts.csv,<br>See the image file in the RED_BELT/Result/Clear_Mark folder.<br>To display branches, search for RED_BELT/Result/UPDATE/ACtype1P.csv or Course.csv with "//clear markup update".</p>
+        <p>Moreover, when ASSIST Clear (op142) is enabled, EASY Clear is also enabled at the same time, so<br>If you also want to display ASSIST, you will not be able to get the ASSIST image unless you go through the order IF op142 → ELSEIF op102.</p>
+        <p class="caution">*The ASSIST clear will not disappear even if you clear it without ASSIST, so the ASSIST → EASY update mark will be considered non-updating.</p>
+        <p>This can be used for the first full competition, but for the second and subsequent full competitions, both the game skin and the result skin can be used.<br>Since this is considered a complete combination, it is impossible to determine whether this time was strictly a complete combination. This requires extra effort. Continued below.</p>
+        <a id="max_combo" name="max_combo">
+            <h4 class="expert">Full conversion branching by detecting the MAXCOMBO difference after the full conversion is complete.</h4>
+        </a>
+        <p>As written in RB Lisa’s lr2skin file, it took me two months to come up with this method,<br>The principle is quite simple: if you do a full conversion on an already fully converted score, the MAXCOMBO difference value will always be 0, and if you skip the full conversion, it will be less than -1.</p>
+        <p>Use op105 to load the image of the highlighted number after full conversion. (another image above)<br>The definition of NUMBER is currently keta1align0, and the 0 on the + side is only shown at +-0 for safety reasons (+10 and +20 are +1 and +2 respectively).<br>Make part of the number "0" an image for full control, and make all the other numbers an image for normal clarity.<br>(In fact, when the NUMBER definition is divided by 24, the display of +-0 takes precedence over +0, so -0 can be left blank even if keta/align is not configured.)</p>
+        <p><img alt="result_fullcombo_sample" src="result_fullcombo_sample.png">
+            <br>
+            <br>Since this definition consists of 24 parts, the back of 0 cannot be cut out, but since this is a keta1 operation, the image of the back of 0 is empty, and there is no problem.<br>However, even if the sign is left blank, the main block will still reference it, so the DST_x coordinate will be the value obtained by subtracting the DST_w value from the actual target coordinate that will be displayed.</p>
+        <p>Since this only works after the full conversion is complete, it is unlikely that the MAXCOMBO difference value will be greater than +1, but<br>In EXTRA mode, the total number of notes will increase compared to your own MAXCOMBO, so<br>Even if it is a full count, the value on the + side will be counted based on the number of combinations, so the + side must also be created.<br>For this reason, there is probably no way to detect the "full combo this time" in EXTRA mode on the results side.<br>(Clear marks are stored in a separate frame, but cannot be detected using the DST option)<br>
+            <br>It may be a little difficult to understand, but this is the heart of OA DX+ LINK.<br>The object itself is defined as a NUMBER consisting of 24 parts, but it can be quite large depending on the size of the parts you want to display.</p>
+        <p>Image RED_BELT/Result/Clear_Mark/FULLCOMBO2.PNG,<br>To determine, look for "//STAGE FULLCOMBO (for first use)" in RED_BELT/Result/result.lr2skin.</p>
+        <br>
+    </div>
+</body>
+
+</html>

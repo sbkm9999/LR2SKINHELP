@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <meta content=".RED" name="author">
+    <meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+    <title>special definition</title>
+    <style type="text/css">
+        body,
+        textarea,
+        td {
+            font-size: 12px
+        }
+        
+        div {
+            margin-left: 10px;
+            padding-bottom: 30px;
+        }
+        
+        div > p,
+        div > table {
+            margin-left: 20px;
+        }
+        
+        h4 {
+            margin-top: 3em;
+            margin-left: 10px;
+        }
+        
+        .template {
+            width: 1000px
+        }
+        
+        h3 {
+            margin-top: 4em;
+            width: 96%;
+            width: calc(100% - 14px);
+            background: -moz-linear-gradient(white, #E0E0E0);
+            background: -webkit-gradient(linear, left top, left bottom, from(white), to(#E0E0E0));
+            background: -ms-linear-gradient(top, white, #E0E0E0);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#cFFF', endColorstr='#E0E0E0', GradientType=0)";
+            padding: 6px;
+            border: solid 1px #999;
+            border-radius: 3px;
+        }
+        
+        h3:before {
+            width: 5px;
+            display: inline-block;
+            background: #666;
+            content: "　";
+            margin-right: 5px;
+            padding: 2px;
+        }
+        
+        .dir1 {
+            margin-left: 10px;
+        }
+        
+        .caution {
+            padding-left: 1em;
+            text-indent: -1em;
+        }
+        
+        ul.link li,
+        ul.index li {
+            display: inline-block;
+            font-size: 12px;
+        }
+        
+        ul.link,
+        ul.index {
+            margin-left: -20px;
+            font-size: 0px;
+        }
+        
+        ul.link {
+            margin-top: 20px;
+        }
+        
+        ul.link li:nth-of-type(n+2) {
+            margin-right: 10px;
+        }
+        
+        ul.index li {
+            margin: 0px 10px 10px 0px;
+        }
+        
+        .template2 {
+            WIDTH: 500px
+        }
+        
+        .template5 {
+            WIDTH: 200px
+        }
+        
+        p.cite {
+            font-style: italic;
+            display: inline-block;
+            background-color: #F2F2F2;
+            padding: 5px;
+            margin-left: 20px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+        
+        td {
+            vertical-align: top;
+            padding: 3px;
+        }
+        
+        div#important {
+            margin-left: 30px;
+            padding: 0px 10px;
+            background: #F5F5F5;
+            display: inline-block;
+        }
+        
+        #important h4 {
+            margin-top: 1em;
+        }
+        
+        hr {
+            margin-top: 4em;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="content">
+        <h1>special definition</h1>
+        <p>To summarize it roughly, it is "definition of the minimum necessary parts for a music game".<br>This applies to notes definitions for play skins and music selection bar definitions for music selection skins.<br>Since its purpose is completely fixed, it basically does not work with other types of skins.</p>
+        <p>There are many definitions that specify the type using an index value (like a special op value) that was not used in the general definition.<br>There are also some special parameters that are used only in that definition.</p>
+        <p>In principle, only one of these definitions can be defined within one skin. (However, if the index value is different, it will be treated as a different definition)<br>Therefore, there is no meaning in defining the slot branches of op1 to op3 in the DST line. (IF branching is possible)</p>
+        <p>Some definitions have a definition for the 2P side, but this does not indicate the play side.<br>If both 1P and 2P definitions exist, this is for battle/DP. (Only during battle in Results)</p>
+        <p class="caution"><span style="font-weight: bold;">*DP and BATTLE</span>
+            <br>In my opinion, the JUDGE and COMBO definitions for the DP skin seem like definitions for 1P on both the left and right sides.<br>In LR2, skins with two lanes always have one defined for 1P and the other defined for 2P. (timer also uses 47 2P judge timer)</p>
+        <ul>
+            <li><a target="index_main" href="tokusyu.html#play">play skin</a></li>
+            <ul class="index">
+                <li><a target="index_main" href="tokusyu.html#src_bga">#SRC_BGA</a></li>
+                <li><a target="index_main" href="tokusyu.html#src_judgeline">#SRC_JUDGELINE</a></li>
+                <li><a target="index_main" href="tokusyu.html#src_line">#SRC_LINE</a></li>
+                <li><a target="index_main" href="tokusyu.html#src_note">#SRC_NOTE</a></li>
+                <li><a target="index_main" href="tokusyu.html#src_nowjudge">#SRC_NOWJUDGE_1P</a></li>
+                <li><a target="index_main" href="tokusyu.html#src_nowcombo">#SRC_NOWCOMBO_1P</a></li>
+                <li><a target="index_main" href="tokusyu.html#src_groovegauge">#SRC_GROOVEGAUGE</a></li>
+            </ul>
+        </ul>
+        <ul>
+            <li><a target="index_main" href="tokusyu.html#select">song selection skin</a></li>
+            <ul class="index">
+                <li><a target="index_main" href="tokusyu.html#src_bar_body">#SRC_BAR_BODY</a></li>
+                <li><a target="index_main" href="tokusyu.html#dst_bar_body">#DST_BAR_BODY</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_center">#BAR_CENTER</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_available">#BAR_AVAILABLE</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_flash">#SRC_BAR_FLASH</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_level">#SRC_BAR_LEVEL</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_lamp">#SRC_BAR_LAMP</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_title">#SRC_BAR_TITLE</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_rank">#SRC_BAR_RANK</a></li>
+                <li><a target="index_main" href="tokusyu.html#bar_rival">#SRC_BAR_RIVAL</a></li>
+                <li><a target="index_main" href="tokusyu.html#readme">#SRC_README</a></li>
+                <li><a target="index_main" href="tokusyu.html#mousecursor">#SRC_MOUSECURSOR</a></li>
+            </ul>
+        </ul>
+        <ul>
+            <li><a target="index_main" href="tokusyu.html#result">result skin</a></li>
+            <ul class="index">
+                <li><a target="index_main" href="tokusyu.html#src_gaugechart">#SRC_GAUGECHART_1P</a></li>
+                <li><a target="index_main" href="tokusyu.html#src_scorechart">#SRC_SCORECHART</a></li>
+            </ul>
+        </ul>
+        <ul>
+            <li><a target="index_main" href="tokusyu.html#other_skin">Other skins</a></li>
+        </ul>
+        <hr size="1px">
+        <h1><a name="play">play skin</a></h1>
+        <p>With LR2, you can set skin options on the main unit only with PlaySkin by holding down the number keys other than the 10 key and using the cursor keys.<br>The available options are:</p>
+        <p>1 key: Change skin position<br>2 key: Change skin enlargement rate<br>3 key: Change judge display position<br>4 keys: change note size<br>5 key: skin drawing limit<br>6 key: Change note position (1P)<br>7 key: Change note position (2P)</p>
+        <p>Figure: Correlation diagram of each definition, timer, and OP80 series in PlaySkin when the song loading time is negligibly fast<br>
+            <img alt="play_timer" src="play_timer.gif"></p>
+        <p class="caution">*It may differ depending on the skin, but when creating DX3.999, between op80 and op81,<br>In other words, it took around 10ms for timer40 to start working after the song was loaded.<br>In 3.999, there was a part in op80 and op81 that ``changed the stacking order of definitions without changing the display'', so<br>The operation time of the definition that uses op80 in the relevant part is 10ms longer.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="kakutyou.html#startinput">#STARTINPUT</a></li>
+            <li><a href="specification.html#dark">Specifications for skin drawing restrictions</a></li>
+        </ul>
+        <h3><a name="src_bga">#SRC_BGA</a></h3>
+        <p>BGA definition.<br>Since the playback start timing and playback speed are determined by the score or BGA file, you can only specify the display size.</p>
+        <p><img alt="src_bga" src="src_bga.png"></p>
+        <p>Defoskin csv has</p>
+        <p class="cite">SRC is mostly just a dummy to make the format common, but you can set display options.<br>If nobase, nolayer, nopoor=1, the BGA in that layer will not be displayed.</p>
+        <p>However, since none of these functions are implemented, there are no parameters that can be specified in the SRC_BGA definition.<br>SRC itself is written as dummy, so if it's bad, it may work only with DST.<br>*No limit on the number of definitions</p>
+        <p>DST_BGA is omitted.</p>
+        <h4>BGA definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bga_txt">//[BGA]
+//SRC definition,(NULL),(NULL),(NULL),(NULL),(NULL),(NULL),(NULL),(NULL),(NULL),(NULL),nobase,nolayer,nopoor
+#SRC_BGA,0,0,0,0,0,0,0,0,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BGA,0,0,0,0,0,0,0,255,255,255,255,0,1,0,0,0,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bga_csv">//[BGA]
+//SRC definition (NULL) (NULL) (NULL) (NULL) (NULL) (NULL) (NULL) (NULL) (NULL) (NULL) nobase nolayer nopoor
+#SRC_BGA 0 0 0 0 0 0 0 0 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BGA 0 0 0 0 0 0 0 255 255 255 255 0 1 0 0 0 0 0 0 0</textarea>
+        </p>
+        <h3><a name="src_judgeline">#SRC_JUDGELINE</a></h3>
+        <p>Judgment line definition. However, note that what is actually used for the judgment process is the Notes definition.<br>This definition is used to specify parts that move up and down with the pseudo LIFT option on the main body side.</p>
+        <p><img alt="src_judgeline" src="src_judgeline.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify play side.<br>
+                        <br>0:1P side<br>1:2P side<br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>DST is omitted.</p>
+        <h4>JUDGELINE definition template</h4>
+        <p>comma separated</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="judgeline_txt">//[judgment line]
+//1P index = 0 //2P index = 1
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_JUDGELINE,0,0,0,0,0,0,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_JUDGELINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_JUDGELINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="judgeline_txt">//[judgment line]
+//1P index = 0 //2P index = 1
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_JUDGELINE,0,0,0,0,0,0,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_JUDGELINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_JUDGELINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_JUDGELINE,1,0,0,0,0,0,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_JUDGELINE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_JUDGELINE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>tab delimited</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="judgeline_txt">//[judgment line]
+//1P index = 0 //2P index = 1
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_JUDGELINE 0 0 0 0 0 0 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_JUDGELINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_JUDGELINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="judgeline_txt">//[judgment line]
+//1P index = 0 //2P index = 1
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_JUDGELINE 0 0 0 0 0 0 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_JUDGELINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_JUDGELINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_JUDGELINE 1 0 0 0 0 0 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_JUDGELINE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_JUDGELINE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3><a name="src_line">#SRC_LINE</a></h3>
+        <p>Bar line definition.<br>Whether it's necessary depends on the direction of the play skin, but if you don't define it,<span style="font-weight: bold; color: red;">LR2 crashes when the song starts</span>。
+            <br>It can be transparent, so be careful as you won't be able to debug it unless you define it first.</p>
+        <p><img alt="src_line" src="src_line.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify play side.<br>
+                        <br>0:1P side<br>1:2P side<br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>DST is omitted.</p>
+        <h4>LINE definition template</h4>
+        <p>comma separated</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="line_txt">//[bar line]
+//1P index = 0 //2P index = 1
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_LINE,0,0,0,0,0,1,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_LINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_LINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="line_txt">//[bar line]
+//1P index = 0 //2P index = 1
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_LINE,0,0,0,0,0,1,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_LINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_LINE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_LINE,1,0,0,0,0,1,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_LINE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_LINE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>tab delimited</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="line_txt">//[bar line]
+//1P index = 0 //2P index = 1
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_LINE 0 0 0 0 0 1 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_LINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_LINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="line_txt">//[bar line]
+//1P index = 0 //2P index = 1
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_LINE 0 0 0 0 0 1 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_LINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_LINE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_LINE 1 0 0 0 0 1 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_LINE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_LINE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3><a name="src_note">#SRC_NOTE</a></h3>
+        <p>Notes definition. Since judgment processing is performed at the landing point of each note, avoid definition mistakes, especially on the DST side.<br>The falling direction is fixed to ↓, and it is not possible to move the notebook in the ← direction.<br>The x-coordinate of the falling start coordinates is fixed to DST_x, and the y-coordinate is fixed to -DST_h.<br>*For battle skins, the target score cannot be referenced unless the 2P side notes definition exists.</p>
+        <p><img alt="src_note" src="src_note.png"></p>
+        <p> </p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">SRC definition</td>
+                    <td valign="top">There are 10 types of Notes definitions in total.<br>
+                        <br>SRC_NOTE: Normal notes<br>SRC_MINE: Mine Notes<br>SRC_LN_END: ​​Top end of long notes<br>SRC_LN_BODY: Long Notes Intermediate<br>SRC_LN_START: Bottom of long notes<br>
+                        <br>SRC_AUTO_NOTE: Autoplay normal notes<br>SRC_AUTO_MINE: Autoplay Mine Notes<br>SRC_AUTO_LN_END: ​​Autoplay Long Notes top end<br>SRC_AUTO_LN_BODY: Autoplay Long Notes Intermediate<br>SRC_AUTO_LN_START: Autoplay Long Notes bottom end<br>
+                        <br>*If notes for autoplay are omitted, normal notes will be displayed.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">0 is the scratch and 1 to 9 are the keys. For pms, specify as index 1 to 9.<br>2P side is +10.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Because 7keys/14keys may be used as 5keys/10keys respectively <a href="kakutyou.html#scratch">#SCRATCH definition</a> don't forget to set.<br>The DST definition is specified on a lane-by-lane basis, so if you want mine notes to have different widths, adjust them on the SRC image side.</p>
+        <h4>NOTE definition template</h4>
+        <p>comma separated</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>5keys
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_NOTE,0,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,1,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,2,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,3,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,4,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,5,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_LN_END,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,5,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_LN_BODY,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,4,0,0,0,0,0,1,1,0,0
+#S#SRC_LN_START,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,5,0,0,0,0,0,1,1,0,0
+
+//Landmine
+#SRC_MINE,0,0,0,0,0,0,1,1,0,0
+#SRC_MINE,1,0,0,0,0,0,1,1,0,0
+#SRC_MINE,2,0,0,0,0,0,1,1,0,0
+#SRC_MINE,3,0,0,0,0,0,1,1,0,0
+#SRC_MINE,4,0,0,0,0,0,1,1,0,0
+#SRC_MINE,5,0,0,0,0,0,1,1,0,0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_AUTO_NOTE,0,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_AUTO_LN_END,0,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY,0,0,0,0,0,0,1,1,0,0
+
+//long note bott0,0,0,0,1,1,0,0
+
+//Note drop point
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOTE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0
+#DST_NOTE,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0</textarea>
+                    </td>
+                    <td>7keys
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_NOTE,0,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,1,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,2,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,3,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,4,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,5,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,6,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,7,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_LN_END,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,7,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_LN_BODY,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_BO0,0,1,1,0,0
+#SRC_LN_BODY,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,7,0,0,0,0,0,1,1,0,0
+
+//long note bottom
+#SRC_LN_START,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,7,0,0,0,0,0,1,1,0,0
+
+//Landmine
+#SRC_MINE,0,0,0,0,0,0,1,1,0,0
+#SRC_MINE,1,0,0,0,0,0,1,1,0,0
+#SRC_MINE,2,0,0,0,0,0,1,1,0,0
+#SRC_MINE,3,0,0,0,0,0,1,1,0,0
+#SRC_MINE,4,0,0,0,0,0,1,1,0,0
+#SRC_MINE,5,0,0,0,0,0,1,1,0,0
+#SRC_MINE,6,0,0#SRC_MINE,7,0,0,0,0,0,1,1,0,0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_AUTO_NOTE,0,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_AUTO_LN_END,0,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY,0,0,0,0,0,0,1,1,0,0
+
+//long note bottom
+#SRC_AUTO_LN_START,0,0,0,0,0,0,1,1,0,0
+
+//Landmine
+#SRC_MINE,0,0,0,0,0,0,1,1,0,0
+
+//Note drop point
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOTE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,05,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0</textarea>
+                    </td>
+                    <td>9keys
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_NOTE,1,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,2,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,3,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,4,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,5,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,6,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,7,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,8,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,9,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_LN_END,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,7,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,8,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,9,0,0,0,0,0,1,1,0,0
+
+//bar in the middl1,1,0,0
+#SRC_LN_BODY,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,7,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,8,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,9,0,0,0,0,0,1,1,0,0
+
+//long note bottom
+#SRC_LN_START,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,7,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,8,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,9,0,0,0,0,0,1,1,0,0
+
+//Landmine
+#SRC_MINE,1,0,0,0,0,0,1,1,0,0
+#SRC_MINE,2,0,0,0,0,0,1,1,0,0
+#SRC_M,1,1,0,0
+#SRC_MINE,4,0,0,0,0,0,1,1,0,0
+#SRC_MINE,5,0,0,0,0,0,1,1,0,0
+#SRC_MINE,6,0,0,0,0,0,1,1,0,0
+#SRC_MINE,7,0,0,0,0,0,1,1,0,0
+#SRC_MINE,8,0,0,0,0,0,1,1,0,0
+#SRC_MINE,90,0,0,0,0,1,1,0,0
+
+//Note drop point
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOTE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,7,0,0,0,0,0,0,255,255,,0,0,0,0
+#DST_NOTE,8,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,9,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+#DST_NOTE,9,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0</textarea>
+                    </td>
+                    <td>10keys or 5keys BATTLE
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_NOTE,0,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,1,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,2,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,3,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,4,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,5,0,0,0,0,0,1,1,0,0
+
+#SRC_NOTE,10,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,11,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,12,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,13,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,14,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,15,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_LN_END,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,5,0,0,0,0,0,1,1,0,0
+
+#SRC_LN_END,10,0LN_END,11,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,12,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,13,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,14,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,15,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_LN_BODY,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,5,0,0,0,0,0,1,1,0,0
+
+#SRC_LN_BODY,10,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,11,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,12,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,13,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,14,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,15,0,0,0,0,0,1,1,0,0
+
+//long note bottom
+#SRC_LN_START,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,1,0,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,5,0,0,0,0,0,1,1,0,0
+
+#SRC_LN_START,10,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,11,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,12,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,13,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,14,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,15,0,0,0,0,0,1,1,0,0
+
+
+//Landmine
+#SRC_MINE,0,0,0,0,0,0,1,1,0,0
+#SRC_MINE,1,0,0,0,0,0,1,1,0,0
+#SRC_MINE,2,0,0,0,0,0,1,1,0,0
+#SRC_MINE,3,0,0,0,0,0,1,1,0,0
+#SRC_MINE,4,0,0,0,0,0,1,1,0,0
+#SRC_MINE,5,0,0,0,0,0,1,1,0,0
+
+#SRC_MINE,10,0,0,0,0,0,1,1,0,0
+#SRC_MINE,11,0,0,0,0,0,1,1,0,0
+#SRC_MINE,12,0,0,0,0,0,1,1,0,0
+#SRC_MINE,13,0,0,0,0,0,1,1,0,0
+#SRC_MINE,14,0,0,0,0,0,1,1,0RC_MINE,15,0,0,0,0,0,1,1,0,0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_AUTO_NOTE,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_NOTE,10,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_AUTO_LN_END,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_LN_END,10,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_LN_BODY,10,0,0,0,0,0,1,1,0,0
+
+//long note bottom
+#SRC_AUTO_LN_START,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_LN_START,10,0,0,0,0,0,1,1,0,0
+
+//Landmine
+#SRC_MINE,0,0,0,0,0,0,1,1,0,0
+#SRC_MINE,10,0,0,0,0,0,1,1,0,0
+
+//Note drop point
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,tiTE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+#DST_NOTE,10,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,11,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,12,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,13,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,14,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,15,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,05,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,14,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,15,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0</textarea>
+                    </td>
+                    <td>14keys or 7keys BATTLE
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_NOTE,0,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,1,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,2,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,3,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,4,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,5,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,6,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,7,0,0,0,0,0,1,1,0,0
+
+#SRC_NOTE,10,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,11,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,12,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,13,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,14,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,15,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,16,0,0,0,0,0,1,1,0,0
+#SRC_NOTE,17,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_LN_END,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,2,0,0,0,0,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,7,0,0,0,0,0,1,1,0,0
+
+#SRC_LN_END,10,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,11,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,12,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,13,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,14,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,15,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,16,0,0,0,0,0,1,1,0,0
+#SRC_LN_END,17,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_LN_BODY,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,6,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0
+
+#SRC_LN_BODY,10,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,11,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,12,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,13,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,14,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,15,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,16,0,0,0,0,0,1,1,0,0
+#SRC_LN_BODY,17,0,0,0,0,0,1,1,0,0
+
+//long note bottom
+#SRC_LN_START,0,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,1,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,2,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,3,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,4,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,5,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,6,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,7,0,0,0,0,0,1,1,0,0
+
+#SRC_LN_START,10,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,11,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,12,0,0,0,0,0,#SRC_LN_START,13,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,14,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,15,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,16,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,17,0,0,0,0,0,1,1,0,0
+
+//Landmine
+#SRC_MINE,0,0,0,0,0,0,1,1,0,0
+#SRC_MINE,1,0,0,0,0,0,1,1,0,0
+#SRC_MINE,2,0,0,0,0,0,1,1,0,0
+#SRC_MINE,3,0,0,0,0,0,1,1,0,0
+#SRC_MINE,4,0,0,0,0,0,1,1,0,0
+#SRC_MINE,5,0,0,0,0,0,1,1,0,0
+#SRC_MINE,6,0,0,0,0,0,1,1,0,0
+#SRC_MINE,7,0,0,0,0,0,1,1,0,0
+
+#SRC_LN_START,10,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,11,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,12,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,13,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,14,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,15,0,0,0,0,0,1,1,0,0
+#SRC_LN_START,16,0,0,0,0,0,1,1,0,0
+#SRCART,17,0,0,0,0,0,1,1,0,0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_AUTO_NOTE,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_NOTE,10,0,0,0,0,0,1,1,0,0
+
+//on long note
+#SRC_AUTO_LN_END,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_LN_END,10,0,0,0,0,0,1,1,0,0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_LN_BODY,10,0,0,0,0,0,1,1,0,0
+
+//long note bottom
+#SRC_AUTO_LN_START,0,0,0,0,0,0,1,1,0,0
+#SRC_AUTO_LN_START,10,0,0,0,0,0,1,1,0,0
+
+//Landmine
+#SRC_MINE,0,0,0,0,0,0,1,1,0,0
+#SRC_MINE,10,0,0,0,0,0,1,1,0,0
+
+//Note drop point
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+#DST_NOTE,10,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,11,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,12,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,13,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,14,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0.0
+#DST_NOTE,15,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,16,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,17,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,16,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOTE,17,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>tab delimited</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>5keys
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_NOTE 0 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 1 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 2 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 3 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 4 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 5 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_LN_END 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 5 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_LN_BODY 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 4 0 0 0 0 0 1 1 0 0
+#S#SRC_LN_START 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 5 0 0 0 0 0 1 1 0 0
+
+//Landmine
+#SRC_MINE 0 0 0 0 0 0 1 1 0 0
+#SRC_MINE 1 0 0 0 0 0 1 1 0 0
+#SRC_MINE 2 0 0 0 0 0 1 1 0 0
+#SRC_MINE 3 0 0 0 0 0 1 1 0 0
+#SRC_MINE 4 0 0 0 0 0 1 1 0 0
+#SRC_MINE 5 0 0 0 0 0 1 1 0 0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_AUTO_NOTE 0 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_AUTO_LN_END 0 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY 0 0 0 0 0 0 1 1 0 0
+
+//long note bott0 0 0 0 1 1 0 0
+
+//Note drop point
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOTE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 00	0	0
+#DST_NOTE	4	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0
+#DST_NOTE	5	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0</textarea>
+                    </td>
+                    <td>7keys
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_NOTE 0 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 1 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 2 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 3 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 4 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 5 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 6 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 7 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_LN_END 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 7 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_LN_BODY 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_BO0 0 1 1 0 0
+#SRC_LN_BODY 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 7 0 0 0 0 0 1 1 0 0
+
+//long note bottom
+#SRC_LN_START 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 7 0 0 0 0 0 1 1 0 0
+
+//Landmine
+#SRC_MINE 0 0 0 0 0 0 1 1 0 0
+#SRC_MINE 1 0 0 0 0 0 1 1 0 0
+#SRC_MINE 2 0 0 0 0 0 1 1 0 0
+#SRC_MINE 3 0 0 0 0 0 1 1 0 0
+#SRC_MINE 4 0 0 0 0 0 1 1 0 0
+#SRC_MINE 5 0 0 0 0 0 1 1 0 0
+#SRC_MINE 6 0 0#SRC_MINE 7 0 0 0 0 0 1 1 0 0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_AUTO_NOTE 0 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_AUTO_LN_END 0 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY 0 0 0 0 0 0 1 1 0 0
+
+//long note bottom
+#SRC_AUTO_LN_START 0 0 0 0 0 0 1 1 0 0
+
+//Landmine
+#SRC_MINE 0 0 0 0 0 0 1 1 0 0
+
+//Note drop point
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOTE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 00 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 7 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0	255	0	0	0	0	0	0	0	0	0
+#DST_NOTE	6	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0
+#DST_NOTE	7	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0</textarea>
+                    </td>
+                    <td>9keys
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_NOTE 1 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 2 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 3 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 4 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 5 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 6 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 7 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 8 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 9 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_LN_END 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 7 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 8 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 9 0 0 0 0 0 1 1 0 0
+
+//bar in the middl1 1 0 0
+#SRC_LN_BODY 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 7 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 8 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 9 0 0 0 0 0 1 1 0 0
+
+//long note bottom
+#SRC_LN_START 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 7 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 8 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 9 0 0 0 0 0 1 1 0 0
+
+//Landmine
+#SRC_MINE 1 0 0 0 0 0 1 1 0 0
+#SRC_MINE 2 0 0 0 0 0 1 1 0 0
+#SRC_M1 1 0 0
+#SRC_MINE 4 0 0 0 0 0 1 1 0 0
+#SRC_MINE 5 0 0 0 0 0 1 1 0 0
+#SRC_MINE 6 0 0 0 0 0 1 1 0 0
+#SRC_MINE 7 0 0 0 0 0 1 1 0 0
+#SRC_MINE 8 0 0 0 0 0 1 1 0 0
+#SRC_MINE 90 0 0 0 0 1 1 0 0
+
+//Note drop point
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOTE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 7 0 0 0 0 0 0 255 255 20 0 0 0
+#DST_NOTE 8 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 9 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0	0	0	0	0	0	0	0	0
+#DST_NOTE	9	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0</textarea>
+                    </td>
+                    <td>10keys or 5keys BATTLE
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_NOTE 0 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 1 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 2 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 3 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 4 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 5 0 0 0 0 0 1 1 0 0
+
+#SRC_NOTE 10 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 11 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 12 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 13 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 14 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 15 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_LN_END 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 5 0 0 0 0 0 1 1 0 0
+
+#SRC_LN_END 10 0LN_END 11 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 12 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 13 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 14 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 15 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_LN_BODY 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 5 0 0 0 0 0 1 1 0 0
+
+#SRC_LN_BODY 10 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 11 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 12 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 13 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 14 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 15 0 0 0 0 0 1 1 0 0
+
+//long note bottom
+#SRC_LN_START 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 1 0 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 5 0 0 0 0 0 1 1 0 0
+
+#SRC_LN_START 10 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 11 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 12 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 13 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 14 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 15 0 0 0 0 0 1 1 0 0
+
+
+//Landmine
+#SRC_MINE 0 0 0 0 0 0 1 1 0 0
+#SRC_MINE 1 0 0 0 0 0 1 1 0 0
+#SRC_MINE 2 0 0 0 0 0 1 1 0 0
+#SRC_MINE 3 0 0 0 0 0 1 1 0 0
+#SRC_MINE 4 0 0 0 0 0 1 1 0 0
+#SRC_MINE 5 0 0 0 0 0 1 1 0 0
+
+#SRC_MINE 10 0 0 0 0 0 1 1 0 0
+#SRC_MINE 11 0 0 0 0 0 1 1 0 0
+#SRC_MINE 12 0 0 0 0 0 1 1 0 0
+#SRC_MINE 13 0 0 0 0 0 1 1 0 0
+#SRC_MINE 14 0 0 0 0 0 1 1 0RC_MINE 15 0 0 0 0 0 1 1 0 0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_AUTO_NOTE 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_NOTE 10 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_AUTO_LN_END 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_LN_END 10 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_LN_BODY 10 0 0 0 0 0 1 1 0 0
+
+//long note bottom
+#SRC_AUTO_LN_START 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_LN_START 10 0 0 0 0 0 1 1 0 0
+
+//Landmine
+#SRC_MINE 0 0 0 0 0 0 1 1 0 0
+#SRC_MINE 10 0 0 0 0 0 1 1 0 0
+
+//Note drop point
+//DST definition index time x y w h acc a r g b blend filter angle center loop tiTE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+#DST_NOTE 10 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 11 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 12 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 13 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 14 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 15 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0	255	0	0	0	0	0	0	0	0	0
+#DST_NOTE	14	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0
+#DST_NOTE	15	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0</textarea>
+                    </td>
+                    <td>14keys or 7keys BATTLE
+                        <br>
+                        <textarea class="template5" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="note_txt">//[Notes]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_NOTE 0 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 1 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 2 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 3 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 4 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 5 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 6 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 7 0 0 0 0 0 1 1 0 0
+
+#SRC_NOTE 10 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 11 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 12 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 13 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 14 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 15 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 16 0 0 0 0 0 1 1 0 0
+#SRC_NOTE 17 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_LN_END 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 2 0 0 0 0 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 7 0 0 0 0 0 1 1 0 0
+
+#SRC_LN_END 10 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 11 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 12 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 13 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 14 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 15 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 16 0 0 0 0 0 1 1 0 0
+#SRC_LN_END 17 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_LN_BODY 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 6 0 0 0 0 0 1 1 0 0 0 0 1 1 0 0
+
+#SRC_LN_BODY 10 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 11 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 12 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 13 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 14 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 15 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 16 0 0 0 0 0 1 1 0 0
+#SRC_LN_BODY 17 0 0 0 0 0 1 1 0 0
+
+//long note bottom
+#SRC_LN_START 0 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 1 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 2 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 3 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 4 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 5 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 6 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 7 0 0 0 0 0 1 1 0 0
+
+#SRC_LN_START 10 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 11 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 12 0 0 0 0 0 #SRC_LN_START 13 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 14 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 15 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 16 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 17 0 0 0 0 0 1 1 0 0
+
+//Landmine
+#SRC_MINE 0 0 0 0 0 0 1 1 0 0
+#SRC_MINE 1 0 0 0 0 0 1 1 0 0
+#SRC_MINE 2 0 0 0 0 0 1 1 0 0
+#SRC_MINE 3 0 0 0 0 0 1 1 0 0
+#SRC_MINE 4 0 0 0 0 0 1 1 0 0
+#SRC_MINE 5 0 0 0 0 0 1 1 0 0
+#SRC_MINE 6 0 0 0 0 0 1 1 0 0
+#SRC_MINE 7 0 0 0 0 0 1 1 0 0
+
+#SRC_LN_START 10 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 11 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 12 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 13 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 14 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 15 0 0 0 0 0 1 1 0 0
+#SRC_LN_START 16 0 0 0 0 0 1 1 0 0
+#SRCART 17 0 0 0 0 0 1 1 0 0
+
+//[Notes for autoplay]
+//Normal notes
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_AUTO_NOTE 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_NOTE 10 0 0 0 0 0 1 1 0 0
+
+//on long note
+#SRC_AUTO_LN_END 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_LN_END 10 0 0 0 0 0 1 1 0 0
+
+//bar in the middle of the long note
+#SRC_AUTO_LN_BODY 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_LN_BODY 10 0 0 0 0 0 1 1 0 0
+
+//long note bottom
+#SRC_AUTO_LN_START 0 0 0 0 0 0 1 1 0 0
+#SRC_AUTO_LN_START 10 0 0 0 0 0 1 1 0 0
+
+//Landmine
+#SRC_MINE 0 0 0 0 0 0 1 1 0 0
+#SRC_MINE 10 0 0 0 0 0 1 1 0 0
+
+//Note drop point
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 7 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+#DST_NOTE 10 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 11 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 12 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 13 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 14 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 020
+#DST_NOTE 15 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 16 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOTE 17 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0	0	0	0	0	0	0	0	0	0
+#DST_NOTE	16	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0
+#DST_NOTE	17	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3><a name="src_nowjudge">#SRC_NOWJUDGE_1P</a></h3>
+        <p>Judgment display. The definition on the 2P side is SRC_NOWJUDGE_2P.<br>Usually used in combination with timer 46-47 judge timer.</p>
+        <p><img alt="src_nowjudge" src="src_nowjudge.png"></p>
+        <p> </p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify the judgment.<br>
+                        <br>0: empty poor<br>1: Poor missed<br> 2：BAD
+                        <br> 3：GOOD
+                        <br> 4：GREAT
+                        <br> 5：PERFECT
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">noshift</td>
+                    <td>The NOWJUDGE definition is automatically shifted to the left by half the width of the combo.<br>If you want to turn off shift (such as when displaying judges and combos in two columns), please set noshift=1.</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The handling of noshift is a little complicated, but it is basically a function that treats the NOWCOMBO definition and NOWJUDGE definition as one definition, which will be described later, and centralizes them.<br>I didn't realize it until recently, but if you use noshift=1, you don't need to use these special definitions in the first place. (Can be substituted with a general definition)</p>
+        <p>DST is omitted. DST generally uses loop-1.</p>
+        <h4>NOWJUDGE definition template</h4>
+        <p>comma separated</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowjudge_txt">//[Judge display]
+//Empty Poor index = 0
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,0,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//missedPoor index = 1
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,1,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,1,0,0,0,0,0,0,25ndex,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,2,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Good index = 3
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,3,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Great index = 4
+//SRC definition,index,oshift
+#SRC_NOWJUDGE_1P,4,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//PERFECT index = 5
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,5,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowjudge_txt">//[Judge display]
+//1P
+//Empty Poor index = 0
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,0,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//missedPoor index = 1
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,1,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,1,0,0,0,0,RC definition, index, gr, x, y, w, h, div_x, div_y, cycle, timer, noshift
+#SRC_NOWJUDGE_1P,2,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Good index = 3
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,3,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Great index = imer, no shift
+#SRC_NOWJUDGE_1P,4,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//PERFECT index = 5
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_1P,5,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//2P
+//Empty Poor index = 0
+//SRC definition,index,gr,x,y,w,h,div_x,di,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_2P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_2P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//missedPoor index = 1
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_2P,1,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_2P,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_2P,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Bad index = 2
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_2P,2,,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_2P,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_2P,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Good index = 3
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_2P,3,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_2P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_2P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Great index = 4
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_2P,4,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,enter,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_2P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_2P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//PERFECT index = 5
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,noshift
+#SRC_NOWJUDGE_2P,5,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_2P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_2P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0_2P,5,0,0,0,0,0,1,1,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWJUDGE_2P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWJUDGE_2P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>tab delimited</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowjudge_txt">//[Judge display]
+//Empty Poor index = 0
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 0 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//missedPoor index = 1
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 1 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 1 0 0 0 0 0 0 25ndex gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 2 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Good index = 3
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 3 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Great index = 4
+//SRC definition index oshift
+#SRC_NOWJUDGE_1P 4 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//PERFECT index = 5
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 5 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0
+#DST_NOWJUDGE_1P	5	0	0	0	0	0	0	255	255	255	255	0	0	0	0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowjudge_txt">//[Judge display]
+//1P
+//Empty Poor index = 0
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 0 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//missedPoor index = 1
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 1 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 1 0 0 0 0 RC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 2 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3#DST_NOWJUDGE_1P 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Good index = 3
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 3 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Great index = 4
+//SRC deimer no shift
+#SRC_NOWJUDGE_1P 4 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//PERFECT index = 5
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_1P 5 0 0 0 0 0 1 1 00 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//2P
+//Empty Poor index = 0
+//SRC definition index gr x y w h div_x div0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_2P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_2P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//missedPoor index = 1
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_2P 1 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_2P 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_2P 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Bad index = 2
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_2P 2 0x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_2P 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_2P 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Good index = 3
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_2P 3 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_2P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_2P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Great index = 4
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_2P 4 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y wenter loop timer op1 op2 op3
+#DST_NOWJUDGE_2P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_2P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//PERFECT index = 5
+//SRC definition index gr x y w h div_x div_y cycle timer noshift
+#SRC_NOWJUDGE_2P 5 0 0 0 0 0 1 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_2P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_2P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 01 1 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWJUDGE_2P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWJUDGE_2P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="application.html#dummy">Pseudo judge/pseudo combo definition</a></li>
+            <li><a href="application.html#3rdmix">Combo digit branching using pseudo definition and genuine definition</a></li>
+        </ul>
+        <h3><a name="src_nowcombo">#SRC_NOWCOMBO_1P</a></h3>
+        <p>Combo display definition. The displayed value is the same as num38 RUNNING COMBO in the NUMBER definition, but<br>This is a special definition for centering in combination with the NOWJUDGE definition mentioned above by using relative coordinates. Use SRC_NOWCOMBO_2P for the 2P side definition.</p>
+        <p>Although the default skin says "same as NUMBER definition", there are slight differences in alignment and relative coordinate specification positions.<br>In LR2, the combo will break at BAD or lower, so there is no point in defining index 2 or lower.<br>Also, the xy values ​​of the DST_NOWCOMBO definition are relative coordinates from the DST_NOWJUDGE definition. Therefore, the display coordinate characteristics by align are also different from NUMBER definition.</p>
+        <p>As with the NUMBER definition, align in the NOWJUDGE definition adjusts the coordinates only using the valid numerical value, so back 0 cannot be used in anything other than align0.</p>
+        <p><img alt="src_nowcombo" src="src_nowcombo.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify the judgment.<br>
+                        <br> 3：GOOD
+                        <br> 4：GREAT
+                        <br> 5：PERFECT
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">align</td>
+                    <td valign="top">Placement specification for numerical definition.<br>
+                        <br>0: Left aligned?<br>1: Center<br>2: Right alignment<br>
+                        <br>*Please note that the value is casually different from the NUMBER definition.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">keta</td>
+                    <td valign="top">Specify the number of digits to display. If there are few ketas, it may not be displayed properly, so<br>It is best to set it to the "maximum value that can be displayed with this definition."</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>DST also generally uses loop-1.</p>
+        <div id="important">
+            <h4>align and DST_xy coordinates of NOWCOMBO definition</h4>
+            <p>If you display align0 to 2 in the NOWCOMBO definition of keta7 from 1 to 3 digits and summarize them in a list, it will look like the following.<br>*In order to make it easier to see the relationship with the coordinate values, the digits are filled in with square dashed lines, but in reality, even if you use the back 0, the digits will not be displayed at this position. (The tail 0 always appears on the right side of the number in align1/2)<br>*The solid red line is the NOWJUDGE_x coordinate, and the width from the solid red line to the solid green line is the NOWCOMBO_x coordinate.</p>
+            <p><img alt="combo_align.gif" src="combo_align.gif" border="0" height="358" width="272"></p>
+            <p>DST_xy in NOWCOMBO definition is a relative coordinate specification from NOWJUDGE definition, so<br>If noshift=0, it will shift to the left by the DST_NOWCOMBO_w value/2, but the judge will also shift to the left, so the relative distance will not change.</p>
+            <p>You can also see that align0 is almost useless regardless of the value of noshift.<br>If align2 also has this behavior, it can be created using a normal NUMBER definition, so align1 will essentially be fixed.</p>
+            <p><br>Assuming that it is other than align0, you can manage by just keeping in mind that ``align it with the upper left coordinate of the center number at the maximum number of digits (or its value -w/2)''.</p>
+        </div>
+        <h4>NOWCOMBO definition template</h4>
+        <p>comma separated</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowcombo_txt">//[combo count]
+//Good index = 3
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_1P,3,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Great index = 4
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_1P,4,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_1P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_1P,4//Just Great index = 5
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_1P,5,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowcombo_txt">//[combo count]
+//1P
+//Good index = 3
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_1P,3,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_1P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Great index = 4
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_1P,4,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_1P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMB,0
+
+//Just Great index = 5
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_1P,5,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_1P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//2P
+//Good index = 3
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_2P,3,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_2P,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_2P,3//Great index = 4
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_2P,4,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_2P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_2P,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//Just Great index = 5
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_NOWCOMBO_2P,5,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NOWCOMBO_2P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_2P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,055,0,0,0,0,0,0,0,0,0
+#DST_NOWCOMBO_2P,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>tab delimited</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowcombo_txt">//[combo count]
+//Good index = 3
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_1P 3 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Great index = 4
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_1P 4 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_1P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_1P 4//Just Great index = 5
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_1P 5 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0	0	0	0	0	0	0	255	255	255	255	0	0	0	0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="nowcombo_txt">//[combo count]
+//1P
+//Good index = 3
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_1P 3 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_1P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Great index = 4
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_1P 4 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_1P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMB0
+
+//Just Great index = 5
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_1P 5 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_1P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//2P
+//Good index = 3
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_2P 3 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_2P 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_2P 3 //Great index = 4
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_2P 4 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_2P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_2P 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//Just Great index = 5
+//SRC definition index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_NOWCOMBO_2P 5 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NOWCOMBO_2P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NOWCOMBO_2P 5 0 0 0 0 0 0 255 255 255 255 0 0 0 05	0	0	0	0	0	0	0	0	0
+#DST_NOWCOMBO_2P	5	0	0	0	0	0	0	255	255	255	255	0	0	0	0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="hanyou.html#src_number">#SRC_NUMBER</a></li>
+            <li><a href="application.html#triple">3 row combo</a></li>
+            <li><a href="application.html#dummy">Pseudo judge/pseudo combo definition</a></li>
+            <li><a href="application.html#3rdmix">Combo digit branching using pseudo definition and genuine definition</a></li>
+        </ul>
+        <h3><a name="src_groovegauge">#SRC_GROOVEGAUGE</a></h3>
+        <p>The groove gauge definition of LR2 specifies the grain image of each color by dividing it.<br>Please divide the src by arranging them in the order of red and green when the gauge is on, and red and green when the gauge is off.<br>After that, the main unit will form the groove gauge using each grain image, add_x add_y, and DST definition.</p>
+        <p><img alt="src_groovegauge" src="src_groovegauge.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify play side.<br>
+                        <br> 0：1P
+                        <br> 1：2P
+                        <br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">add_x add_y</td>
+                    <td valign="top">This value specifies the relative position of the next grain.<br>It is not possible to specify the width of the entire gauge in px. (Always a multiple of 50)<br>
+                        <br>If it is compliant with a certain game, the gauge will be reversed left and right on the 2P side, so add_x will be a negative value,<br>The x coordinate of DST will specify the rightmost grain coordinate.<br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The LR2 genuine gauge definition has a blinking animation at the tip of the gauge. (Cannot be turned off)<br>Also, the number of grains is fixed at 50 grains.</p>
+        <p>Although it is possible to assemble it yourself by applying a general-purpose definition, it requires a higher load than the genuine gauge.</p>
+        <h4>GROOVEGAUGE definition template</h4>
+        <p>comma separated</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="groovegauge_txt">//[Groove Gauge]
+//Please divide the src in the following order: front red, front green, back red, back green. If it is a multiple of 4 and cycle>0, it will animate properly.
+//Please specify the relative position of the next gauge using add_x and add_y.
+//1P index = 0 //2P index = 1
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,add_x,add_y
+#SRC_GROOVEGAUGE,0,0,0,0,0,0,1,1,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_GROOVEGAUGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_GROOVEGAUGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="groovegauge_txt">//[Groove Gauge]
+//Please divide the src in the following order: front red, front green, back red, back green. If it is a multiple of 4 and cycle>0, it will animate properly.
+//Please specify the relative position of the next gauge using add_x and add_y.
+//1P index = 0
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,add_x,add_y
+#SRC_GROOVEGAUGE,0,0,0,0,0,0,1,1,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_GROOVEGAUGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_GROOVEGAUGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//2P index = 1
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,add_x,add_y
+#SRC,0,0,0,0,0,0,0
+#DST_GROOVEGAUGE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_GROOVEGAUGE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_GROOVEGAUGE,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>tab delimited</p>
+        <table style="width: 1000px;" border="0">
+            <tbody>
+                <tr>
+                    <td>1P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="groovegauge_txt">//[Groove Gauge]
+//Please divide the src in the following order: front red, front green, back red, back green. If it is a multiple of 4 and cycle>0, it will animate properly.
+//Please specify the relative position of the next gauge using add_x and add_y.
+//1P index = 0 //2P index = 1
+//SRC definition index gr x y w h div_x div_y cycle timer add_x add_y
+#SRC_GROOVEGAUGE 0 0 0 0 0 0 1 1 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_GROOVEGAUGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_GROOVEGAUGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+                    </td>
+                    <td>1P & 2P
+                        <br>
+                        <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="groovegauge_txt">//[Groove Gauge]
+//Please divide the src in the following order: front red, front green, back red, back green. If it is a multiple of 4 and cycle>0, it will animate properly.
+//Please specify the relative position of the next gauge using add_x and add_y.
+//1P index = 0
+//SRC definition index gr x y w h div_x div_y cycle timer add_x add_y
+#SRC_GROOVEGAUGE 0 0 0 0 0 0 1 1 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_GROOVEGAUGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_GROOVEGAUGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//2P index = 1
+//SRC definition index gr x y w h div_x div_y cycle timer add_x add_y
+#SRC0 0 0 0 0 0 0
+#DST_GROOVEGAUGE 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_GROOVEGAUGE 1 0 0 0 0 0 0 255 255 255 255 0 0	0	0	0	0	0	0	0
+#DST_GROOVEGAUGE	1	0	0	0	0	0	0	255	255	255	255	0	0	0	0</textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="specification.html#div">div_x/div_y parameters</a></li>
+            <li><a href="specification.html#gauge_option">Options and branches related to gauge color</a></li>
+            <li><a href="application.html#number2bargraph">Bar graph using NUMBER definition</a></li>
+        </ul>
+        <hr size="1px">
+        <h1><a name="select">song selection skin</a></h1>
+        <p>Among the many special definitions, only the song selection bar definition handles index values ​​differently between SRC and DST.<br>While SRC specifies the type of music selection bar, DST specifies the position of the music selection bar.<br>For this reason, only the BAR_BODY definition is made into separate items for SRC and DST.</p>
+        <p>In addition to special definitions, music selection skins also have the concept of ``panels.''<br>Panels do not have dedicated definitions, but are formed by assigning various parts to panels by using timers 21 to 39 in general definitions.<br>When the panel button is clicked, the panel option switches to ON and the panel timer starts running at the same time.<br>After that, you can create a common panel by creating a panel opening motion in various ways, such as moving it from outside the screen or fading it in according to the panel timer.<br>*There is also a panel close timer, so if you make it properly, you will need two open and two closed definitions for all buttons, text, etc. in the panel.</p>
+        <p>Although the panel itself can be used with other types of skins, it is only possible to ``call panel 1 with the start button'' with the music selection skin.<br>It is usually used for the play options panel, but if you feel like it, you can also open the effects panel with the start button.<br>On the other hand, you can also place effector parts in the play options panel.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="bug.html#op3">Notes on op3</a></li>
+            <li><a href="application.html#option_change">DST option transition in LR2</a></li>
+            <li><a href="application.html#skin_type">Key configuration, skin selection and skin type</a></li>
+        </ul>
+        <h3><a name="src_bar_body">#SRC_BAR_BODY</a></h3>
+        <p>Music selection bar definition. It has functions like buttons and sliders,<br>In addition, a large number of parts move in conjunction with each other using relative coordinates, which takes up most of the burden of song selection.</p>
+        <p><img alt="src_bar_body" src="src_bar_body.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify the type of music selection bar.<br>
+                        <br>0: song<br>1: Folder<br>2: Custom folder<br>3: New song folder<br>4: Rival folder<br>5: Song (for rival mode)<br>6: Course folder<br>7:Create a course<br>8: Course<br>9: Random course<br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>SRC_BAR_BODY definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="src_bar_body_txt">//[#SRC_BAR_BODY]
+//Cut out the song bar image.
+//index:0 Songs 1 Folder 2 Custom folder 3 New song folder 4 Rival folder 5 Songs (for rival mode) 6 Course folder 7 Course creation 8 Course 9 Random course
+
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_BODY,0,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,1,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,2,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,3,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,4,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,5,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,6,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,7,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,8,0,0,0,0,0,1,1,0,0
+#SRC_BAR_BODY,9,0,0,0,0,0,1,1,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="src_bar_body_csv">//[#SRC_BAR_BODY]
+//Cut out the song bar image.
+//index:0 Songs 1 Folder 2 Custom folder 3 New song folder 4 Rival folder 5 Songs (for rival mode) 6 Course folder 7 Course creation 8 Course 9 Random course
+
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_BAR_BODY 0 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 1 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 2 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 3 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 4 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 5 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 6 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 7 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 8 0 0 0 0 0 1 1 0 0
+#SRC_BAR_BODY 9 0 0 0 0 0 1 1 0 0</textarea>
+        </p>
+        <h3><a name="dst_bar_body">#DST_BAR_BODY</a></h3>
+        <p>The index value of SRC_BAR_BODY specifies the bar type, while DST_BAR_BODY specifies the bar placement (nth bar coordinates).<br>The bar animation at the start of operation can be specified individually.</p>
+        <p>Also, the xy coordinates of the following #DST_BAR_○○ definition will be relative coordinates from #DST_BAR_BODY.<br>By the way, if #DST_BAR_BODY does not exist, it will work as normal xy coordinates. (Mostly concentrated on the top left of the screen)</p>
+        <p><img alt="dst_bar_body" src="dst_bar_body.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">DST definition</td>
+                    <td valign="top">There are two ways to define the music selection bar.<br>
+                        <br>DST_BAR_BODY_OFF: For when the cursor is not aligned<br>DST_BAR_BODY_ON: For when the cursor is on<br>
+                        <br>*DST_BAR_BODY_ON definition is always required for the music selection bar within the range specified by BAR_AVAILABLE definition.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Unlike the index value on the SRC side, a separate index is used for each song selection bar placement, not the bar type.<br>You can use numbers from 0 to 29, so you can place up to 30 song selection bars.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h4>DST_BAR_BODY definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="dst_bar_body_txt">//[#DST_BAR_BODY_OFF]
+//Top 10
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_BAR_BODY_OFF,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,4,0,0,0,0,0,0,255,255,255,255,ST_BAR_BODY_OFF,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,8,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,8,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,9,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,9,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//center
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_BAR_BODY_0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,10,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//bottom 10
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_BAR_BODY_OFF,11,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,11,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,12,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,12,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,13,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,13,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,14,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,14,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,15,0,0,0,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,15,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,16,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,16,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,17,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,17,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,18,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,18,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,19,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,19,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_OFF,20,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_OFF,20,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//#[DST_BAR_BODY_ON]
+//Top 10
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_BAR_BODY_ON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,5,0255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,8,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,8,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,9,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,9,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//center
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_BAR_BODY_ON,10,0,0,0,0,0,0,255,255,255,255,0,0,0BAR_BODY_ON,10,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//bottom 10
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_BAR_BODY_ON,11,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,11,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,12,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,12,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,13,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,13,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,14,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,14,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,15,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,16,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,16,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,17,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,17,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,18,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,18,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,19,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,19,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_BODY_ON,20,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,20,0,0,0,0,0,0,255,255,255,255,0,0,0,0255,255,0,0,0,0,0,0
+#DST_BAR_BODY_ON,20,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="dst_bar_body_csv">//[#DST_BAR_BODY_OFF]
+//Top 10
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_BAR_BODY_OFF 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 4 0 0 0 0 0 0 255 255 255 255 ST_BAR_BODY_OFF 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 7 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 7 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 8 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 8 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 9 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 9 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//center
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_BAR_BODY_0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 10 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//bottom 10
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_BAR_BODY_OFF 11 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 11 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 12 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 12 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 13 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 13 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 14 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 14 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 15 0 0 0255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 15 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 16 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 16 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 17 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 17 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 18 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 18 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 19 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 19 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_OFF 20 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_OFF 20 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//[#DST_BAR_BODY_O2N]
+//Top 10
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_BAR_BODY_ON 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 5 0255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 7 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 7 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 8 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 8 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 9 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 9 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//center
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_BAR_BODY_ON 10 0 0 0 0 0 0 255 255 255 255 0 0 0BAR_BODY_ON 10 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//bottom 10
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_BAR_BODY_ON 11 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 11 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 12 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 12 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 13 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 13 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 14 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 14 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 15 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 16 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 16 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 17 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 17 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 18 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 18 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 19 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 19 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_BODY_ON 20 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+#DST_BAR_BODY_ON 20 0 0 0 0 0 0 255 255 255 255 0 0 0 0255	0	0	0	0	0	0
+#DST_BAR_BODY_ON	20	0	0	0	0	0	0	255	255	255	255	0	0	0	0</textarea>
+        </p>
+        <p>Related links:<a href="application.html#bar_body">Coordinate interpolation and special placement of DST_BAR_BODY definition</a></p>
+        <h3><a name="bar_center">#BAR_CENTER</a></h3>
+        <p>Specify the position of the bar that is selected by default using the index value of the DST_BAR_BODY definition.</p>
+        <p><img alt="bar_center" src="bar_center.png"></p>
+        <h3><a name="bar_available">#BAR_AVAILABLE</a></h3>
+        <p>Specify the clickable range on the song selection bar with the index value of the DST_BAR_BODY definition.<br>DST_BAR_BODY_ON definition is required for music selection bars within this value range.<br>Clicking on a bar outside the range will scroll the bar.</p>
+        <p>When overlapping definitions other than BAR_FLASH definitions, it is necessary to fix the number to be the same as BAR_CENTER.</p>
+        <p><img alt="bar_available" src="bar_available.png"></p>
+        <h3><a name="bar_flash">#SRC_BAR_FLASH</a></h3>
+        <p>Displayed over the focused bar. For the DST coordinates, specify the relative position from the bar's xy coordinates.</p>
+        <p><img alt="src_bar_flash" src="src_bar_flash.png"></p>
+        <p>DST definition is omitted.</p>
+        <h4>BAR_FLASH definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_flash_txt">//[bar flash]
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_FLASH,0,0,0,0,0,0,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_FLASH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_FLASH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_flash_csv">//[bar flash]
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_FLASH 0 0 0 0 0 0 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_FLASH 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_FLASH 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+        </p>
+        <h3><a name="bar_level">#SRC_BAR_LEVEL</a></h3>
+        <p>Definition for song level numbers displayed on the song bar.<br>Basically, it is the same as the NUMBER definition, but for the DST coordinates, specify the relative position from the bar's xy coordinates.</p>
+        <p>Although the name is not a NUMBER definition, if the conditions are met, an align2 bug will occur just like a NUMBER definition.<br>Compared to the general NUMBER definition, it is more likely to use align2 without zeros, so<br>If you come across this bug, this is the first definition. Please see the related links for details.</p>
+        <p><img alt="bar_level" src="src_bar_level.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify the number type.<br>
+                        <br>0: Difficulty level undefined<br> 1：BEGINNER
+                        <br> 2：NORMAL
+                        <br> 3：HYPER
+                        <br> 4：ANOTHER
+                        <br> 5：INSANE
+                        <br> 6：IR RANKING
+                        <br>
+                        <p class="caution">*IR RANKING must be large enough to display 3 digits.<br>(The ranking list itself is referenced up to 999th place regardless of keta value)</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>LR2 automatically assigns a difficulty level to scores with an undefined difficulty level, so index 0: Undefined difficulty level seems unnecessary, but<br>Required if the SETUP option "Do not use difficulty filter" is ON. Don't forget to make it.<br>DST definition is omitted.</p>
+        <h4>BAR_LEVEL definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_level_txt">//[song bar level]
+//undefined,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_BAR_LEVEL,0,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LEVEL,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//BEGINNER,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_BAR_LEVEL,1,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LEVEL,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//NORMAL,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_BAR_LEVEL,2,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definid,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LEVEL,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//HYPER,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_BAR_LEVEL,3,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LEVEL,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//ANOTHer,index,gr,x,y,w,h,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_BAR_LEVEL,4,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LEVEL,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//INSANE,index,gr,x,y,w,,div_x,div_y),align,keta
+#SRC_BAR_LEVEL,5,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LEVEL,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//RANKING,index,gr,x,y,w,,div_x,div_y,cycle,timer,(null),align,keta
+#SRC_BAR_LEVEL,6,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LEVEL,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0T_BAR_LEVEL,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_level_csv">//[song bar level]
+//undefined index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_BAR_LEVEL 0 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LEVEL 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//BEGINNER index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_BAR_LEVEL 1 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LEVEL 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//NORMAL index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_BAR_LEVEL 2 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definid filter angle center loop timer op1 op2 op3
+#DST_BAR_LEVEL 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//HYPER index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_BAR_LEVEL 3 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LEVEL 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//ANOTHer index gr x y w h div_x div_y cycle timer (null) align keta
+#SRC_BAR_LEVEL 4 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LEVEL 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//INSANE index gr x y w div_x div_y ) align keta
+#SRC_BAR_LEVEL 5 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LEVEL 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//RANKING index gr x y w div_x div_y cycle timer (null) align keta
+#SRC_BAR_LEVEL 6 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LEVEL 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0_BAR_LEVEL	6	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0</textarea>
+        </p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="hanyou.html#src_number">#SRC_NUMBER</a></li>
+            <li><a href="bug.html#number_align2">Notes specific to align2 (center alignment) in NUMBER definition</a></li>
+        </ul>
+        <h3><a name="bar_lamp">#SRC_BAR_LAMP</a></h3>
+        <p>Clear lamp definition for song bar.<br>For the DST coordinates, specify the relative position from the bar's xy coordinates.</p>
+        <p><img alt="bar_lamp" src="src_bar_lamp.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">SRC definition</td>
+                    <td valign="top">There are three types of BAR_LAMP definitions.<br>
+                        <br>#SRC_BAR_LAMP: Normal clear lamp<br>#SRC_BAR_MY_LAMP: Self clear lamp in rival folder<br>#SRC_BAR_RIVAL_LAMP: Rival clear lamp in rival folder</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify the clear lamp type.<br>
+                        <br> 0：NO PLAY
+                        <br> 1：FAILED
+                        <br> 2：EASY CLEAR
+                        <br> 3：CLEAR
+                        <br> 4：HARD CLEAR
+                        <br> 6：FULL COMBO
+                        <br>
+                        <br>*The following are not implemented<br>
+                        <cite>5：P-ATTACK/G-ATTACK CLEAR？<br>
+              7：PERFECT<br>
+            </cite> </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>DST definition is omitted.</p>
+        <h4>BAR_LAMP definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_lamp_txt">//[song bar lamp]
+//blinking failed
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_LAMP,1,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LAMP,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_LAMP,1,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//green clear
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_LAMP,2,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LAMP,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_LAMP,2,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//yellow clear
+//SRC definiti1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LAMP,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_LAMP,3,0,0,0,0,0,0.255,255,255,255,0,0,0
+
+//white difficult clear
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_LAMP,4,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_LAMP,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_LAMP,4,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//flash full controller
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_LAMP,5,0,0,0,0,0,1,1,0,0
+//DST definition,index,p3
+#DST_BAR_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+
+
+//[Rival mode yourself]
+//blinking failed
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_MY_LAMP,1,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_MY_LAMP,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_MY_LAMP,1,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//green clear
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_MY_LAMP,2,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST,0
+#DST_BAR_MY_LAMP,2,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//yellow clear
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_MY_LAMP,3,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_MY_LAMP,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_MY_LAMP,3,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//white difficult clear
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_MY_LAMP,4,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_MY_LAMP,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_MY_LAMP,4,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_MY_LAMP,5,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_MY_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_MY_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+
+
+
+//[Rival mode opponent]
+//blinking failed
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIVAL_LAMP,1,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL_LAMP,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL_LAMP,1,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//green clear
+//SRC deAR_RIVAL_LAMP,2,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL_LAMP,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL_LAMP,2,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//yellow clear
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIVAL_LAMP,3,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL_LAMP,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL_LAMP,3,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//white difficult clear
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL_LAMP,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL_LAMP,4,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//flash full controller
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIVAL_LAMP,5,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL_LAMP,4,0,0,0,0,0,0,255,255,255,255,0,0,0
+
+//flash full controller
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIVAL_LAMP,5,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL_LAMP,5,0,0,0,0,0,0,255,255,255,255,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_lamp_csv">//[song bar lamp]
+//blinking failed
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_BAR_LAMP 1 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LAMP 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_LAMP 1 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//green clear
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_LAMP 2 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LAMP 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_LAMP 2 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//yellow clear
+//SRC definiti1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LAMP 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_LAMP 3 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//white difficult clear
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_LAMP 4 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_LAMP 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_LAMP 4 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//flash full controller
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_LAMP 5 0 0 0 0 0 1 1 0 0
+//DST definition index p3
+#DST_BAR_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+
+
+//[Rival mode yourself]
+//blinking failed
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_BAR_MY_LAMP 1 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_MY_LAMP 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_MY_LAMP 1 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//green clear
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_MY_LAMP 2 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST0
+#DST_BAR_MY_LAMP 2 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//yellow clear
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_MY_LAMP 3 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_MY_LAMP 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_MY_LAMP 3 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//white difficult clear
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_MY_LAMP 4 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timerop1 op2 op3
+#DST_BAR_MY_LAMP 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_MY_LAMP 4 0(NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_MY_LAMP 5 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_MY_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_MY_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+
+
+
+//[Rival mode opponent]
+//blinking failed
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIVAL_LAMP 1 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL_LAMP 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL_LAMP 1 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//green clear
+//SRC deAR_RIVAL_LAMP 2 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle loop timer op1 op2 op3
+#DST_BAR_RIVAL_LAMP 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL_LAMP 2 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//yellow clear
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIVAL_LAMP 3 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL_LAMP 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL_LAMP 3 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//white difficult clear
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL_LAMP 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL_LAMP 4 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//flash full controller
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIVAL_LAMP 5 0 0 00 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 05 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL_LAMP 4 0 0 0 0 0 0 255 255 255 255 0 0 0
+
+//flash full controller
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIVAL_LAMP 5 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL_LAMP 5 0 0 0 0 0 0 255 255 255 255 0 0 0</textarea>
+        </p>
+        <h3><a name="bar_title">#SRC_BAR_TITLE</a></h3>
+        <p>This is the title of the song bar.<br>For the DST coordinates, specify the relative position from the bar's xy coordinates.</p>
+        <p><img alt="bar_title" src="src_bar_title.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify the song title type.<br>
+                        <br>0: Normal song<br>1: Newly added songs<br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Basically, it is a TEXT definition, so if the number of characters increases, it will be reduced to fit within the DST w value.<br>For this reason, the damage will be less if the w value is set as large as possible.<br>(The default skin is w10000. For reference)</p>
+        <p>DST definition is omitted.</p>
+        <h4>BAR_TITLE definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_title_txt">//[song bar title]
+//SRC definition, index, font, (NULL), align
+#SRC_BAR_TITLE,0,0,0,0
+//DST definition,index,time,x,y,w,size,acc,a,r,g,b,blend,filter,(NULL),(NULL),loop,timer,(NULL),(NULL),(NULL)
+#DST_BAR_TITLE,0,0,0,0,10000,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_TITLE,0,0,0,0,10000,0,0,255,255,255,255,0,0,0,0
+
+//Newly added songs index = 1
+//SRC definition, index, font, (NULL), align
+#SRC_BAR_TITLE,1,0,0,0
+//DST definition,index,time,x,y,w,size,acc,a,r,g,b,blend,filter,(NULL),(NULL),loop,timer,(NULL),(NULL),(NULL)
+#DST_BAR_TITLE,1,0,0,0,10000,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_TITLE,1,0,0,0,10000,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_title_csv">//[song bar title]
+//SRC definition index font (NULL) align
+#SRC_BAR_TITLE 0 0 0 0
+//DST definition index time x y w size acc a r g b blend filter (NULL) (NULL) loop timer (NULL) (NULL) (NULL)
+#DST_BAR_TITLE 0 0 0 0 10000 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_TITLE 0 0 0 0 10000 0 0 255 255 255 255 0 0 0 0
+
+//Newly added songs index = 1
+//SRC definition index font (NULL) align
+#SRC_BAR_TITLE 1 0 0 0
+//DST definition index time x y w size acc a r g b blend filter (NULL) (NULL) loop timer (NULL) (NULL) (NULL)
+#DST_BAR_TITLE 1 0 0 0 10000 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_TITLE 1 0 0 0 10000 0 0 255 255 255 255 0 0 0 0</textarea>
+        </p>
+        <p>Related links:<a href="hanyou.html#src_text">#SRC_TEXT</a></p>
+        <h3><a name="bar_rank">#SRC_BAR_RANK</a></h3>
+        <p>This is the DJ rank definition of the song bar in the rival folder.<br>For the DST coordinates, specify the relative position from the bar's xy coordinates.</p>
+        <p><img alt="bar_rank" src="src_bar_rank.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify DJ rank.<br>
+                        <br> 1：F
+                        <br> 2：E
+                        <br> 3：D
+                        <br> 4：C
+                        <br> 5：B
+                        <br> 6：A
+                        <br> 7：AA
+                        <br> 8：AAA
+                        <br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>DST definition is omitted.</p>
+        <h4>BAR_RANK definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_rank_txt">//[DJ level of song bar]
+//AAA
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,8,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RANK,8,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//AA
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,7,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RANK,7,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//A
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,6,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,gK,6,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//B
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,5,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RANK,5,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//C
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,4,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RANK,4,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//D
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,3,0,0,0,0,0,1,1,0,0
+//DST definition,indeoop, timer, op1, op2, op3
+#DST_BAR_RANK,3,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//E
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,2,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RANK,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+
+//F
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RANK,1,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RANK,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RANK,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_rank_csv">//[DJ level of song bar]
+//AAA
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 8 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RANK 8 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//AA
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 7 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RANK 7 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//A
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 6 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r gK 6 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//B
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 5 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RANK 5 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//C
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 4 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RANK 4 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//D
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 3 0 0 0 0 0 1 1 0 0
+//DST definition indeoop timer op1 op2 op3
+#DST_BAR_RANK 3 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//E
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 2 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RANK 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+
+//F
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_BAR_RANK 1 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RANK 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0a	r	g	b	blend	filter	angle	center	loop	timer	op1	op2	op3
+#DST_BAR_RANK	1	0	0	0	0	0	0	255	255	255	255	0	0	0	0	0	0	0	0	0</textarea>
+        </p>
+        <h3><a name="bar_rival">#SRC_BAR_RIVAL</a></h3>
+        <p>This is the definition of victory or defeat within the rival folder.<br>For the DST coordinates, specify the relative position from the bar's xy coordinates.</p>
+        <p><img alt="bar_rival" src="src_bar_rival.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index</td>
+                    <td valign="top">Specify the winner or loser.<br>
+                        <br> 0：WIN
+                        <br> 1：LOSE
+                        <br> 2：DRAW
+                        <br> 3：NOT PLAYED
+                        <br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>You don't need to force yourself to use index3. DST definition is omitted.</p>
+        <h4>BAR_RIVAL definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_rival_txt">//[Song bar win/loss display]
+//WIN index=0
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIVAL,0,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_RIVAL,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//LOSE index=1
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIVAL,1,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVALL,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+
+//DRAW index=2
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_BAR_RIVAL,2,0,0,0,0,0,1,1,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BAR_RIVAL,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BAR_RIVAL,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_RIVAL,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+#DST_BAR_RIVAL,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="bar_rival_csv">//[Song bar win/loss display]
+//WIN index=0
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIVAL 0 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_RIVAL 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//LOSE index=1
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIVAL 1 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVALL 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+
+//DRAW index=2
+//SRC definition index gr x y w h div_x div_y cycle timer
+#SRC_BAR_RIVAL 2 0 0 0 0 0 1 1 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BAR_RIVAL 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BAR_RIVAL 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_RIVAL 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0
+#DST_BAR_RIVAL	2	0	0	0	0	0	0	255	255	255	255	0	0	0	0</textarea>
+        </p>
+        <h3><a name="readme">#SRC_README</a></h3>
+        <p>Text viewer definition.<br>Define only the first line, and after that, the main body automatically arranges them infinitely downward.</p>
+        <p><img alt="readme" src="src_readme.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">kankaku</td>
+                    <td valign="top">Specify the line spacing in px.<br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>This is also almost a TEXT definition, so let's set the w value of DST to a large value while praying that long sentences without line breaks will not be displayed. (99999 for default skin)<br>In the default skin, 1 is included in the index value, but it is originally unnecessary.<br>DST definition is omitted.</p>
+        <h4>README definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="readme_txt">//[Text viewer]
+//SRC definition,(NULL),font,(NULL),(NULL),kankaku
+#SRC_README,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,size,acc,a,r,g,b,blend,filter,(NULL),(NULL),loop,timer,(NULL),(NULL),(NULL)
+#DST_README,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_README,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="readme_csv">//[Text viewer]
+//SRC definition (NULL) font (NULL) (NULL) kankaku
+#SRC_README 0 0 0 0 0
+//DST definition (NULL) time x y w size acc a r g b blend filter (NULL) (NULL) loop timer (NULL) (NULL) (NULL)
+#DST_README 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_README 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+        </p>
+        <p>Related links:<a href="hanyou.html#src_text">#SRC_TEXT</a></p>
+        <h3><a name="mousecursor">#SRC_MOUSECURSOR</a></h3>
+        <p>Mouse cursor definition.<br>Since clicks on buttons etc. are determined at the upper left coordinate point of the mouse cursor definition, the image side must also conform to this specification.<br>*I think you can shift it to any position by using a negative value in the DST coordinates (unconfirmed).</p>
+        <p>It will automatically disappear after a certain period of time after the mouse is stopped, but there are no fade-out related settings.<br>It is also used in skin select and key config skins, but I think it can probably be referenced regardless of skin type (unconfirmed).</p>
+        <p>*You can click buttons and sliders without defining them.</p>
+        <p><img alt="mousecursor" src="src_mousecursor.png"></p>
+        <p>The x and y coordinates of DST are specified relative to the actual mouse cursor, so normally both x and y are 0.</p>
+        <h4>MOUSECURSOR definition template</h4>
+        <p>comma separated<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="mousecursor_txt">//[mouse cursor]
+//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_MOUSECURSOR,0,0,0,0,0,0,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_MOUSECURSOR,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_MOUSECURSOR,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea>
+        </p>
+        <p>tab delimited<br>
+            <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="mousecursor_csv">//[mouse cursor]
+//SRC definition (NULL) gr x y w h div_x div_y cycle timer
+#SRC_MOUSECURSOR 0 0 0 0 0 0 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_MOUSECURSOR 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_MOUSECURSOR 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea>
+        </p>
+        <hr size="1px">
+        <h1><a name="result">result skin</a></h1>
+        <p>First, I will explain the various timers, which are the most important in designing a result skin.<br>There is a place in the SRC definition where you can set the operating time, so be sure to understand it carefully.</p>
+        <p>In the result skin, when an input is generated from the mouse, keyboard, controller, etc. after each #STARTINPUT value, the next timer will start.<br>*The reference image only mentions the GAUGECHART definition, but in reality, skip processing is also performed individually for the start/end values ​​of the SCORECHART definition.</p>
+        <p>Figure: Correlation diagram of each definition and timer in the result skin<br>
+            <img alt="result_timer" src="result_timer.gif">
+        </p>
+        <p>To give a specific example, #STARTINPUT timer151 will operate if an input occurs after the chart drawing has finished or even during drawing when the start value has passed.<br>On the other hand, timer151 will not operate unless the #STARTINPUT start value is exceeded and no input occurs even after chart drawing is complete.</p>
+        <p>Also, the drawing animation will be forcibly terminated only if you skip it while drawing the chart.<br>timer151 and 152 are just timers, so even if you skip them, each animation will continue and the next timer will start running.</p>
+        <p>
+            <br>
+        </p>
+        <p>Example: Correlation diagram of each definition and timer when pressing the button gacha (in other words, the shortest operation time) with the result skin with the above settings<br>
+            <img alt="result_timer2" src="result_timer2.gif"></p>
+        <p>Although there is no chart drawing, the relationship between each definition and timer is the same in the course result skin.<br>The reason why there is an independent time control parameter on the SRC side only in the chart definition seems to be to make it easier to reuse by having almost the same structure in Result and Course Reza.</p>
+        <ul class="link">
+            <li>Related links:</li>
+            <li><a href="kakutyou.html#startinput">#STARTINPUT</a></li>
+            <li><a href="specification.html#dynamic_option">Function where the reference value differs only under certain conditions</a></li>
+            <li><a href="bug.html#if_op330">IF branch of op330 series</a></li>
+            <li><a href="bug.html#fullcombo_failed">Branching characteristics of clear judgment when full control falls</a></li>
+            <li><a href="application.html#oa_dx_link">Clear mark update branch in cooperation with play skin in results</a></li>
+            <li><a href="application.html#max_combo">Full conversion branching by detecting MAXCOMBO difference when full conversion is complete</a></li>
+        </ul>
+        <h3><a name="src_gaugechart">#SRC_GAUGECHART_1P</a></h3>
+        <p>Gauge transition definition. The definition on the 2P side is SRC_GAUGECHART_2P.<br>Please note that it contains some rather unusual parameters.<br>The xy coordinates of DST specify the lower left coordinate point.</p>
+        <p>Also, in the SCORECHART definition, the DST wh value is the line thickness of the chart graph.</p>
+        <p class="caution">*When the DST definition wh value was set to 1, the song title was rarely displayed.<br>Since it did not occur with the default skin, it is currently treated as a bug specific to RB Riza, but please be careful.</p>
+        <p><img alt="gaugechart" src="src_gaugechart.png"></p>
+        <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td align="center" valign="top">index
+                        <br>
+                    </td>
+                    <td valign="top">Specify the gauge type.<br>
+                        <br>0: green gauge<br>1: Red gauge<br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">field_w/field_h </td>
+                    <td valign="top">Specify the graph area.</td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">start </td>
+                    <td valign="top">Specify the graph drawing start time in ms.<br>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" valign="top">end
+                        <br>
+                    </td>
+                    <td valign="top">Specify the graph drawing end time in ms.<br>
+                        <br>*Please set it in consideration of cooperation with various timers.<br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p>DST definition is omitted.</p>
+        <h4>GAUGECHART_1P definition template</h4>
+        <p>comma separated<br>
+            <table style="width: 1000px;" border="0">
+                <tbody>
+                    <tr>
+                        <td>1P
+                            <br>
+                            <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="gaugechart_txt">//[Gauge transition graph]
+//field_w and field_h are graph areas.
+//start is the graph drawing start time, end is the graph drawing end time
+//Please specify the lower left for DST.
+
+//1P green
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_GAUGECHART_1P,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_GAUGECHART_1P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+
+//1P red
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_GAUGECHART_1P,1,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_GAUGECHART_1P,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0</textarea>
+                        </td>
+                        <td>1P & 2P
+                            <br>
+                            <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="gaugechart_txt">//[Gauge transition graph]
+//field_w and field_h are graph areas.
+//start is the graph drawing start time, end is the graph drawing end time
+//Please specify the lower left for DST.
+
+//1P green
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_GAUGECHART_1P,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_GAUGECHART_1P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+
+//1P red
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_GAUGECHART_1P,1,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,d_w,field_h,start,end
+#SRC_GAUGECHART_2P,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_GAUGECHART_2P,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+
+//2P red
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_GAUGECHART_2P,1,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_GAUGECHART_2P,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,00,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_GAUGECHART_2P,1,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0</textarea>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>tab delimited<br>
+                <table style="width: 1000px;" border="0">
+                    <tbody>
+                        <tr>
+                            <td>1P
+                                <br>
+                                <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="gaugechart_txt">//[Gauge transition graph]
+//field_w and field_h are graph areas.
+//start is the graph drawing start time, end is the graph drawing end time
+//Please specify the lower left for DST.
+
+//1P green
+//SRC definition index gr x y w h div_x div_y cycle timer field_w field_h start end
+#SRC_GAUGECHART_1P 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_GAUGECHART_1P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+
+//1P red
+//SRC definition index gr x y w h div_x div_y cycle timer field_w field_h start end
+#SRC_GAUGECHART_1P 1 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_GAUGECHART_1P 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0</textarea>
+                            </td>
+                            <td>1P & 2P
+                                <br>
+                                <textarea class="template2" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="gaugechart_txt">//[Gauge transition graph]
+//field_w and field_h are graph areas.
+//start is the graph drawing start time, end is the graph drawing end time
+//Please specify the lower left for DST.
+
+//1P green
+//SRC definition index gr x y w h div_x div_y cycle timer field_w field_h start end
+#SRC_GAUGECHART_1P 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_GAUGECHART_1P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+
+//1P red
+//SRC definition index gr x y w h div_x div_y cycle timer field_w field_h start end
+#SRC_GAUGECHART_1P 1 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center d_w field_h start end
+#SRC_GAUGECHART_2P 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_GAUGECHART_2P 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+
+//2P red
+//SRC definition index gr x y w h div_x div_y cycle timer field_w field_h start end
+#SRC_GAUGECHART_2P 1 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_GAUGECHART_2P 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 00 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_GAUGECHART_2P 1 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0</textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Related links:<a href="kakutyou.html#startinput">#STARTINPUT</a></p>
+                <h3><a name="src_scorechart">#SRC_SCORECHART</a></h3>
+                <p>Score transition definition. It is similar to the above, but there is no 2P side definition, and the rival value is referenced with index.<br>Everything else is almost the same. Again, specify the lower left coordinate point for the xy coordinates of DST.</p>
+                <p><img alt="scorechart" src="src_scorechart.png"></p>
+                <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+                    <tbody>
+                        <tr>
+                            <td align="center" valign="top">index
+                                <br>
+                            </td>
+                            <td valign="top">Specify the gauge type.<br>
+                                <br>0: Current score<br><br>2: Rival (target) score<br>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center" valign="top">field_w/field_h </td>
+                            <td valign="top">Specify the graph area.</td>
+                        </tr>
+                        <tr>
+                            <td align="center" valign="top">start </td>
+                            <td valign="top">Specify the graph drawing start time in ms.<br>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td align="center" valign="top">end
+                                <br>
+                            </td>
+                            <td valign="top">Specify the graph drawing end time in ms.<br>
+                                <br>*Please set it in consideration of cooperation with various timers.<br>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>DST definition is omitted.</p>
+                <h4>SCORECHART definition template</h4>
+                <p>comma separated<br>
+                    <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="scorechart_txt">//[Score transition graph]
+//field_w and field_h are graph areas.
+//start is the graph drawing start time, end is the graph drawing end time
+//Please specify the lower left for DST.
+
+//ex score chart test myself
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_SCORECHART,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_SCORECHART,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0
+
+//ex score chart test high score
+//SRC definition,index,gr,x,y,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_SCORECHART,1,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,w,h,div_x,div_y,cycle,timer,field_w,field_h,start,end
+#SRC_SCORECHART,2,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_SCORECHART,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0CHART,2,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,index,time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer
+#DST_SCORECHART,2,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0</textarea>
+                </p>
+                <p>tab delimited<br>
+                    <textarea class="template" onclick="this.select();" wrap="off" rows="4" cols="154" readonly="readonly" name="scorechart_csv">//[Score transition graph]
+//field_w and field_h are graph areas.
+//start is the graph drawing start time, end is the graph drawing end time
+//Please specify the lower left for DST.
+
+//ex score chart test myself
+//SRC definition index gr x y w h div_x div_y cycle timer field_w field_h start end
+#SRC_SCORECHART 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_SCORECHART 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0
+
+//ex score chart test high score
+//SRC definition index gr x y w h div_x div_y cycle timer field_w field_h start end
+#SRC_SCORECHART 1 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc aw h div_x div_y cycle timer field_w field_h start end
+#SRC_SCORECHART 2 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_SCORECHART 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0T 2 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition index time x y w h acc a r g b blend filter angle center loop timer
+#DST_SCORECHART 2 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0</textarea>
+                </p>
+                <p>Related links:<a href="kakutyou.html#startinput">#STARTINPUT</a></p>
+                <hr size="1px">
+                <h1><a name="other_skin">Other skins</a></h1>
+                <p>There are no special definitions for Determination, Course Results, Skin Select, and Key Config skins.<br>(Only the MOUSECURSOR definition is used for skin select/key config skins)</p>
+    </div>
+</body>
+
+</html>

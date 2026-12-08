@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <title>LR2skin NUMBER Generator</title>
+    <meta content=".RED" name="author">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
+<!--[if lt IE 9]>
+<script>
+$(function() {
+var el;
+$("select.fix-me")
+.each(function() {
+el = $(this);
+el.data("origWidth", el.outerWidth()) // IE 8 will take padding on selects
+})
+.mouseenter(function(){
+$(this).css("width", "auto");
+})
+.bind("blur change", function(){
+el = $(this);
+el.css("width", el.data("origWidth"));
+});
+});
+</script>
+<![endif]-->
+    <style type="text/css">
+.generator {  
+  width: 800px;
+}
+
+td, body, textarea, input, select {  
+  font-size: 12px;
+}
+
+input, select {  
+  vertical-align: -0.2em;
+}
+
+.small {  
+  width: 60px;
+}
+
+.radio {
+}
+
+select {  
+  width: 110px;
+}
+
+.sel_min {  
+  width: 70px;
+}
+
+.csv {  
+  width: 200px;
+}
+
+.src_number_commentary {  
+  vertical-align: top;
+}
+
+.minibtn {  
+  width: 14px;
+  height: 16px;  
+  font-size: 10px;
+}
+
+</style></head>
+  <body>
+    <h1>NUMBER definition</h1>
+    <form id="NUMBER" name="NUMBER">
+      <div class="radio"><input checked="checked" value="	" name="kugiri"
+
+          onchange="gen()" type="radio">tab delimited<input value="," name="kugiri"
+
+          onchange="gen()" type="radio">comma separated</div>
+      <p>//<input class="csv" name="csv" value="Please enter the definition name" onblur="gen()"
+
+          type="text"> </p>
+      <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+        <tbody>
+          <tr>
+            <td>//SRC definition</td>
+            <td>(NULL)</td>
+            <td>gr</td>
+            <td>x</td>
+            <td>y</td>
+            <td>w</td>
+            <td>h</td>
+            <td>div_x</td>
+            <td>div_y</td>
+            <td>cycle</td>
+            <td>timer</td>
+            <td>num</td>
+            <td>align</td>
+            <td>keta</td>
+          </tr>
+          <tr>
+            <td>#SRC_NUMBER</td>
+            <td>0</td>
+            <td><input class="small" name="gr" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="x" value="0" onblur="gen()" type="text"></td>
+            <td><input class="small" name="y" value="0" onblur="gen()" type="text"></td>
+            <td><input class="small" name="w" value="0" onblur="gen()" type="text"></td>
+            <td><input class="small" name="h" value="0" onblur="gen()" type="text"></td>
+            <td><input class="small" name="divx" value="1" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="divy" value="1" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="cycle" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="fix-me" name="timer" onchange="gen()">
+                <optgroup label="timer"></optgroup>
+                <option selected="selected" value="0">0 main timer</option>
+                <optgroup label="Fires at the start of the scene。"></optgroup><optgroup label="　"></optgroup>
+                <option value="1">1 Input start timer</option>
+                <optgroup label="#STARTINPUTIt is activated after the time defined by。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="2">2 Fade out timer</option>
+                <optgroup label="Activates during fade out。"></optgroup> <optgroup
+
+                  label="#FADEOUTWhen the time defined by has passed, it will move to the next scene.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="3">3 Closing timer</option>
+                <optgroup label="Operates when closed。"></optgroup> <optgroup label="#CLOSEWhen the time defined by has passed, it will move to the next scene.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="4">4 character input end timer</option>
+                <optgroup label="Activates when character input is complete。"></optgroup> <optgroup
+
+                  label="It is basically used within the program.、I feel like it's not very practical on the skin side.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="10">10 Song list movement timer</option>
+                <optgroup label="Activates when starting to move the song list。"></optgroup> <optgroup
+
+                  label="Turns off when song list movement stops。"></optgroup><optgroup label="　"></optgroup>
+                <option value="11">11 Song change timer</option>
+                <optgroup label="#STARTINPUTIt is activated after the time defined by。"></optgroup> <optgroup
+
+                  label="every time the song changes、timer will be reset。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="12">12 Move timer on song list (not yet)</option>
+                <optgroup label="Activates when starting to move up the song list。"></optgroup> <optgroup
+
+                  label="Turns off when moving up the song list。"></optgroup><optgroup label="　"></optgroup>
+                <option value="13song">13 Song list down movement timer (not yet)</option>
+                <optgroup label="Activates when moving down the list starts。"></optgroup> <optgroup
+
+                  label="Turns off when moving down the song list。"></optgroup><optgroup label="　"></optgroup>
+                <option value="14">14 Song list stop timer (not yet)</option>
+                <optgroup label="#STARTINPUTIt is activated after the time defined by。"></optgroup> <optgroup
+
+                  label="Activates when moving from song list moving state to stopped state。"></optgroup> <optgroup
+
+                  label="It turns off when you start moving the song list.。"></optgroup><optgroup label="　"></optgroup>
+                <option value="15">15 Read Me Start Timer</option>
+                <optgroup label="Operates at the beginning of the attached text display。"></optgroup> <optgroup
+
+                  label="turns off when closed。"></optgroup><optgroup label="　"></optgroup>
+                <option value="16">16 Read Me End Timer</option>
+                <optgroup label="Operates when the attached text display ends。"></optgroup> <optgroup
+
+                  label="turns off when opening。"></optgroup><optgroup label="　"></optgroup>
+                <option value="17">17 Course selection start timer</option>
+                <option value="18">18 Course selection end timer</option>
+                <optgroup label="　"></optgroup> <optgroup label="21-29 panel1-9boot"></optgroup> <optgroup
+
+                  label="panel1-8It starts when the start button is pressed。"></optgroup> <optgroup
+
+                  label="Turns off when panel closes。"></optgroup>
+                <option value="21">21 Launch panel 1</option>
+                <option value="22">22 Launch panel 2</option>
+                <option value="23">23 Launch panel 3</option>
+                <option value="24">24 Panel 4 launch</option>
+                <option value="25">25 Launch panel 5</option>
+                <option value="26">26 Panel 6 launch</option>
+                <option value="27">27 Launch panel 7</option>
+                <option value="28">28 Panel 8 launch</option>
+                <option value="29">29 Launch panel 9</option>
+                <optgroup label="　"></optgroup> <optgroup label="31-39 control panel1-9end"></optgroup> <optgroup
+
+                  label="panel1-9fires when is closed。"></optgroup>
+                <option value="31">31 End of panel 1</option>
+                <option value="32">32 End of panel 2</option>
+                <option value="33">33 End of panel 3</option>
+                <option value="34">34 End of panel 4</option>
+                <option value="35">35 End of panel 5</option>
+                <option value="36">36 End of panel 6</option>
+                <option value="37">37 End of panel 7</option>
+                <option value="38">38 End of panel 8</option>
+                <option value="39">39 End of panel 9</option>
+                <optgroup label="　"></optgroup>
+                <option value="40">40 READY</option>
+                <optgroup label="play skin#LOADENDThe time defined by、"></optgroup> <optgroup
+
+                  label="And it will work if loading in the background is completed。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="41">41 Start playing</option>
+                <optgroup label="READYActivates when a specified time has passed since activation。"></optgroup><optgroup
+
+                  label="　"></optgroup> <optgroup label="bmsThis is the main timer for playing.。"></optgroup>
+                <option value="42">42 Gauge rise timer 1P</option>
+                <option value="43">43 Gauge rise timer 2P</option>
+                <optgroup label="This is a timer that activates when the gauge rises during judgment.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="44">44 Gauge Max Timer 1P</option>
+                <option value="45">45 Gauge Max Timer 2P</option>
+                <optgroup label="The gauge is100%This is a timer that activates when。"></optgroup> <optgroup
+
+                  label="Stop every time the gauge goes down、100%If it becomes, it will start working again from the beginning.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="46">46 Judge Timer 1P</option>
+                <option value="47">47 Judge Timer 2P</option>
+                <optgroup label="This is a timer that operates at the time of judgment.。"></optgroup><optgroup label="　"></optgroup>
+                <option value="48">48 Full control timer 1P</option>
+                <option value="49">49 Full control timer 2P</option>
+                <optgroup label="This is a timer that operates when full control is achieved.。"></optgroup><optgroup
+
+                  label="　"></optgroup> <optgroup label="50- bomb timer"></optgroup> <optgroup
+
+                  label="GREATActivates when judgment is over。"></optgroup>
+                <option value="50">50 1P Bomb Timer Dish</option>
+                <option value="51">51 1P bomb timer 1 key</option>
+                <option value="52">52 1P bomb timer 2 keys</option>
+                <option value="53">53 1P bomb timer 3 keys</option>
+                <option value="54">54 1P bomb timer 4 keys</option>
+                <option value="55">55 1P bomb timer 5 keys</option>
+                <option value="56">56 1P bomb timer 6 keys</option>
+                <option value="57">57 1P bomb timer 7 keys</option>
+                <option value="58">58 1P bomb timer 8 keys</option>
+                <option value="59">59 1P bomb timer 9 keys</option>
+                <option value="60">60 2P Bomb Timer Dish</option>
+                <option value="61">61 2P bomb timer 1 key</option>
+                <option value="62">62 2P bomb timer 2 keys</option>
+                <option value="63">63 2P bomb timer 3 keys</option>
+                <option value="64">64 2P bomb timer 4 keys</option>
+                <option value="65">65 2P bomb timer 5 keys</option>
+                <option value="66">66 2P bomb timer 6 keys</option>
+                <option value="67">67 2P bomb timer 7 keys</option>
+                <option value="68">68 2P bomb timer 8 keys</option>
+                <option value="69">69 2P bomb timer 9 keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="70- hold effect timer"></optgroup> <optgroup
+
+                  label="Activates when long note hold starts.、Stops when hold ends。"></optgroup>
+                <option value="70">70 1PLN Effect Timer Dish</option>
+                <option value="71">71 1PLN Effect Timer 1 key</option>
+                <option value="72">72 1PLN Effect Timer 2 keys</option>
+                <option value="73">73 1PLN Effect Timer 3 keys</option>
+                <option value="74">74 1PLN Effect Timer 4 keys</option>
+                <option value="75">75 1PLN Effect Timer 5 keys</option>
+                <option value="76">76 1PLN Effect Timer 6 keys</option>
+                <option value="77">77 1PLN Effect Timer 7 keys</option>
+                <option value="78">78 1PLN Effect Timer 8 keys</option>
+                <option value="79">79 1PLN Effect Timer 9 keys</option>
+                <option value="80">80 2PLN Effect Timer Dish</option>
+                <option value="81">81 2PLN Effect Timer 1 key</option>
+                <option value="82">82 2PLN Effect Timer 2 keys</option>
+                <option value="83">83 2PLN Effect Timer 3 keys</option>
+                <option value="84">84 2PLN Effect Timer 4 keys</option>
+                <option value="85">85 2PLN Effect Timer 5 keys</option>
+                <option value="86">86 2PLN Effect Timer 6 keys</option>
+                <option value="87">87 2PLN Effect Timer 7 keys</option>
+                <option value="88">88 2PLN Effect Timer 8 keys</option>
+                <option value="89">89 2PLN Effect Timer 9 keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="100- key on timer"></optgroup> <optgroup
+
+                  label="It works when the key is turned on。"></optgroup> <optgroup label="Stop when key is off。"></optgroup>
+                <option value="100">100 1P key-on timer plate</option>
+                <option value="101">101 1P key-on timer 1 key</option>
+                <option value="102">102 1P key-on timer 2 keys</option>
+                <option value="103">103 1P key-on timer 3 keys</option>
+                <option value="104">104 1P key-on timer 4 keys</option>
+                <option value="105">105 1P key-on timer 5 keys</option>
+                <option value="106">106 1P key-on timer 6 keys</option>
+                <option value="107">107 1P key-on timer 7 keys</option>
+                <option value="108">108 1P key-on timer 8 keys</option>
+                <option value="109">109 1P key-on timer 9 keys</option>
+                <option value="110">110 2P key-on timer plate</option>
+                <option value="111">111 2P key-on timer 1 key</option>
+                <option value="112">112 2P key-on timer 2 keys</option>
+                <option value="113">113 2P key-on timer 3 keys</option>
+                <option value="114">114 2P key-on timer 4 keys</option>
+                <option value="115">115 2P key-on timer 5 keys</option>
+                <option value="116">116 2P key-on timer 6 keys</option>
+                <option value="117">117 2P key-on timer 7 keys</option>
+                <option value="118">118 2P key-on timer 8 keys</option>
+                <option value="119">119 2P key-on timer 9 keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="120- key off timer"></optgroup> <optgroup
+
+                  label="It works when the key is turned off。"></optgroup> <optgroup label="Stop when key is on。"></optgroup>
+                <option value="120">120 1P key off timer plate</option>
+                <option value="121">121 1P key off timer 1 key</option>
+                <option value="122">122 1P key off timer 2 keys</option>
+                <option value="123">123 1P key off timer 3 keys</option>
+                <option value="124">124 1P key off timer 4 keys</option>
+                <option value="125">125 1P key off timer 5 keys</option>
+                <option value="126">126 1P key off timer 6 keys</option>
+                <option value="127">127 1P key off timer 7 keys</option>
+                <option value="128">128 1P key off timer 8 keys</option>
+                <option value="129">129 1P key off timer 9 keys</option>
+                <option value="130">130 2P key off timer plate</option>
+                <option value="131">131 2P key off timer 1 key</option>
+                <option value="132">132 2P key off timer 2 keys</option>
+                <option value="133">133 2P key off timer 3 keys</option>
+                <option value="134">134 2P key off timer 4 keys</option>
+                <option value="135">135 2P key off timer 5 keys</option>
+                <option value="136">136 2P key off timer 6 keys</option>
+                <option value="137">137 2P key off timer 7 keys</option>
+                <option value="138">138 2P key off timer 8 keys</option>
+                <option value="139">139 2P key off timer 9 keys</option>
+                <optgroup label="　"></optgroup>
+                <option value="140">140 Rhythm timer</option>
+                <optgroup label="1beat1000This is the timer when。"></optgroup> <optgroup
+
+                  label="Activates at the same time as the song starts。"></optgroup> <optgroup label="Reset each time a bar changes。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="143">143 Last note timer 1P</option>
+                <option value="144">144 Last note timer 2P</option>
+                <optgroup label="Fires when the last note is determined。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="150">150 Result graph drawing start timer</option>
+                <optgroup label="Operates when graph drawing starts in the result.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="151">151 Result graph drawing end timer (play rank display timer)</option>
+                <optgroup label="Operates when the graph drawing ends in the result.。"></optgroup> <optgroup
+
+                  label="If you press the key while drawing a graph, it will skip and this timer will suddenly start.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="152">152 Result high score update timer</option>
+                <optgroup label="After finishing graph drawing in Results、It works when you press any key。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="170">170 Database loading timer</option>
+                <option value="171">171 Database load completion timer</option>
+                <option value="172">172 IR connection start timer</option>
+                <option value="173">173 IR Connection Success Timer</option>
+                <option value="174">174 IR Connection Failure Timer</option>
+                <option value="180">180 Course Editor Start Timer</option>
+                <option value="181">181 Course editor end timer</option>
+              </select>
+            </td>
+            <td>
+              <select class="fix-me" name="num" onchange="gen()">
+                <optgroup label="num"></optgroup> <optgroup label="play options etc."></optgroup>
+                <option selected="selected" value="10">10 HS-1P</option>
+                <option value="11">11 HS-2P</option>
+                <option value="12">12 JUDGE TIMING</option>
+                <option value="13">13 DEFAULT TARGET RATE</option>
+                <option value="14">14 SUD+ / 1P</option>
+                <option value="15">15 SUD+ / 2P</option>
+                <optgroup label="　"></optgroup> <optgroup label="Various things"></optgroup>
+                <option value="20">20 fps</option>
+                <option value="21">21 years</option>
+                <option value="22">22 month</option>
+                <option value="23">23 days</option>
+                <option value="24">24 hours</option>
+                <option value="25">25 minutes</option>
+                <option value="26">26 seconds</option>
+                <optgroup label="　"></optgroup> <optgroup label="player status etc."></optgroup>
+                <option value="30">30 TOTAL PLAY COUNT</option>
+                <option value="31">31 TOTAL CLEAR COUNT</option>
+                <option value="32">32 TOTAL FAIL COUNT</option>
+                <option value="33">33 TOTAL PERFECT</option>
+                <option value="34">34 TOTAL GREAT</option>
+                <option value="35">35 TOTAL GOOD</option>
+                <option value="36">36 TOTAL BAD</option>
+                <option value="37">37 TOTAL POOR</option>
+                <option value="38">38 RUNNING COMBO</option>
+                <option value="39">39 RUNNING COMBO(MAX)</option>
+                <option value="40">40 TRIAL LEVEL</option>
+                <option value="41">41 TRIAL LEVEL-1 (may be used for update display)</option>
+                <option value="45">45 Song level of beginner score in the same folder</option>
+                <option value="46">46 Song level of normal score in the same folder</option>
+                <option value="47">47 Song level of hyper score in the same folder</option>
+                <option value="48">48 Song level of another score in the same folder</option>
+                <option value="49">49 Song level of the insane score in the same folder</option>
+                <optgroup label="　"></optgroup> <optgroup label="effector etc."></optgroup>
+                <option value="50">50 EQ0</option>
+                <option value="51">51 EQ1</option>
+                <option value="52">52 EQ2</option>
+                <option value="53">53 EQ3</option>
+                <option value="54">54 EQ4</option>
+                <option value="55">55 EQ5</option>
+                <option value="56">56 EQ6</option>
+                <option value="57">57 MASTER VOLUME</option>
+                <option value="58">58 KEY VOLUME</option>
+                <option value="59">59 BGM VOLUME</option>
+                <option value="60">60 FX0 P1</option>
+                <option value="61">61 FX0 P2</option>
+                <option value="62">62 FX1 P1</option>
+                <option value="63">63 FX1 P2</option>
+                <option value="64">64 FX2 P1</option>
+                <option value="65">65 FX2 P2</option>
+                <option value="66">66 PITCH</option>
+                <optgroup label="　"></optgroup> <optgroup label="When selecting music"></optgroup>
+                <option value="70">70 score</option>
+                <option value="71">71 exscore</option>
+                <option value="72">72 exscore theoretical value</option>
+                <option value="73">73 rate</option>
+                <option value="74">74 totalnotes</option>
+                <option value="75">75 maxcombo</option>
+                <option value="76">76 min b+p</option>
+                <option value="77">77 playcount</option>
+                <option value="78">78 clear</option>
+                <option value="79">79 fail</option>
+                <optgroup label="　"></optgroup>
+                <option value="80">80 perfect</option>
+                <option value="81">81 great</option>
+                <option value="82">82 good</option>
+                <option value="83">83 bad</option>
+                <option value="84">84 poor</option>
+                <option value="85">85 perfect %</option>
+                <option value="86">86 great %</option>
+                <option value="87">87 good %</option>
+                <option value="88">88 bad %</option>
+                <option value="89">89 poor %</option>
+                <option value="90">90 bpm max</option>
+                <option value="91">91 bpm min</option>
+                <option value="92">92 IR rank</option>
+                <option value="93">93 IR totalplayer</option>
+                <option value="94">94 IR clearrate</option>
+                <option value="95">95 IR Differences with rivals</option>
+                <optgroup label="　"></optgroup> <optgroup label="bmsWhen playing"></optgroup> <optgroup
+
+                  label="1P"></optgroup>
+                <option value="100">100 score</option>
+                <option value="101">101 exscore</option>
+                <option value="102">102 rate</option>
+                <option value="103">103 rate (last two decimal places</option>
+                <option value="104">104 nowcombo</option>
+                <option value="105">105 maxcombo</option>
+                <option value="106">106 totalnotes</option>
+                <option value="107">107 groovegauge</option>
+                <option value="108">108 Difference with exscore2p</option>
+                <option value="110">110 perfect</option>
+                <option value="111">111 great</option>
+                <option value="112">112 good</option>
+                <option value="113">113 bad</option>
+                <option value="114">114 poor</option>
+                <option value="115">115 total rate</option>
+                <option value="116">116 total rate (two decimal places)</option>
+                <optgroup label="　"></optgroup> <optgroup label="opponentorghost"></optgroup>
+                <option value="120">120 score</option>
+                <option value="121">121 exscore</option>
+                <option value="122">122 rate</option>
+                <option value="123">123 rate (last two decimal places</option>
+                <option value="124">124 nowcombo</option>
+                <option value="125">125 maxcombo</option>
+                <option value="126">126 totalnotes</option>
+                <option value="127">127 groovegauge</option>
+                <option value="128">128 Difference with exscore2p</option>
+                <option value="130">130 perfect</option>
+                <option value="131">131 great</option>
+                <option value="132">132 good</option>
+                <option value="133">133 bad</option>
+                <option value="134">134 poor</option>
+                <option value="135">135 total rate</option>
+                <option value="136">136 total rate (last two decimal places)</option>
+                <optgroup label="　"></optgroup> <optgroup label="120-139Depending on the settings, it is undefined whether it is a high score or a ghost.、"></optgroup> <optgroup
+
+                  label="When specifying and displaying on the score graph"></optgroup> <optgroup label="When used in results#DISABLEFLIPRequired"></optgroup>
+                <option value="150">150 High score current value</option>
+                <option value="151">151 Target current value</option>
+                <option value="152">152 Difference between high score and 1p score</option>
+                <option value="153">153 Difference between target and 1p score</option>
+                <option value="154">154 Difference from next rank</option>
+                <option value="155">155 High score rate</option>
+                <option value="156">156 High score rate 2 decimal places</option>
+                <option value="157">157 target rate</option>
+                <option value="158">158 Target rate 2 decimal places</option>
+                <optgroup label="　"></optgroup> <optgroup label="BMSstate of"></optgroup>
+                <option value="160">160 bpm</option>
+                <option value="161">161 minutes</option>
+                <option value="162">162 seconds</option>
+                <option value="163">163 remaining time</option>
+                <option value="164">164 seconds remaining</option>
+                <option value="165">165 Load status (%)</option>
+                <optgroup label="　"></optgroup> <optgroup label="For displaying Liza's high score"></optgroup>
+                <option value="170">170 EXSCORE before update</option>
+                <option value="171">171 EXSCORE this time</option>
+                <option value="172">172 EXSCORE difference</option>
+                <option value="173">173 Before MAXCOMBO update</option>
+                <option value="174">174 MAXCOMBO this time</option>
+                <option value="175">175 MAXCOMBO difference</option>
+                <option value="176">176 Before minimum BP update</option>
+                <option value="177">177 After minimum BP update</option>
+                <option value="178">178 Minimum BP difference</option>
+                <option value="179">179 IR rank</option>
+                <option value="180">180 IR totalplayer</option>
+                <option value="181">181 IR clearrate</option>
+                <option value="182">182 IR rank (before update)</option>
+                <option value="183">183 rate before update</option>
+                <option value="184">184 Before rate update (last two digits of decimal point</option>
+                <optgroup label="　"></optgroup> <optgroup label="IR(beta3For later)"></optgroup>
+                <option value="200">200 IR TOTALPLAYER</option>
+                <option value="201">201 IR TOTAL number of plays</option>
+                <option value="210">210 FAILEDNumber of people</option>
+                <option value="211">211 FAILED percentage</option>
+                <option value="212">212 EASYNumber of people</option>
+                <option value="213">213 EASY percentage</option>
+                <option value="214">214 CLEARNumber of people</option>
+                <option value="215">215 CLEAR percentage</option>
+                <option value="216">216 HARD number of people</option>
+                <option value="217">217 HARD percentage</option>
+                <option value="218">218 FULLCOMBO number of people</option>
+                <option value="219">219 FULLCOMBO percentage</option>
+                <option value="220">220 Time remaining until IR automatic update</option>
+                <option value="250">250 course level stage1</option>
+                <option value="251">251 stage2</option>
+                <option value="252">252 stage3</option>
+                <option value="253">253 stage4</option>
+                <option value="254">254 stage5</option>
+                <optgroup label="　"></optgroup> <optgroup label="Rivals when choosing songs"></optgroup>
+                <option value="270">270 score</option>
+                <option value="271">271 exscore</option>
+                <option value="272">272 exscore theoretical value</option>
+                <option value="273">273 rate</option>
+                <option value="274">274 totalnotes</option>
+                <option value="275">275 maxcombo</option>
+                <option value="276">276 min b+p</option>
+                <option value="277">277 playcount</option>
+                <option value="278">278 clear</option>
+                <option value="279">279 fail</option>
+                <optgroup label="　"></optgroup>
+                <option value="280">280 perfect</option>
+                <option value="281">281 great</option>
+                <option value="282">282 good</option>
+                <option value="283">283 bad</option>
+                <option value="284">284 poor</option>
+                <option value="285">285 perfect %</option>
+                <option value="286">286 great %</option>
+                <option value="287">287 good %</option>
+                <option value="288">288 bad %</option>
+                <option value="289">289 poor %</option>
+                <option value="290">290 bpm max</option>
+                <option value="291">291 bpm min</option>
+                <option value="292">292 IR rank</option>
+                <option value="293">293 IR totalplayer</option>
+                <option value="294">294 IR clearrate</option>
+              </select>
+            </td>
+            <td>
+              <select name="align" onchange="gen()">
+                <optgroup label="numbersalign">
+                  <option selected="selected" value="0">0 right alignment</option>
+                  <option value="1">1 left alignment</option>
+                  <option value="2">2 Centered</option>
+                </optgroup>
+              </select>
+            </td>
+            <td><input class="small" value="0" name="keta" onblur="gen()"
+
+                type="text"> </td>
+          </tr>
+        </tbody>
+      </table>
+      <table border="1" bordercolor="#c0c0c0" cellpadding="1" cellspacing="0">
+        <tbody>
+          <tr>
+            <td>//DST definition</td>
+            <td>(NULL)</td>
+            <td>time</td>
+            <td>dstx</td>
+            <td>dsty</td>
+            <td>dstw</td>
+            <td>dsth</td>
+            <td>acc</td>
+            <td>a</td>
+            <td>r</td>
+            <td>g</td>
+            <td>b</td>
+            <td>blend</td>
+            <td>filter</td>
+            <td>angle</td>
+            <td>center</td>
+            <td>loop</td>
+            <td>dtimer</td>
+            <td>op1</td>
+            <td>op2</td>
+            <td>op3</td>
+          </tr>
+          <tr>
+            <td>#DST_NUMBER</td>
+            <td>0</td>
+            <td><input class="small" name="time" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dstx" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dsty" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dstw" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dsth" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="sel_min" name="acc" onchange="gen()">
+                <optgroup label="acc">
+                  <option selected="selected" value="0">0 constant velocity</option>
+                  <option value="1">1 acceleration</option>
+                  <option value="2">2 deceleration</option>
+                  <option value="3">3 discontinuous</option>
+                </optgroup>
+              </select>
+            </td>
+            <td><input class="small" name="a" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="r" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="g" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="b" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="sel_min" name="blend" onchange="gen()">
+                <optgroup label="blend">
+                  <option selected="selected" value="0">0 None</option>
+                  <option value="1">1 alpha</option>
+                  <option value="2">2 Additive drawing</option>
+                  <option value="3">3 Subtraction drawing</option>
+                  <option value="4">4 multiplication drawing</option>
+                  <option value="6">6 XOR</option>
+                  <option value="9">9 Multiply by the inverse value of the destination color</option>
+                  <option value="10">10 Reverse drawing</option>
+                  <option value="11">11 Multiplication with alpha channel consideration</option>
+                </optgroup>
+              </select>
+            </td>
+            <td>
+              <select class="sel_min" name="filter" onchange="gen()">
+                <optgroup label="filter">
+                  <option selected="selected" value="0">0 None</option>
+                  <option value="1">1 Yes</option>
+                </optgroup>
+              </select>
+            </td>
+            <td><input class="small" name="angle" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="sel_min" name="center" onchange="gen()">
+                <optgroup label="center">
+                  <option selected="selected" value="0">0 center</option>
+                  <option value="1">1 Bottom left</option>
+                  <option value="2">2 bottom</option>
+                  <option value="3">3 Bottom right</option>
+                  <option value="4">4 left</option>
+                  <option value="5">5 center</option>
+                  <option value="6">6 right</option>
+                  <option value="7">7 Top left</option>
+                  <option value="8">8 top</option>
+                  <option value="9">9 Top right</option>
+                </optgroup>
+              </select>
+            </td>
+            <td><input class="small" name="loop" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="fix-me" name="dsttimer" onchange="gen()">
+                <optgroup label="timer"></optgroup>
+                <option selected="selected" value="0">0 main timer</option>
+                <optgroup label="Fires at the start of the scene。"></optgroup><optgroup label="　"></optgroup>
+                <option value="1">1 Input start timer</option>
+                <optgroup label="#STARTINPUTIt is activated after the time defined by。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="2">2 Fade out timer</option>
+                <optgroup label="Activates during fade out。"></optgroup> <optgroup
+
+                  label="#FADEOUTWhen the time defined by has passed, it will move to the next scene.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="3">3 Closing timer</option>
+                <optgroup label="Operates when closed。"></optgroup> <optgroup label="#CLOSEWhen the time defined by has passed, it will move to the next scene.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="4">4 character input end timer</option>
+                <optgroup label="Activates when character input is complete。"></optgroup> <optgroup
+
+                  label="It is basically used within the program.、I feel like it's not very practical on the skin side.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="10">10 Song list movement timer</option>
+                <optgroup label="Activates when starting to move the song list。"></optgroup> <optgroup
+
+                  label="Turns off when song list movement stops。"></optgroup><optgroup label="　"></optgroup>
+                <option value="11">11 Song change timer</option>
+                <optgroup label="#STARTINPUTIt is activated after the time defined by。"></optgroup> <optgroup
+
+                  label="every time the song changes、timer will be reset。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="12">12 Move timer on song list (not yet)</option>
+                <optgroup label="Activates when starting to move up the song list。"></optgroup> <optgroup
+
+                  label="Turns off when moving up the song list。"></optgroup><optgroup label="　"></optgroup>
+                <option value="13song">13 Song list down movement timer (not yet)</option>
+                <optgroup label="Activates when moving down the list starts。"></optgroup> <optgroup
+
+                  label="Turns off when moving down the song list。"></optgroup><optgroup label="　"></optgroup>
+                <option value="14">14 Song list stop timer (not yet)</option>
+                <optgroup label="#STARTINPUTIt is activated after the time defined by。"></optgroup> <optgroup
+
+                  label="Activates when moving from song list moving state to stopped state。"></optgroup> <optgroup
+
+                  label="It turns off when you start moving the song list.。"></optgroup><optgroup label="　"></optgroup>
+                <option value="15">15 Read Me Start Timer</option>
+                <optgroup label="Operates at the beginning of the attached text display。"></optgroup> <optgroup
+
+                  label="turns off when closed。"></optgroup><optgroup label="　"></optgroup>
+                <option value="16">16 Read Me End Timer</option>
+                <optgroup label="Operates when the attached text display ends。"></optgroup> <optgroup
+
+                  label="turns off when opening。"></optgroup><optgroup label="　"></optgroup>
+                <option value="17">17 Course selection start timer</option>
+                <option value="18">18 Course selection end timer</option>
+                <optgroup label="　"></optgroup> <optgroup label="21-29 panel1-9boot"></optgroup> <optgroup
+
+                  label="panel1-8It starts when the start button is pressed。"></optgroup> <optgroup
+
+                  label="Turns off when panel closes。"></optgroup>
+                <option value="21">21 Launch panel 1</option>
+                <option value="22">22 Launch panel 2</option>
+                <option value="23">23 Launch panel 3</option>
+                <option value="24">24 Panel 4 launch</option>
+                <option value="25">25 Launch panel 5</option>
+                <option value="26">26 Panel 6 launch</option>
+                <option value="27">27 Launch panel 7</option>
+                <option value="28">28 Panel 8 launch</option>
+                <option value="29">29 Launch panel 9</option>
+                <optgroup label="　"></optgroup> <optgroup label="31-39 control panel1-9end"></optgroup> <optgroup
+
+                  label="panel1-9fires when is closed。"></optgroup>
+                <option value="31">31 End of panel 1</option>
+                <option value="32">32 End of panel 2</option>
+                <option value="33">33 End of panel 3</option>
+                <option value="34">34 End of panel 4</option>
+                <option value="35">35 End of panel 5</option>
+                <option value="36">36 End of panel 6</option>
+                <option value="37">37 End of panel 7</option>
+                <option value="38">38 End of panel 8</option>
+                <option value="39">39 End of panel 9</option>
+                <optgroup label="　"></optgroup>
+                <option value="40">40 READY</option>
+                <optgroup label="play skin#LOADENDThe time defined by、"></optgroup> <optgroup
+
+                  label="And it will work if loading in the background is completed。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="41">41 Start playing</option>
+                <optgroup label="READYActivates when a specified time has passed since activation。"></optgroup><optgroup
+
+                  label="　"></optgroup> <optgroup label="bmsThis is the main timer for playing.。"></optgroup>
+                <option value="42">42 Gauge rise timer 1P</option>
+                <option value="43">43 Gauge rise timer 2P</option>
+                <optgroup label="This is a timer that activates when the gauge rises during judgment.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="44">44 Gauge Max Timer 1P</option>
+                <option value="45">45 Gauge Max Timer 2P</option>
+                <optgroup label="The gauge is100%This is a timer that activates when。"></optgroup> <optgroup
+
+                  label="Stop every time the gauge goes down、100%If it becomes, it will start working again from the beginning.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="46">46 Judge Timer 1P</option>
+                <option value="47">47 Judge Timer 2P</option>
+                <optgroup label="This is a timer that operates at the time of judgment.。"></optgroup><optgroup label="　"></optgroup>
+                <option value="48">48 Full control timer 1P</option>
+                <option value="49">49 Full control timer 2P</option>
+                <optgroup label="This is a timer that operates when full control is achieved.。"></optgroup><optgroup
+
+                  label="　"></optgroup> <optgroup label="50- bomb timer"></optgroup> <optgroup
+
+                  label="GREATActivates when judgment is over。"></optgroup>
+                <option value="50">50 1P Bomb Timer Dish</option>
+                <option value="51">51 1P bomb timer 1 key</option>
+                <option value="52">52 1P bomb timer 2 keys</option>
+                <option value="53">53 1P bomb timer 3 keys</option>
+                <option value="54">54 1P bomb timer 4 keys</option>
+                <option value="55">55 1P bomb timer 5 keys</option>
+                <option value="56">56 1P bomb timer 6 keys</option>
+                <option value="57">57 1P bomb timer 7 keys</option>
+                <option value="58">58 1P bomb timer 8 keys</option>
+                <option value="59">59 1P bomb timer 9 keys</option>
+                <option value="60">60 2P Bomb Timer Dish</option>
+                <option value="61">61 2P bomb timer 1 key</option>
+                <option value="62">62 2P bomb timer 2 keys</option>
+                <option value="63">63 2P bomb timer 3 keys</option>
+                <option value="64">64 2P bomb timer 4 keys</option>
+                <option value="65">65 2P bomb timer 5 keys</option>
+                <option value="66">66 2P bomb timer 6 keys</option>
+                <option value="67">67 2P bomb timer 7 keys</option>
+                <option value="68">68 2P bomb timer 8 keys</option>
+                <option value="69">69 2P bomb timer 9 keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="70- hold effect timer"></optgroup> <optgroup
+
+                  label="Activates when long note hold starts.、Stops when hold ends。"></optgroup>
+                <option value="70">70 1PLN Effect Timer Dish</option>
+                <option value="71">71 1PLN Effect Timer 1 key</option>
+                <option value="72">72 1PLN Effect Timer 2 keys</option>
+                <option value="73">73 1PLN Effect Timer 3 keys</option>
+                <option value="74">74 1PLN Effect Timer 4 keys</option>
+                <option value="75">75 1PLN Effect Timer 5 keys</option>
+                <option value="76">76 1PLN Effect Timer 6 keys</option>
+                <option value="77">77 1PLN Effect Timer 7 keys</option>
+                <option value="78">78 1PLN Effect Timer 8 keys</option>
+                <option value="79">79 1PLN Effect Timer 9 keys</option>
+                <option value="80">80 2PLN Effect Timer Dish</option>
+                <option value="81">81 2PLN Effect Timer 1 key</option>
+                <option value="82">82 2PLN Effect Timer 2 keys</option>
+                <option value="83">83 2PLN Effect Timer 3 keys</option>
+                <option value="84">84 2PLN Effect Timer 4 keys</option>
+                <option value="85">85 2PLN Effect Timer 5 keys</option>
+                <option value="86">86 2PLN Effect Timer 6 keys</option>
+                <option value="87">87 2PLN Effect Timer 7 keys</option>
+                <option value="88">88 2PLN Effect Timer 8 keys</option>
+                <option value="89">89 2PLN Effect Timer 9 keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="100- key on timer"></optgroup> <optgroup
+
+                  label="It works when the key is turned on。"></optgroup> <optgroup label="Stop when key is off。"></optgroup>
+                <option value="100">100 1P key-on timer plate</option>
+                <option value="101">101 1P key-on timer 1 key</option>
+                <option value="102">102 1P key-on timer 2 keys</option>
+                <option value="103">103 1P key-on timer 3 keys</option>
+                <option value="104">104 1P key-on timer 4 keys</option>
+                <option value="105">105 1P key-on timer 5 keys</option>
+                <option value="106">106 1P key-on timer 6 keys</option>
+                <option value="107">107 1P key-on timer 7 keys</option>
+                <option value="108">108 1P key-on timer 8 keys</option>
+                <option value="109">109 1P key-on timer 9 keys</option>
+                <option value="110">110 2P key-on timer plate</option>
+                <option value="111">111 2P key-on timer 1 key</option>
+                <option value="112">112 2P key-on timer 2 keys</option>
+                <option value="113">113 2P key-on timer 3 keys</option>
+                <option value="114">114 2P key-on timer 4 keys</option>
+                <option value="115">115 2P key-on timer 5 keys</option>
+                <option value="116">116 2P key-on timer 6 keys</option>
+                <option value="117">117 2P key-on timer 7 keys</option>
+                <option value="118">118 2P key-on timer 8 keys</option>
+                <option value="119">119 2P key-on timer 9 keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="120- key off timer"></optgroup> <optgroup
+
+                  label="It works when the key is turned off。"></optgroup> <optgroup label="Stop when key is on。"></optgroup>
+                <option value="120">120 1P key off timer plate</option>
+                <option value="121">121 1P key off timer 1 key</option>
+                <option value="122">122 1P key off timer 2 keys</option>
+                <option value="123">123 1P key off timer 3 keys</option>
+                <option value="124">124 1P key off timer 4 keys</option>
+                <option value="125">125 1P key off timer 5 keys</option>
+                <option value="126">126 1P key off timer 6 keys</option>
+                <option value="127">127 1P key off timer 7 keys</option>
+                <option value="128">128 1P key off timer 8 keys</option>
+                <option value="129">129 1P key off timer 9 keys</option>
+                <option value="130">130 2P key off timer plate</option>
+                <option value="131">131 2P key off timer 1 key</option>
+                <option value="132">132 2P key off timer 2 keys</option>
+                <option value="133">133 2P key off timer 3 keys</option>
+                <option value="134">134 2P key off timer 4 keys</option>
+                <option value="135">135 2P key off timer 5 keys</option>
+                <option value="136">136 2P key off timer 6 keys</option>
+                <option value="137">137 2P key off timer 7 keys</option>
+                <option value="138">138 2P key off timer 8 keys</option>
+                <option value="139">139 2P key off timer 9 keys</option>
+                <optgroup label="　"></optgroup>
+                <option value="140">140 Rhythm timer</option>
+                <optgroup label="1beat1000This is the timer when。"></optgroup> <optgroup
+
+                  label="Activates at the same time as the song starts。"></optgroup> <optgroup label="Reset each time a bar changes。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="143">143 Last note timer 1P</option>
+                <option value="144">144 Last note timer 2P</option>
+                <optgroup label="Fires when the last note is determined。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="150">150 Result graph drawing start timer</option>
+                <optgroup label="Operates when graph drawing starts in the result.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="151">151 Result graph drawing end timer (play rank display timer)</option>
+                <optgroup label="Operates when the graph drawing ends in the result.。"></optgroup> <optgroup
+
+                  label="If you press the key while drawing a graph, it will skip and this timer will suddenly start.。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="152">152 Result high score update timer</option>
+                <optgroup label="After finishing graph drawing in Results、It works when you press any key。"></optgroup><optgroup
+
+                  label="　"></optgroup>
+                <option value="170">170 Database loading timer</option>
+                <option value="171">171 Database load completion timer</option>
+                <option value="172">172 IR connection start timer</option>
+                <option value="173">173 IR Connection Success Timer</option>
+                <option value="174">174 IR Connection Failure Timer</option>
+                <option value="180">180 Course Editor Start Timer</option>
+                <option value="181">181 Course editor end timer</option>
+              </select>
+            </td>
+            <td>
+              <select class="fix-me" name="op1" onchange="gen()">
+                <optgroup label="op1"></optgroup>
+                <option value="0">0 always true</option>
+                <option value="1">1 The selected bar is a folder</option>
+                <option value="2">2 When the selected bar is</option>
+                <option value="3">3 The selected bar is the course</option>
+                <option value="4">4 Selected bar indicates new course creation</option>
+                <option value="5">5 Selected bar is playable (true if song, course, etc.)</option>
+                <option value="10">10 true if double or double battle</option>
+                <option value="11">11 true for battle</option>
+                <option value="12">12 True if double or battle or double battle</option>
+                <option value="13">13 True for ghost battle or battle</option>
+                <option value="20">20 Panel not activated</option>
+                <option value="21">21 When starting panel 1</option>
+                <option value="22">22 When starting panel 2</option>
+                <option value="23">23 When starting panel 3</option>
+                <option value="24">24 When starting panel 4</option>
+                <option value="25">25 When starting panel 5</option>
+                <option value="26">26 When starting panel 6</option>
+                <option value="27">27 When starting panel 7</option>
+                <option value="28">28 When starting panel 8</option>
+                <option value="29">29 When starting panel 9</option>
+                <option value="30">30 BGA normal </option>
+                <option value="31">31 BGA extend</option>
+                <option value="32">32 autoplay off</option>
+                <option value="33">33 autoplay on</option>
+                <option value="34">34 ghost off</option>
+                <option value="35">35 ghost typeA</option>
+                <option value="36">36 ghost typeB</option>
+                <option value="37">37 ghost typeC</option>
+                <option value="38">38 scoregraph off</option>
+                <option value="39">39 scoregraph on</option>
+                <option value="40">40 BGA off</option>
+                <option value="41">41 BGA on</option>
+                <option value="42">42 1P side is normal gauge</option>
+                <option value="43">43 1P side is red gauge</option>
+                <option value="44">44 2P side is normal gauge</option>
+                <option value="45">45 2P side is red gauge</option>
+                <option value="46">46 Difficulty filter enabled</option>
+                <option value="47">47 Difficulty filter disabled</option>
+                <option value="50">50 offline</option>
+                <option value="51">51 online</option>
+                <option value="52">52 EXTRA MODE OFF</option>
+                <option value="53">53 EXTRA MODE ON</option>
+                <option value="54">54 AUTOSCRATCH 1P OFF</option>
+                <option value="55">55 AUTOSCRATCH 1P ON</option>
+                <option value="56">56 AUTOSCRATCH 2P OFF</option>
+                <option value="57">57 AUTOSCRATCH 2P ON</option>
+                <option value="60">60 Score cannot be saved</option>
+                <option value="61">61 Score save possible</option>
+                <option value="62">62 Clear save impossible</option>
+                <option value="63">63 Save with Easy</option>
+                <option value="64">64 Save as normal</option>
+                <option value="65">65 Save on Hard</option>
+                <option value="66">66 Full control only</option>
+                <option value="70">70 The level of beginner in the same folder does not exceed the specified value.</option>
+                <option value="71">71 normal</option>
+                <option value="72">72 hyper</option>
+                <option value="73">73 another</option>
+                <option value="74">74 insane</option>
+                <option value="75">75 The level of beginner in the same folder exceeds the specified value.</option>
+                <option value="76">76 normal </option>
+                <option value="77">77 hyper</option>
+                <option value="78">78 another</option>
+                <option value="79">79 insane</option>
+                <option value="80">80 Load incomplete</option>
+                <option value="81">81 Load completed</option>
+                <option value="82">82 Replay Off</option>
+                <option value="83">83 Replay recording in progress</option>
+                <option value="84">84 Replay playing</option>
+                <option value="90">90 Liza Clear</option>
+                <option value="91">91 Liza Miss</option>
+                <optgroup label="　"></optgroup> <optgroup label="For song selection list"></optgroup>
+                <option value="100">100 NOT PLAYED</option>
+                <option value="101">101 FAILED</option>
+                <option value="102">102 EASY CLEARED</option>
+                <option value="103">103 NORMAL CLEARED</option>
+                <option value="104">104 HARD CLEARED</option>
+                <option value="105">105 FULL COMBO</option>
+                <option value="110">110 AAA 89</option>
+                <option value="111">111 AA 79</option>
+                <option value="112">112 A 69</option>
+                <option value="113">113 B 59</option>
+                <option value="114">114 C 49</option>
+                <option value="115">115 D 39</option>
+                <option value="116">116 E 29</option>
+                <option value="117">117 F 19</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(gauge)"></optgroup>
+                <option value="118">118 GROOVE</option>
+                <option value="119">119 SURVIVAL</option>
+                <option value="120">120 SUDDEN DEATH</option>
+                <option value="121">121 EASY</option>
+                <option value="122">122 PERFECT ATTACK</option>
+                <option value="123">123 GOOD ATTACK</option>
+                <option value="124">124 undecided</option>
+                <option value="125">125 undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(random)"></optgroup>
+                <option value="126">126 regular</option>
+                <option value="127">127 MIRROR</option>
+                <option value="128">128 RANDOM</option>
+                <option value="129">129 S-RANDOM</option>
+                <option value="130">130 SCATTER</option>
+                <option value="131">131 CONVERGE</option>
+                <option value="132">132 undecided</option>
+                <option value="133">133 undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(effect)"></optgroup>
+                <option value="134">134 None</option>
+                <option value="135">135 HIDDEN</option>
+                <option value="136">136 SUDDEN</option>
+                <option value="137">137 HID+SUD</option>
+                <option value="138">138 undecided</option>
+                <option value="139">139 Undecided</option>
+                <option value="140">140 undecided</option>
+                <option value="141">141 Undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="Other option flags"></optgroup>
+                <option value="142">142 AUTO SCRATCH (It will disappear if you clear it with automatic plate removal)</option>
+                <option value="143">143 EXTRA MODE</option>
+                <option value="144">144 DOUBLE BATTLE</option>
+                <option value="145">145 SP TO DP (Maybe it will become a shared item with DP TO SP and 9 TO 7 in the future.</option>
+                <option value="150">150 difficulty0 (not set)</option>
+                <option value="151">151 difficulty1 (easy)</option>
+                <option value="152">152 difficulty2 (normal)</option>
+                <option value="153">153 difficulty3 (hyper)</option>
+                <option value="154">154 difficulty4 (another)</option>
+                <option value="155">155 difficulty5 (insane)</option>
+                <optgroup label="　"></optgroup> <optgroup label="Original data"></optgroup>
+                <option value="160">160 7keys</option>
+                <option value="161">161 5keys</option>
+                <option value="162">162 14keys</option>
+                <option value="163">163 10keys</option>
+                <option value="164">164 9keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="Final number of keys after applying all options"></optgroup>
+                <option value="165">165 7keys</option>
+                <option value="166">166 5keys</option>
+                <option value="167">167 14keys</option>
+                <option value="168">168 10keys</option>
+                <option value="169">169 9keys</option>
+                <option value="170">170 No BGA</option>
+                <option value="171">171 With BGA</option>
+                <option value="172">172 No long notes</option>
+                <option value="173">173 With long notes</option>
+                <option value="174">174 No accompanying text</option>
+                <option value="175">175 With accompanying text</option>
+                <option value="176">176 No BPM change</option>
+                <option value="177">177 BPM change</option>
+                <option value="178">178 No random command</option>
+                <option value="179">179 With random command</option>
+                <option value="180">180 Judgment very hard</option>
+                <option value="181">181 Judgment hard</option>
+                <option value="182">182 Judgment normal</option>
+                <option value="183">183 Judgment easy</option>
+                <option value="185">185 level is within the specified value (510keys is within LV9, 714keys is within LV12, 9keys is within LV42)</option>
+                <option value="186">186 Level exceeds specified value</option>
+                <option value="190">190 No STAGEFILE</option>
+                <option value="191">191 With STAGEFILE</option>
+                <option value="192">192 No BANNER</option>
+                <option value="193">193 With BANNER</option>
+                <option value="194">194 No BACKBMP</option>
+                <option value="195">195 With BACKBMP</option>
+                <option value="196">196 No replay</option>
+                <option value="197">197 With replay</option>
+                <optgroup label="　"></optgroup> <optgroup label="Currently playing"></optgroup>
+                <option value="200">200 1P AAA</option>
+                <option value="201">201 1P AA</option>
+                <option value="202">202 1P A</option>
+                <option value="203">203 1P B</option>
+                <option value="204">204 1P C</option>
+                <option value="205">205 1P D</option>
+                <option value="206">206 1P E</option>
+                <option value="207">207 1P F</option>
+                <option value="210">210 2P AAA</option>
+                <option value="211">211 2P AA</option>
+                <option value="212">212 2P A</option>
+                <option value="213">213 2P B</option>
+                <option value="214">214 2P C</option>
+                <option value="215">215 2P D</option>
+                <option value="216">216 2P E</option>
+                <option value="217">217 2P F</option>
+                <option value="220">220 AAA confirmed</option>
+                <option value="221">221 AA confirmed</option>
+                <option value="222">222 A confirmed</option>
+                <option value="223">223 B confirmed</option>
+                <option value="224">224 C confirmed</option>
+                <option value="225">225 D confirmed</option>
+                <option value="226">226 E confirmed</option>
+                <option value="227">227 F confirmed</option>
+                <option value="230">230 1P 0-10%</option>
+                <option value="231">231 1P 10-19%</option>
+                <option value="232">232 1P 20-29%</option>
+                <option value="233">233 1P 30-39%</option>
+                <option value="234">234 1P 40-49%</option>
+                <option value="235">235 1P 50-59%</option>
+                <option value="236">236 1P 60-69%</option>
+                <option value="237">237 1P 70-79%</option>
+                <option value="238">238 1P 80-89%</option>
+                <option value="239">239 1P 90-99%</option>
+                <option value="240">240 1P 100%</option>
+                <option value="241">241 1P PERFECT</option>
+                <option value="242">242 1P GREAT</option>
+                <option value="243">243 1P GOOD</option>
+                <option value="244">244 1P BAD</option>
+                <option value="245">245 1P POOR</option>
+                <option value="246">246 1P empty POOR</option>
+                <optgroup label="　"></optgroup> <optgroup label="This is for the left and right neon of the official half skin. 2PThe side too"></optgroup>
+                <option value="247">247 1P POORBGA outside display time</option>
+                <option value="248">248 1P POORBGA during display time</option>
+                <option value="250">250 2P 0-10%</option>
+                <option value="251">251 2P 10-19%</option>
+                <option value="252">252 2P 20-29%</option>
+                <option value="253">253 2P 30-39%</option>
+                <option value="254">254 2P 40-49%</option>
+                <option value="255">255 2P 50-59%</option>
+                <option value="256">256 2P 60-69%</option>
+                <option value="257">257 2P 70-79%</option>
+                <option value="258">258 2P 80-89%</option>
+                <option value="259">259 2P 90-99%</option>
+                <option value="250">250 2P 100%</option>
+                <option value="261">261 2P PERFECT</option>
+                <option value="262">262 2P GREAT</option>
+                <option value="263">263 2P GOOD</option>
+                <option value="264">264 2P BAD</option>
+                <option value="265">265 2P POOR</option>
+                <option value="266">266 2P Sky POOR</option>
+                <option value="267">267 2P POORBGA outside display time</option>
+                <option value="268">268 2P POORBGA during display time</option>
+                <option value="270">270 1P SUD+ changing</option>
+                <option value="271">271 2P SUD+ changing</option>
+                <option value="280">280 Course Stage 1</option>
+                <option value="281">281 Course Stage 2</option>
+                <option value="282">282 Course Stage 3</option>
+                <option value="283">283 Course Stage 4</option>
+                <option value="289">289 Course Stage FINAL</option>
+                <optgroup label="　"></optgroup> <optgroup label="Note for exampleSTAGE3If is the final stage、"></optgroup> <optgroup
+
+                  label="stageFINALis given priority、283on、282It will be off。)"></optgroup>
+                <option value="290">290 courses</option>
+                <option value="291">291 Nonstop</option>
+                <option value="292">292 Expert</option>
+                <option value="293">293 Dan certification</option>
+                <optgroup label="Liza"></optgroup>
+                <option value="300">300 1P AAA</option>
+                <option value="301">301 1P AA</option>
+                <option value="302">302 1P A</option>
+                <option value="303">303 1P B</option>
+                <option value="304">304 1P C</option>
+                <option value="305">305 1P D</option>
+                <option value="306">306 1P E</option>
+                <option value="307">307 1P F</option>
+                <option value="308">308 1P 0</option>
+                <option value="310">310 2P AAA</option>
+                <option value="311">311 2P AA</option>
+                <option value="312">312 2P A</option>
+                <option value="313">313 2P B</option>
+                <option value="314">314 2P C</option>
+                <option value="315">315 2P D</option>
+                <option value="316">316 2P E</option>
+                <option value="317">317 2P F</option>
+                <option value="318">318 2P 0</option>
+                <option value="320">320 Before update AAA</option>
+                <option value="321">321 Before update AA</option>
+                <option value="322">322 Before update A</option>
+                <option value="323">323 Before update B</option>
+                <option value="324">324 Before update C</option>
+                <option value="325">325 Before update D</option>
+                <option value="326">326 Before update E</option>
+                <option value="327">327 Before update F</option>
+                <option value="330">330 score updated</option>
+                <option value="331">331 MAXCOMBO updated</option>
+                <option value="332">332 Minimum B+P updated</option>
+                <option value="333">333 Trial updated</option>
+                <option value="334">334 IR ranking updated</option>
+                <option value="335">335 Score rank updated</option>
+                <option value="340">340 After update AAA</option>
+                <option value="341">341 After update AA</option>
+                <option value="342">342 After update A</option>
+                <option value="343">343 After update B</option>
+                <option value="344">344 After update C</option>
+                <option value="345">345 After update D</option>
+                <option value="346">346 After update E</option>
+                <option value="347">347 After update F</option>
+                <option value="350">350 Result flip disabled (without #FLIPRESULT command in play skin or after #DISABLEFLIP command</option>
+                <option value="351">351 Result flip enabled (with #FLIPRESULT command in play skin</option>
+                <option value="352">352 1PWIN 2PLOSE</option>
+                <option value="353">353 1PLOSE 2PWIN</option>
+                <option value="354">354 DRAW</option>
+                <optgroup label="　"></optgroup> <optgroup label="key config"></optgroup>
+                <option value="400">400 714KEYS</option>
+                <option value="401">401 9KEYS</option>
+                <option value="402">402 510KEYS</option>
+                <optgroup label="　"></optgroup> <optgroup label="others"></optgroup>
+                <option value="500">500 Beginner score does not exist in the same folder</option>
+                <option value="501">501 Normal score does not exist in the same folder</option>
+                <option value="502">502 Hyper score does not exist in the same folder</option>
+                <option value="503">503 Another score does not exist in the same folder</option>
+                <option value="504">504 Insane score does not exist in the same folder</option>
+                <option value="505">505 Beginner sheet music exists in the same folder</option>
+                <option value="506">506 Normal score exists in the same folder</option>
+                <option value="507">507 Hyper sheet music exists in the same folder</option>
+                <option value="508">508 Another score exists in the same folder</option>
+                <option value="509">509 Insane sheet music exists in the same folder</option>
+                <option value="510">510 There is one beginner score in the same folder</option>
+                <option value="511">511 One normal score exists in the same folder</option>
+                <option value="512">512 One hyper score exists in the same folder</option>
+                <option value="513">513 One other score exists in the same folder</option>
+                <option value="514">514 One nsane score exists in the same folder</option>
+                <option value="515">515 Multiple beginner scores exist in the same folder</option>
+                <option value="516">516 Multiple normal scores exist in the same folder</option>
+                <option value="517">517 Multiple hyper scores exist in the same folder</option>
+                <option value="518">518 Multiple another scores exist in the same folder</option>
+                <option value="519">519 Multiple nsane scores exist in the same folder</option>
+                <option value="520">520 level bar beginner no play</option>
+                <option value="521">521 level bar beginner failed</option>
+                <option value="522">522 level bar beginner easy</option>
+                <option value="523">523 Level bar beginner clear</option>
+                <option value="524">524 level bar beginner hardclear</option>
+                <option value="525">525 level bar beginner fullcombo</option>
+                <option value="530">530 Level bar normal no play</option>
+                <option value="531">531 Level bar normal failed</option>
+                <option value="532">532 Level bar normal easy</option>
+                <option value="533">533 Level bar normal clear</option>
+                <option value="534">534 Level bar normal hardclear</option>
+                <option value="535">535 Level bar normal fullcombo</option>
+                <option value="540">540 level bar hyper no play</option>
+                <option value="541">541 Level bar hyper failed</option>
+                <option value="542">542 level bar hyper easy</option>
+                <option value="543">543 Level bar hyper clear</option>
+                <option value="544">544 Level bar hyper hardclear</option>
+                <option value="545">545 Level bar hyper fullcombo</option>
+                <option value="550">550 level bar another no play</option>
+                <option value="551">551 Level bar another failed</option>
+                <option value="552">552 level bar another easy</option>
+                <option value="553">553 Level bar another clear</option>
+                <option value="554">554 Level bar another hardclear</option>
+                <option value="555">555 Level bar another fullcombo</option>
+                <option value="560">560 level bar insane no play</option>
+                <option value="561">561 level bar insane failed</option>
+                <option value="562">562 level bar insane easy</option>
+                <option value="563">563 level bar insane clear</option>
+                <option value="564">564 level bar insane hardclear</option>
+                <option value="565">565 level bar insane fullcombo</option>
+                <optgroup label="　"></optgroup> <optgroup label="Course selection related"></optgroup>
+                <option value="580">580 course number of stages 1 or more</option>
+                <option value="581">581 Course number of stages 2 or more</option>
+                <option value="582">582 Course number of stages 3 or more</option>
+                <option value="583">583 Course number of stages 4 or more</option>
+                <option value="584">584 Course number of stages 5 or more</option>
+                <option value="585">585 Course number of stages 6 or more</option>
+                <option value="586">586 Course number of stages 7 or more</option>
+                <option value="587">587 Course number of stages 8 or more</option>
+                <option value="588">588 Course number of stages 9 or more</option>
+                <option value="589">589 Course number of stages 10 or more</option>
+                <option value="590">590 Course selection stage 1 selected</option>
+                <option value="591">591 Course selection stage2 selected</option>
+                <option value="592">592 Course selection stage3 selected</option>
+                <option value="593">593 Course selection stage4 selected</option>
+                <option value="594">594 Course selection stage5 selected</option>
+                <option value="595">595 Course selection stage6 selected</option>
+                <option value="596">596 Course selection stage 7 selected</option>
+                <option value="597">597 Course selection stage8 selected</option>
+                <option value="598">598 Course selection stage 9 selected</option>
+                <option value="599">599 Course selection stage 10 selected</option>
+                <option value="571">571 Course selection in progress</option>
+                <option value="572">572 Not during course selection</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage1"></optgroup>
+                <option value="700">700 Course stage 1 difficulty undefined</option>
+                <option value="701">701 course stage1 difficulty1</option>
+                <option value="702">702 course stage1 difficulty2</option>
+                <option value="703">703 course stage1 difficulty3</option>
+                <option value="704">704 Course stage1 difficulty4</option>
+                <option value="705">705 course stage1 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage2"></optgroup>
+                <option value="710">710 Course stage 2 difficulty undefined</option>
+                <option value="711">711 course stage2 difficulty1</option>
+                <option value="712">712 course stage2 difficulty2</option>
+                <option value="713">713 course stage2 difficulty3</option>
+                <option value="714">714 course stage2 difficulty4</option>
+                <option value="715">715 course stage2 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage3"></optgroup>
+                <option value="720">720 Course stage 3 difficulty undefined</option>
+                <option value="721">721 course stage3 difficulty1</option>
+                <option value="722">722 course stage3 difficulty2</option>
+                <option value="723">723 course stage3 difficulty3</option>
+                <option value="724">724 course stage3 difficulty4</option>
+                <option value="725">725 course stage3 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage4"></optgroup>
+                <option value="730">730 Course stage 4 difficulty undefined</option>
+                <option value="731">731 course stage4 difficulty1</option>
+                <option value="732">732 course stage4 difficulty2</option>
+                <option value="733">733 course stage4 difficulty3</option>
+                <option value="734">734 course stage4 difficulty4</option>
+                <option value="735">735 course stage4 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage5"></optgroup>
+                <option value="740">740 Course stage 5 difficulty undefined</option>
+                <option value="741">741 course stage5 difficulty1</option>
+                <option value="742">742 course stage5 difficulty2</option>
+                <option value="743">743 course stage5 difficulty3</option>
+                <option value="744">744 course stage5 difficulty4</option>
+                <option value="745">745 course stage5 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="LR2IRconnection"></optgroup>
+                <option value="600">600 Not eligible for IR</option>
+                <option value="601">601 Loading IR</option>
+                <option value="602">602 IR loading completed</option>
+                <option value="603">603 No IR player</option>
+                <option value="604">604 IR connection failure</option>
+                <option value="605">605 BAN song</option>
+                <option value="606">606 Waiting for IR update</option>
+                <option value="607">607 IR accessing</option>
+                <option value="608">608 IR Busy</option>
+                <option value="620">620 Ranking is not displayed</option>
+                <option value="621">621 Ranking displayed</option>
+                <option value="622">622 Not a ghost battle</option>
+                <option value="623">623 Ghost battle in progress (only during the final performance to result)</option>
+                <option value="624">624 It is not a situation to compare your score with that of your opponent (Currently, the ranking is displayed and the rival folder is displayed)</option>
+                <option value="625">625 This is a situation where you should compare your score with that of your opponent.</option>
+                <option value="640">640 NOT PLAYED</option>
+                <option value="641">641 FAILED</option>
+                <option value="642">642 EASY CLEARED</option>
+                <option value="643">643 NORMAL CLEARED</option>
+                <option value="644">644 HARD CLEARED</option>
+                <option value="645">645 FULL COMBO</option>
+                <option value="650">650 AAA 89</option>
+                <option value="651">651 AA 79</option>
+                <option value="652">652 A 69</option>
+                <option value="653">653 B 59</option>
+                <option value="654">654 C 49</option>
+                <option value="655">655 D 39</option>
+                <option value="656">656 E 29</option>
+                <option value="657">657 F 19</option>
+                <optgroup label="　"></optgroup> <optgroup label="900-998"></optgroup> <optgroup
+
+                  label="Used for user-defined configs for skin customization"></optgroup>
+                <option value="999">999 always false</option>
+              </select>
+            </td>
+            <td>
+              <select class="fix-me" name="op2" onchange="gen()">
+                <optgroup label="op2"></optgroup>
+                <option value="0">0 always true</option>
+                <option value="1">1 The selected bar is a folder</option>
+                <option value="2">2 When the selected bar is</option>
+                <option value="3">3 The selected bar is the course</option>
+                <option value="4">4 Selected bar indicates new course creation</option>
+                <option value="5">5 Selected bar is playable (true if song, course, etc.)</option>
+                <option value="10">10 true if double or double battle</option>
+                <option value="11">11 true for battle</option>
+                <option value="12">12 True if double or battle or double battle</option>
+                <option value="13">13 True for ghost battle or battle</option>
+                <option value="20">20 Panel not activated</option>
+                <option value="21">21 When starting panel 1</option>
+                <option value="22">22 When starting panel 2</option>
+                <option value="23">23 When starting panel 3</option>
+                <option value="24">24 When starting panel 4</option>
+                <option value="25">25 When starting panel 5</option>
+                <option value="26">26 When starting panel 6</option>
+                <option value="27">27 When starting panel 7</option>
+                <option value="28">28 When starting panel 8</option>
+                <option value="29">29 When starting panel 9</option>
+                <option value="30">30 BGA normal </option>
+                <option value="31">31 BGA extend</option>
+                <option value="32">32 autoplay off</option>
+                <option value="33">33 autoplay on</option>
+                <option value="34">34 ghost off</option>
+                <option value="35">35 ghost typeA</option>
+                <option value="36">36 ghost typeB</option>
+                <option value="37">37 ghost typeC</option>
+                <option value="38">38 scoregraph off</option>
+                <option value="39">39 scoregraph on</option>
+                <option value="40">40 BGA off</option>
+                <option value="41">41 BGA on</option>
+                <option value="42">42 1P side is normal gauge</option>
+                <option value="43">43 1P side is red gauge</option>
+                <option value="44">44 2P side is normal gauge</option>
+                <option value="45">45 2P side is red gauge</option>
+                <option value="46">46 Difficulty filter enabled</option>
+                <option value="47">47 Difficulty filter disabled</option>
+                <option value="50">50 offline</option>
+                <option value="51">51 online</option>
+                <option value="52">52 EXTRA MODE OFF</option>
+                <option value="53">53 EXTRA MODE ON</option>
+                <option value="54">54 AUTOSCRATCH 1P OFF</option>
+                <option value="55">55 AUTOSCRATCH 1P ON</option>
+                <option value="56">56 AUTOSCRATCH 2P OFF</option>
+                <option value="57">57 AUTOSCRATCH 2P ON</option>
+                <option value="60">60 Score cannot be saved</option>
+                <option value="61">61 Score save possible</option>
+                <option value="62">62 Clear save impossible</option>
+                <option value="63">63 Save with Easy</option>
+                <option value="64">64 Save as normal</option>
+                <option value="65">65 Save on Hard</option>
+                <option value="66">66 Full control only</option>
+                <option value="70">70 The level of beginner in the same folder does not exceed the specified value.</option>
+                <option value="71">71 normal</option>
+                <option value="72">72 hyper</option>
+                <option value="73">73 another</option>
+                <option value="74">74 insane</option>
+                <option value="75">75 The level of beginner in the same folder exceeds the specified value.</option>
+                <option value="76">76 normal </option>
+                <option value="77">77 hyper</option>
+                <option value="78">78 another</option>
+                <option value="79">79 insane</option>
+                <option value="80">80 Load incomplete</option>
+                <option value="81">81 Load completed</option>
+                <option value="82">82 Replay Off</option>
+                <option value="83">83 Replay recording in progress</option>
+                <option value="84">84 Replay playing</option>
+                <option value="90">90 Liza Clear</option>
+                <option value="91">91 Liza Miss</option>
+                <optgroup label="　"></optgroup> <optgroup label="For song selection list"></optgroup>
+                <option value="100">100 NOT PLAYED</option>
+                <option value="101">101 FAILED</option>
+                <option value="102">102 EASY CLEARED</option>
+                <option value="103">103 NORMAL CLEARED</option>
+                <option value="104">104 HARD CLEARED</option>
+                <option value="105">105 FULL COMBO</option>
+                <option value="110">110 AAA 89</option>
+                <option value="111">111 AA 79</option>
+                <option value="112">112 A 69</option>
+                <option value="113">113 B 59</option>
+                <option value="114">114 C 49</option>
+                <option value="115">115 D 39</option>
+                <option value="116">116 E 29</option>
+                <option value="117">117 F 19</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(gauge)"></optgroup>
+                <option value="118">118 GROOVE</option>
+                <option value="119">119 SURVIVAL</option>
+                <option value="120">120 SUDDEN DEATH</option>
+                <option value="121">121 EASY</option>
+                <option value="122">122 PERFECT ATTACK</option>
+                <option value="123">123 GOOD ATTACK</option>
+                <option value="124">124 undecided</option>
+                <option value="125">125 undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(random)"></optgroup>
+                <option value="126">126 regular</option>
+                <option value="127">127 MIRROR</option>
+                <option value="128">128 RANDOM</option>
+                <option value="129">129 S-RANDOM</option>
+                <option value="130">130 SCATTER</option>
+                <option value="131">131 CONVERGE</option>
+                <option value="132">132 undecided</option>
+                <option value="133">133 undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(effect)"></optgroup>
+                <option value="134">134 None</option>
+                <option value="135">135 HIDDEN</option>
+                <option value="136">136 SUDDEN</option>
+                <option value="137">137 HID+SUD</option>
+                <option value="138">138 undecided</option>
+                <option value="139">139 Undecided</option>
+                <option value="140">140 undecided</option>
+                <option value="141">141 Undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="Other option flags"></optgroup>
+                <option value="142">142 AUTO SCRATCH (It will disappear if you clear it with automatic plate removal)</option>
+                <option value="143">143 EXTRA MODE</option>
+                <option value="144">144 DOUBLE BATTLE</option>
+                <option value="145">145 SP TO DP (Maybe it will become a shared item with DP TO SP and 9 TO 7 in the future.</option>
+                <option value="150">150 difficulty0 (not set)</option>
+                <option value="151">151 difficulty1 (easy)</option>
+                <option value="152">152 difficulty2 (normal)</option>
+                <option value="153">153 difficulty3 (hyper)</option>
+                <option value="154">154 difficulty4 (another)</option>
+                <option value="155">155 difficulty5 (insane)</option>
+                <optgroup label="　"></optgroup> <optgroup label="Original data"></optgroup>
+                <option value="160">160 7keys</option>
+                <option value="161">161 5keys</option>
+                <option value="162">162 14keys</option>
+                <option value="163">163 10keys</option>
+                <option value="164">164 9keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="Final number of keys after applying all options"></optgroup>
+                <option value="165">165 7keys</option>
+                <option value="166">166 5keys</option>
+                <option value="167">167 14keys</option>
+                <option value="168">168 10keys</option>
+                <option value="169">169 9keys</option>
+                <option value="170">170 No BGA</option>
+                <option value="171">171 With BGA</option>
+                <option value="172">172 No long notes</option>
+                <option value="173">173 With long notes</option>
+                <option value="174">174 No accompanying text</option>
+                <option value="175">175 With accompanying text</option>
+                <option value="176">176 No BPM change</option>
+                <option value="177">177 BPM change</option>
+                <option value="178">178 No random command</option>
+                <option value="179">179 With random command</option>
+                <option value="180">180 Judgment very hard</option>
+                <option value="181">181 Judgment hard</option>
+                <option value="182">182 Judgment normal</option>
+                <option value="183">183 Judgment easy</option>
+                <option value="185">185 level is within the specified value (510keys is within LV9, 714keys is within LV12, 9keys is within LV42)</option>
+                <option value="186">186 Level exceeds specified value</option>
+                <option value="190">190 No STAGEFILE</option>
+                <option value="191">191 With STAGEFILE</option>
+                <option value="192">192 No BANNER</option>
+                <option value="193">193 With BANNER</option>
+                <option value="194">194 No BACKBMP</option>
+                <option value="195">195 With BACKBMP</option>
+                <option value="196">196 No replay</option>
+                <option value="197">197 With replay</option>
+                <optgroup label="　"></optgroup> <optgroup label="Currently playing"></optgroup>
+                <option value="200">200 1P AAA</option>
+                <option value="201">201 1P AA</option>
+                <option value="202">202 1P A</option>
+                <option value="203">203 1P B</option>
+                <option value="204">204 1P C</option>
+                <option value="205">205 1P D</option>
+                <option value="206">206 1P E</option>
+                <option value="207">207 1P F</option>
+                <option value="210">210 2P AAA</option>
+                <option value="211">211 2P AA</option>
+                <option value="212">212 2P A</option>
+                <option value="213">213 2P B</option>
+                <option value="214">214 2P C</option>
+                <option value="215">215 2P D</option>
+                <option value="216">216 2P E</option>
+                <option value="217">217 2P F</option>
+                <option value="220">220 AAA confirmed</option>
+                <option value="221">221 AA confirmed</option>
+                <option value="222">222 A confirmed</option>
+                <option value="223">223 B confirmed</option>
+                <option value="224">224 C confirmed</option>
+                <option value="225">225 D confirmed</option>
+                <option value="226">226 E confirmed</option>
+                <option value="227">227 F confirmed</option>
+                <option value="230">230 1P 0-10%</option>
+                <option value="231">231 1P 10-19%</option>
+                <option value="232">232 1P 20-29%</option>
+                <option value="233">233 1P 30-39%</option>
+                <option value="234">234 1P 40-49%</option>
+                <option value="235">235 1P 50-59%</option>
+                <option value="236">236 1P 60-69%</option>
+                <option value="237">237 1P 70-79%</option>
+                <option value="238">238 1P 80-89%</option>
+                <option value="239">239 1P 90-99%</option>
+                <option value="240">240 1P 100%</option>
+                <option value="241">241 1P PERFECT</option>
+                <option value="242">242 1P GREAT</option>
+                <option value="243">243 1P GOOD</option>
+                <option value="244">244 1P BAD</option>
+                <option value="245">245 1P POOR</option>
+                <option value="246">246 1P empty POOR</option>
+                <optgroup label="　"></optgroup> <optgroup label="This is for the left and right neon of the official half skin. 2PThe side too"></optgroup>
+                <option value="247">247 1P POORBGA outside display time</option>
+                <option value="248">248 1P POORBGA during display time</option>
+                <option value="250">250 2P 0-10%</option>
+                <option value="251">251 2P 10-19%</option>
+                <option value="252">252 2P 20-29%</option>
+                <option value="253">253 2P 30-39%</option>
+                <option value="254">254 2P 40-49%</option>
+                <option value="255">255 2P 50-59%</option>
+                <option value="256">256 2P 60-69%</option>
+                <option value="257">257 2P 70-79%</option>
+                <option value="258">258 2P 80-89%</option>
+                <option value="259">259 2P 90-99%</option>
+                <option value="250">250 2P 100%</option>
+                <option value="261">261 2P PERFECT</option>
+                <option value="262">262 2P GREAT</option>
+                <option value="263">263 2P GOOD</option>
+                <option value="264">264 2P BAD</option>
+                <option value="265">265 2P POOR</option>
+                <option value="266">266 2P Sky POOR</option>
+                <option value="267">267 2P POORBGA outside display time</option>
+                <option value="268">268 2P POORBGA during display time</option>
+                <option value="270">270 1P SUD+ changing</option>
+                <option value="271">271 2P SUD+ changing</option>
+                <option value="280">280 Course Stage 1</option>
+                <option value="281">281 Course Stage 2</option>
+                <option value="282">282 Course Stage 3</option>
+                <option value="283">283 Course Stage 4</option>
+                <option value="289">289 Course Stage FINAL</option>
+                <optgroup label="　"></optgroup> <optgroup label="Note for exampleSTAGE3If is the final stage、"></optgroup> <optgroup
+
+                  label="stageFINALis given priority、283on、282It will be off。)"></optgroup>
+                <option value="290">290 courses</option>
+                <option value="291">291 Nonstop</option>
+                <option value="292">292 Expert</option>
+                <option value="293">293 Dan certification</option>
+                <optgroup label="Liza"></optgroup>
+                <option value="300">300 1P AAA</option>
+                <option value="301">301 1P AA</option>
+                <option value="302">302 1P A</option>
+                <option value="303">303 1P B</option>
+                <option value="304">304 1P C</option>
+                <option value="305">305 1P D</option>
+                <option value="306">306 1P E</option>
+                <option value="307">307 1P F</option>
+                <option value="308">308 1P 0</option>
+                <option value="310">310 2P AAA</option>
+                <option value="311">311 2P AA</option>
+                <option value="312">312 2P A</option>
+                <option value="313">313 2P B</option>
+                <option value="314">314 2P C</option>
+                <option value="315">315 2P D</option>
+                <option value="316">316 2P E</option>
+                <option value="317">317 2P F</option>
+                <option value="318">318 2P 0</option>
+                <option value="320">320 Before update AAA</option>
+                <option value="321">321 Before update AA</option>
+                <option value="322">322 Before update A</option>
+                <option value="323">323 Before update B</option>
+                <option value="324">324 Before update C</option>
+                <option value="325">325 Before update D</option>
+                <option value="326">326 Before update E</option>
+                <option value="327">327 Before update F</option>
+                <option value="330">330 score updated</option>
+                <option value="331">331 MAXCOMBO updated</option>
+                <option value="332">332 Minimum B+P updated</option>
+                <option value="333">333 Trial updated</option>
+                <option value="334">334 IR ranking updated</option>
+                <option value="335">335 Score rank updated</option>
+                <option value="340">340 After update AAA</option>
+                <option value="341">341 After update AA</option>
+                <option value="342">342 After update A</option>
+                <option value="343">343 After update B</option>
+                <option value="344">344 After update C</option>
+                <option value="345">345 After update D</option>
+                <option value="346">346 After update E</option>
+                <option value="347">347 After update F</option>
+                <option value="350">350 Result flip disabled (without #FLIPRESULT command in play skin or after #DISABLEFLIP command</option>
+                <option value="351">351 Result flip enabled (with #FLIPRESULT command in play skin</option>
+                <option value="352">352 1PWIN 2PLOSE</option>
+                <option value="353">353 1PLOSE 2PWIN</option>
+                <option value="354">354 DRAW</option>
+                <optgroup label="　"></optgroup> <optgroup label="key config"></optgroup>
+                <option value="400">400 714KEYS</option>
+                <option value="401">401 9KEYS</option>
+                <option value="402">402 510KEYS</option>
+                <optgroup label="　"></optgroup> <optgroup label="others"></optgroup>
+                <option value="500">500 Beginner score does not exist in the same folder</option>
+                <option value="501">501 Normal score does not exist in the same folder</option>
+                <option value="502">502 Hyper score does not exist in the same folder</option>
+                <option value="503">503 Another score does not exist in the same folder</option>
+                <option value="504">504 Insane score does not exist in the same folder</option>
+                <option value="505">505 Beginner sheet music exists in the same folder</option>
+                <option value="506">506 Normal score exists in the same folder</option>
+                <option value="507">507 Hyper sheet music exists in the same folder</option>
+                <option value="508">508 Another score exists in the same folder</option>
+                <option value="509">509 Insane sheet music exists in the same folder</option>
+                <option value="510">510 There is one beginner score in the same folder</option>
+                <option value="511">511 One normal score exists in the same folder</option>
+                <option value="512">512 One hyper score exists in the same folder</option>
+                <option value="513">513 One other score exists in the same folder</option>
+                <option value="514">514 One nsane score exists in the same folder</option>
+                <option value="515">515 Multiple beginner scores exist in the same folder</option>
+                <option value="516">516 Multiple normal scores exist in the same folder</option>
+                <option value="517">517 Multiple hyper scores exist in the same folder</option>
+                <option value="518">518 Multiple another scores exist in the same folder</option>
+                <option value="519">519 Multiple nsane scores exist in the same folder</option>
+                <option value="520">520 level bar beginner no play</option>
+                <option value="521">521 level bar beginner failed</option>
+                <option value="522">522 level bar beginner easy</option>
+                <option value="523">523 Level bar beginner clear</option>
+                <option value="524">524 level bar beginner hardclear</option>
+                <option value="525">525 level bar beginner fullcombo</option>
+                <option value="530">530 Level bar normal no play</option>
+                <option value="531">531 Level bar normal failed</option>
+                <option value="532">532 Level bar normal easy</option>
+                <option value="533">533 Level bar normal clear</option>
+                <option value="534">534 Level bar normal hardclear</option>
+                <option value="535">535 Level bar normal fullcombo</option>
+                <option value="540">540 level bar hyper no play</option>
+                <option value="541">541 Level bar hyper failed</option>
+                <option value="542">542 level bar hyper easy</option>
+                <option value="543">543 Level bar hyper clear</option>
+                <option value="544">544 Level bar hyper hardclear</option>
+                <option value="545">545 Level bar hyper fullcombo</option>
+                <option value="550">550 level bar another no play</option>
+                <option value="551">551 Level bar another failed</option>
+                <option value="552">552 level bar another easy</option>
+                <option value="553">553 Level bar another clear</option>
+                <option value="554">554 Level bar another hardclear</option>
+                <option value="555">555 Level bar another fullcombo</option>
+                <option value="560">560 level bar insane no play</option>
+                <option value="561">561 level bar insane failed</option>
+                <option value="562">562 level bar insane easy</option>
+                <option value="563">563 level bar insane clear</option>
+                <option value="564">564 level bar insane hardclear</option>
+                <option value="565">565 level bar insane fullcombo</option>
+                <optgroup label="　"></optgroup> <optgroup label="Course selection related"></optgroup>
+                <option value="580">580 course number of stages 1 or more</option>
+                <option value="581">581 Course number of stages 2 or more</option>
+                <option value="582">582 Course number of stages 3 or more</option>
+                <option value="583">583 Course number of stages 4 or more</option>
+                <option value="584">584 Course number of stages 5 or more</option>
+                <option value="585">585 Course number of stages 6 or more</option>
+                <option value="586">586 Course number of stages 7 or more</option>
+                <option value="587">587 Course number of stages 8 or more</option>
+                <option value="588">588 Course number of stages 9 or more</option>
+                <option value="589">589 Course number of stages 10 or more</option>
+                <option value="590">590 Course selection stage 1 selected</option>
+                <option value="591">591 Course selection stage2 selected</option>
+                <option value="592">592 Course selection stage3 selected</option>
+                <option value="593">593 Course selection stage4 selected</option>
+                <option value="594">594 Course selection stage5 selected</option>
+                <option value="595">595 Course selection stage6 selected</option>
+                <option value="596">596 Course selection stage 7 selected</option>
+                <option value="597">597 Course selection stage8 selected</option>
+                <option value="598">598 Course selection stage 9 selected</option>
+                <option value="599">599 Course selection stage 10 selected</option>
+                <option value="571">571 Course selection in progress</option>
+                <option value="572">572 Not during course selection</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage1"></optgroup>
+                <option value="700">700 Course stage 1 difficulty undefined</option>
+                <option value="701">701 course stage1 difficulty1</option>
+                <option value="702">702 course stage1 difficulty2</option>
+                <option value="703">703 course stage1 difficulty3</option>
+                <option value="704">704 Course stage1 difficulty4</option>
+                <option value="705">705 course stage1 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage2"></optgroup>
+                <option value="710">710 Course stage 2 difficulty undefined</option>
+                <option value="711">711 course stage2 difficulty1</option>
+                <option value="712">712 course stage2 difficulty2</option>
+                <option value="713">713 course stage2 difficulty3</option>
+                <option value="714">714 course stage2 difficulty4</option>
+                <option value="715">715 course stage2 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage3"></optgroup>
+                <option value="720">720 Course stage 3 difficulty undefined</option>
+                <option value="721">721 course stage3 difficulty1</option>
+                <option value="722">722 course stage3 difficulty2</option>
+                <option value="723">723 course stage3 difficulty3</option>
+                <option value="724">724 course stage3 difficulty4</option>
+                <option value="725">725 course stage3 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage4"></optgroup>
+                <option value="730">730 Course stage 4 difficulty undefined</option>
+                <option value="731">731 course stage4 difficulty1</option>
+                <option value="732">732 course stage4 difficulty2</option>
+                <option value="733">733 course stage4 difficulty3</option>
+                <option value="734">734 course stage4 difficulty4</option>
+                <option value="735">735 course stage4 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage5"></optgroup>
+                <option value="740">740 Course stage 5 difficulty undefined</option>
+                <option value="741">741 course stage5 difficulty1</option>
+                <option value="742">742 course stage5 difficulty2</option>
+                <option value="743">743 course stage5 difficulty3</option>
+                <option value="744">744 course stage5 difficulty4</option>
+                <option value="745">745 course stage5 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="LR2IRconnection"></optgroup>
+                <option value="600">600 Not eligible for IR</option>
+                <option value="601">601 Loading IR</option>
+                <option value="602">602 IR loading completed</option>
+                <option value="603">603 No IR player</option>
+                <option value="604">604 IR connection failure</option>
+                <option value="605">605 BAN song</option>
+                <option value="606">606 Waiting for IR update</option>
+                <option value="607">607 IR accessing</option>
+                <option value="608">608 IR Busy</option>
+                <option value="620">620 Ranking is not displayed</option>
+                <option value="621">621 Ranking displayed</option>
+                <option value="622">622 Not a ghost battle</option>
+                <option value="623">623 Ghost battle in progress (only during the final performance to result)</option>
+                <option value="624">624 It is not a situation to compare your score with that of your opponent (Currently, the ranking is displayed and the rival folder is displayed)</option>
+                <option value="625">625 This is a situation where you should compare your score with that of your opponent.</option>
+                <option value="640">640 NOT PLAYED</option>
+                <option value="641">641 FAILED</option>
+                <option value="642">642 EASY CLEARED</option>
+                <option value="643">643 NORMAL CLEARED</option>
+                <option value="644">644 HARD CLEARED</option>
+                <option value="645">645 FULL COMBO</option>
+                <option value="650">650 AAA 89</option>
+                <option value="651">651 AA 79</option>
+                <option value="652">652 A 69</option>
+                <option value="653">653 B 59</option>
+                <option value="654">654 C 49</option>
+                <option value="655">655 D 39</option>
+                <option value="656">656 E 29</option>
+                <option value="657">657 F 19</option>
+                <optgroup label="　"></optgroup> <optgroup label="900-998"></optgroup> <optgroup
+
+                  label="Used for user-defined configs for skin customization"></optgroup>
+                <option value="999">999 always false</option>
+              </select>
+            </td>
+            <td>
+              <select class="fix-me" name="op3" onchange="gen()">
+                <optgroup label="op3"></optgroup>
+                <option value="0">0 always true</option>
+                <option value="1">1 The selected bar is a folder</option>
+                <option value="2">2 When the selected bar is</option>
+                <option value="3">3 The selected bar is the course</option>
+                <option value="4">4 Selected bar indicates new course creation</option>
+                <option value="5">5 Selected bar is playable (true if song, course, etc.)</option>
+                <option value="10">10 true if double or double battle</option>
+                <option value="11">11 true for battle</option>
+                <option value="12">12 True if double or battle or double battle</option>
+                <option value="13">13 True for ghost battle or battle</option>
+                <option value="20">20 Panel not activated</option>
+                <option value="21">21 When starting panel 1</option>
+                <option value="22">22 When starting panel 2</option>
+                <option value="23">23 When starting panel 3</option>
+                <option value="24">24 When starting panel 4</option>
+                <option value="25">25 When starting panel 5</option>
+                <option value="26">26 When starting panel 6</option>
+                <option value="27">27 When starting panel 7</option>
+                <option value="28">28 When starting panel 8</option>
+                <option value="29">29 When starting panel 9</option>
+                <option value="30">30 BGA normal </option>
+                <option value="31">31 BGA extend</option>
+                <option value="32">32 autoplay off</option>
+                <option value="33">33 autoplay on</option>
+                <option value="34">34 ghost off</option>
+                <option value="35">35 ghost typeA</option>
+                <option value="36">36 ghost typeB</option>
+                <option value="37">37 ghost typeC</option>
+                <option value="38">38 scoregraph off</option>
+                <option value="39">39 scoregraph on</option>
+                <option value="40">40 BGA off</option>
+                <option value="41">41 BGA on</option>
+                <option value="42">42 1P side is normal gauge</option>
+                <option value="43">43 1P side is red gauge</option>
+                <option value="44">44 2P side is normal gauge</option>
+                <option value="45">45 2P side is red gauge</option>
+                <option value="46">46 Difficulty filter enabled</option>
+                <option value="47">47 Difficulty filter disabled</option>
+                <option value="50">50 offline</option>
+                <option value="51">51 online</option>
+                <option value="52">52 EXTRA MODE OFF</option>
+                <option value="53">53 EXTRA MODE ON</option>
+                <option value="54">54 AUTOSCRATCH 1P OFF</option>
+                <option value="55">55 AUTOSCRATCH 1P ON</option>
+                <option value="56">56 AUTOSCRATCH 2P OFF</option>
+                <option value="57">57 AUTOSCRATCH 2P ON</option>
+                <option value="60">60 Score cannot be saved</option>
+                <option value="61">61 Score save possible</option>
+                <option value="62">62 Clear save impossible</option>
+                <option value="63">63 Save with Easy</option>
+                <option value="64">64 Save as normal</option>
+                <option value="65">65 Save on Hard</option>
+                <option value="66">66 Full control only</option>
+                <option value="70">70 The level of beginner in the same folder does not exceed the specified value.</option>
+                <option value="71">71 normal</option>
+                <option value="72">72 hyper</option>
+                <option value="73">73 another</option>
+                <option value="74">74 insane</option>
+                <option value="75">75 The level of beginner in the same folder exceeds the specified value.</option>
+                <option value="76">76 normal </option>
+                <option value="77">77 hyper</option>
+                <option value="78">78 another</option>
+                <option value="79">79 insane</option>
+                <option value="80">80 Load incomplete</option>
+                <option value="81">81 Load completed</option>
+                <option value="82">82 Replay Off</option>
+                <option value="83">83 Replay recording in progress</option>
+                <option value="84">84 Replay playing</option>
+                <option value="90">90 Liza Clear</option>
+                <option value="91">91 Liza Miss</option>
+                <optgroup label="　"></optgroup> <optgroup label="For song selection list"></optgroup>
+                <option value="100">100 NOT PLAYED</option>
+                <option value="101">101 FAILED</option>
+                <option value="102">102 EASY CLEARED</option>
+                <option value="103">103 NORMAL CLEARED</option>
+                <option value="104">104 HARD CLEARED</option>
+                <option value="105">105 FULL COMBO</option>
+                <option value="110">110 AAA 89</option>
+                <option value="111">111 AA 79</option>
+                <option value="112">112 A 69</option>
+                <option value="113">113 B 59</option>
+                <option value="114">114 C 49</option>
+                <option value="115">115 D 39</option>
+                <option value="116">116 E 29</option>
+                <option value="117">117 F 19</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(gauge)"></optgroup>
+                <option value="118">118 GROOVE</option>
+                <option value="119">119 SURVIVAL</option>
+                <option value="120">120 SUDDEN DEATH</option>
+                <option value="121">121 EASY</option>
+                <option value="122">122 PERFECT ATTACK</option>
+                <option value="123">123 GOOD ATTACK</option>
+                <option value="124">124 undecided</option>
+                <option value="125">125 undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(random)"></optgroup>
+                <option value="126">126 regular</option>
+                <option value="127">127 MIRROR</option>
+                <option value="128">128 RANDOM</option>
+                <option value="129">129 S-RANDOM</option>
+                <option value="130">130 SCATTER</option>
+                <option value="131">131 CONVERGE</option>
+                <option value="132">132 undecided</option>
+                <option value="133">133 undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="cleared option flag(effect)"></optgroup>
+                <option value="134">134 None</option>
+                <option value="135">135 HIDDEN</option>
+                <option value="136">136 SUDDEN</option>
+                <option value="137">137 HID+SUD</option>
+                <option value="138">138 undecided</option>
+                <option value="139">139 Undecided</option>
+                <option value="140">140 undecided</option>
+                <option value="141">141 Undecided</option>
+                <optgroup label="　"></optgroup> <optgroup label="Other option flags"></optgroup>
+                <option value="142">142 AUTO SCRATCH (It will disappear if you clear it with automatic plate removal)</option>
+                <option value="143">143 EXTRA MODE</option>
+                <option value="144">144 DOUBLE BATTLE</option>
+                <option value="145">145 SP TO DP (Maybe it will become a shared item with DP TO SP and 9 TO 7 in the future.</option>
+                <option value="150">150 difficulty0 (not set)</option>
+                <option value="151">151 difficulty1 (easy)</option>
+                <option value="152">152 difficulty2 (normal)</option>
+                <option value="153">153 difficulty3 (hyper)</option>
+                <option value="154">154 difficulty4 (another)</option>
+                <option value="155">155 difficulty5 (insane)</option>
+                <optgroup label="　"></optgroup> <optgroup label="Original data"></optgroup>
+                <option value="160">160 7keys</option>
+                <option value="161">161 5keys</option>
+                <option value="162">162 14keys</option>
+                <option value="163">163 10keys</option>
+                <option value="164">164 9keys</option>
+                <optgroup label="　"></optgroup> <optgroup label="Final number of keys after applying all options"></optgroup>
+                <option value="165">165 7keys</option>
+                <option value="166">166 5keys</option>
+                <option value="167">167 14keys</option>
+                <option value="168">168 10keys</option>
+                <option value="169">169 9keys</option>
+                <option value="170">170 No BGA</option>
+                <option value="171">171 With BGA</option>
+                <option value="172">172 No long notes</option>
+                <option value="173">173 With long notes</option>
+                <option value="174">174 No accompanying text</option>
+                <option value="175">175 With accompanying text</option>
+                <option value="176">176 No BPM change</option>
+                <option value="177">177 BPM change</option>
+                <option value="178">178 No random command</option>
+                <option value="179">179 With random command</option>
+                <option value="180">180 Judgment very hard</option>
+                <option value="181">181 Judgment hard</option>
+                <option value="182">182 Judgment normal</option>
+                <option value="183">183 Judgment easy</option>
+                <option value="185">185 level is within the specified value (510keys is within LV9, 714keys is within LV12, 9keys is within LV42)</option>
+                <option value="186">186 Level exceeds specified value</option>
+                <option value="190">190 No STAGEFILE</option>
+                <option value="191">191 With STAGEFILE</option>
+                <option value="192">192 No BANNER</option>
+                <option value="193">193 With BANNER</option>
+                <option value="194">194 No BACKBMP</option>
+                <option value="195">195 With BACKBMP</option>
+                <option value="196">196 No replay</option>
+                <option value="197">197 With replay</option>
+                <optgroup label="　"></optgroup> <optgroup label="Currently playing"></optgroup>
+                <option value="200">200 1P AAA</option>
+                <option value="201">201 1P AA</option>
+                <option value="202">202 1P A</option>
+                <option value="203">203 1P B</option>
+                <option value="204">204 1P C</option>
+                <option value="205">205 1P D</option>
+                <option value="206">206 1P E</option>
+                <option value="207">207 1P F</option>
+                <option value="210">210 2P AAA</option>
+                <option value="211">211 2P AA</option>
+                <option value="212">212 2P A</option>
+                <option value="213">213 2P B</option>
+                <option value="214">214 2P C</option>
+                <option value="215">215 2P D</option>
+                <option value="216">216 2P E</option>
+                <option value="217">217 2P F</option>
+                <option value="220">220 AAA confirmed</option>
+                <option value="221">221 AA confirmed</option>
+                <option value="222">222 A confirmed</option>
+                <option value="223">223 B confirmed</option>
+                <option value="224">224 C confirmed</option>
+                <option value="225">225 D confirmed</option>
+                <option value="226">226 E confirmed</option>
+                <option value="227">227 F confirmed</option>
+                <option value="230">230 1P 0-10%</option>
+                <option value="231">231 1P 10-19%</option>
+                <option value="232">232 1P 20-29%</option>
+                <option value="233">233 1P 30-39%</option>
+                <option value="234">234 1P 40-49%</option>
+                <option value="235">235 1P 50-59%</option>
+                <option value="236">236 1P 60-69%</option>
+                <option value="237">237 1P 70-79%</option>
+                <option value="238">238 1P 80-89%</option>
+                <option value="239">239 1P 90-99%</option>
+                <option value="240">240 1P 100%</option>
+                <option value="241">241 1P PERFECT</option>
+                <option value="242">242 1P GREAT</option>
+                <option value="243">243 1P GOOD</option>
+                <option value="244">244 1P BAD</option>
+                <option value="245">245 1P POOR</option>
+                <option value="246">246 1P empty POOR</option>
+                <optgroup label="　"></optgroup> <optgroup label="This is for the left and right neon of the official half skin. 2PThe side too"></optgroup>
+                <option value="247">247 1P POORBGA outside display time</option>
+                <option value="248">248 1P POORBGA during display time</option>
+                <option value="250">250 2P 0-10%</option>
+                <option value="251">251 2P 10-19%</option>
+                <option value="252">252 2P 20-29%</option>
+                <option value="253">253 2P 30-39%</option>
+                <option value="254">254 2P 40-49%</option>
+                <option value="255">255 2P 50-59%</option>
+                <option value="256">256 2P 60-69%</option>
+                <option value="257">257 2P 70-79%</option>
+                <option value="258">258 2P 80-89%</option>
+                <option value="259">259 2P 90-99%</option>
+                <option value="250">250 2P 100%</option>
+                <option value="261">261 2P PERFECT</option>
+                <option value="262">262 2P GREAT</option>
+                <option value="263">263 2P GOOD</option>
+                <option value="264">264 2P BAD</option>
+                <option value="265">265 2P POOR</option>
+                <option value="266">266 2P Sky POOR</option>
+                <option value="267">267 2P POORBGA outside display time</option>
+                <option value="268">268 2P POORBGA during display time</option>
+                <option value="270">270 1P SUD+ changing</option>
+                <option value="271">271 2P SUD+ changing</option>
+                <option value="280">280 Course Stage 1</option>
+                <option value="281">281 Course Stage 2</option>
+                <option value="282">282 Course Stage 3</option>
+                <option value="283">283 Course Stage 4</option>
+                <option value="289">289 Course Stage FINAL</option>
+                <optgroup label="　"></optgroup> <optgroup label="Note for exampleSTAGE3If is the final stage、"></optgroup> <optgroup
+
+                  label="stageFINALis given priority、283on、282It will be off。)"></optgroup>
+                <option value="290">290 courses</option>
+                <option value="291">291 Nonstop</option>
+                <option value="292">292 Expert</option>
+                <option value="293">293 Dan certification</option>
+                <optgroup label="Liza"></optgroup>
+                <option value="300">300 1P AAA</option>
+                <option value="301">301 1P AA</option>
+                <option value="302">302 1P A</option>
+                <option value="303">303 1P B</option>
+                <option value="304">304 1P C</option>
+                <option value="305">305 1P D</option>
+                <option value="306">306 1P E</option>
+                <option value="307">307 1P F</option>
+                <option value="308">308 1P 0</option>
+                <option value="310">310 2P AAA</option>
+                <option value="311">311 2P AA</option>
+                <option value="312">312 2P A</option>
+                <option value="313">313 2P B</option>
+                <option value="314">314 2P C</option>
+                <option value="315">315 2P D</option>
+                <option value="316">316 2P E</option>
+                <option value="317">317 2P F</option>
+                <option value="318">318 2P 0</option>
+                <option value="320">320 Before update AAA</option>
+                <option value="321">321 Before update AA</option>
+                <option value="322">322 Before update A</option>
+                <option value="323">323 Before update B</option>
+                <option value="324">324 Before update C</option>
+                <option value="325">325 Before update D</option>
+                <option value="326">326 Before update E</option>
+                <option value="327">327 Before update F</option>
+                <option value="330">330 score updated</option>
+                <option value="331">331 MAXCOMBO updated</option>
+                <option value="332">332 Minimum B+P updated</option>
+                <option value="333">333 Trial updated</option>
+                <option value="334">334 IR ranking updated</option>
+                <option value="335">335 Score rank updated</option>
+                <option value="340">340 After update AAA</option>
+                <option value="341">341 After update AA</option>
+                <option value="342">342 After update A</option>
+                <option value="343">343 After update B</option>
+                <option value="344">344 After update C</option>
+                <option value="345">345 After update D</option>
+                <option value="346">346 After update E</option>
+                <option value="347">347 After update F</option>
+                <option value="350">350 Result flip disabled (without #FLIPRESULT command in play skin or after #DISABLEFLIP command</option>
+                <option value="351">351 Result flip enabled (with #FLIPRESULT command in play skin</option>
+                <option value="352">352 1PWIN 2PLOSE</option>
+                <option value="353">353 1PLOSE 2PWIN</option>
+                <option value="354">354 DRAW</option>
+                <optgroup label="　"></optgroup> <optgroup label="key config"></optgroup>
+                <option value="400">400 714KEYS</option>
+                <option value="401">401 9KEYS</option>
+                <option value="402">402 510KEYS</option>
+                <optgroup label="　"></optgroup> <optgroup label="others"></optgroup>
+                <option value="500">500 Beginner score does not exist in the same folder</option>
+                <option value="501">501 Normal score does not exist in the same folder</option>
+                <option value="502">502 Hyper score does not exist in the same folder</option>
+                <option value="503">503 Another score does not exist in the same folder</option>
+                <option value="504">504 Insane score does not exist in the same folder</option>
+                <option value="505">505 Beginner sheet music exists in the same folder</option>
+                <option value="506">506 Normal score exists in the same folder</option>
+                <option value="507">507 Hyper sheet music exists in the same folder</option>
+                <option value="508">508 Another score exists in the same folder</option>
+                <option value="509">509 Insane sheet music exists in the same folder</option>
+                <option value="510">510 There is one beginner score in the same folder</option>
+                <option value="511">511 One normal score exists in the same folder</option>
+                <option value="512">512 One hyper score exists in the same folder</option>
+                <option value="513">513 One other score exists in the same folder</option>
+                <option value="514">514 One nsane score exists in the same folder</option>
+                <option value="515">515 Multiple beginner scores exist in the same folder</option>
+                <option value="516">516 Multiple normal scores exist in the same folder</option>
+                <option value="517">517 Multiple hyper scores exist in the same folder</option>
+                <option value="518">518 Multiple another scores exist in the same folder</option>
+                <option value="519">519 Multiple nsane scores exist in the same folder</option>
+                <option value="520">520 level bar beginner no play</option>
+                <option value="521">521 level bar beginner failed</option>
+                <option value="522">522 level bar beginner easy</option>
+                <option value="523">523 Level bar beginner clear</option>
+                <option value="524">524 level bar beginner hardclear</option>
+                <option value="525">525 level bar beginner fullcombo</option>
+                <option value="530">530 Level bar normal no play</option>
+                <option value="531">531 Level bar normal failed</option>
+                <option value="532">532 Level bar normal easy</option>
+                <option value="533">533 Level bar normal clear</option>
+                <option value="534">534 Level bar normal hardclear</option>
+                <option value="535">535 Level bar normal fullcombo</option>
+                <option value="540">540 level bar hyper no play</option>
+                <option value="541">541 Level bar hyper failed</option>
+                <option value="542">542 level bar hyper easy</option>
+                <option value="543">543 Level bar hyper clear</option>
+                <option value="544">544 Level bar hyper hardclear</option>
+                <option value="545">545 Level bar hyper fullcombo</option>
+                <option value="550">550 level bar another no play</option>
+                <option value="551">551 Level bar another failed</option>
+                <option value="552">552 level bar another easy</option>
+                <option value="553">553 Level bar another clear</option>
+                <option value="554">554 Level bar another hardclear</option>
+                <option value="555">555 Level bar another fullcombo</option>
+                <option value="560">560 level bar insane no play</option>
+                <option value="561">561 level bar insane failed</option>
+                <option value="562">562 level bar insane easy</option>
+                <option value="563">563 level bar insane clear</option>
+                <option value="564">564 level bar insane hardclear</option>
+                <option value="565">565 level bar insane fullcombo</option>
+                <optgroup label="　"></optgroup> <optgroup label="Course selection related"></optgroup>
+                <option value="580">580 course number of stages 1 or more</option>
+                <option value="581">581 Course number of stages 2 or more</option>
+                <option value="582">582 Course number of stages 3 or more</option>
+                <option value="583">583 Course number of stages 4 or more</option>
+                <option value="584">584 Course number of stages 5 or more</option>
+                <option value="585">585 Course number of stages 6 or more</option>
+                <option value="586">586 Course number of stages 7 or more</option>
+                <option value="587">587 Course number of stages 8 or more</option>
+                <option value="588">588 Course number of stages 9 or more</option>
+                <option value="589">589 Course number of stages 10 or more</option>
+                <option value="590">590 Course selection stage 1 selected</option>
+                <option value="591">591 Course selection stage2 selected</option>
+                <option value="592">592 Course selection stage3 selected</option>
+                <option value="593">593 Course selection stage4 selected</option>
+                <option value="594">594 Course selection stage5 selected</option>
+                <option value="595">595 Course selection stage6 selected</option>
+                <option value="596">596 Course selection stage 7 selected</option>
+                <option value="597">597 Course selection stage8 selected</option>
+                <option value="598">598 Course selection stage 9 selected</option>
+                <option value="599">599 Course selection stage 10 selected</option>
+                <option value="571">571 Course selection in progress</option>
+                <option value="572">572 Not during course selection</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage1"></optgroup>
+                <option value="700">700 Course stage 1 difficulty undefined</option>
+                <option value="701">701 course stage1 difficulty1</option>
+                <option value="702">702 course stage1 difficulty2</option>
+                <option value="703">703 course stage1 difficulty3</option>
+                <option value="704">704 Course stage1 difficulty4</option>
+                <option value="705">705 course stage1 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage2"></optgroup>
+                <option value="710">710 Course stage 2 difficulty undefined</option>
+                <option value="711">711 course stage2 difficulty1</option>
+                <option value="712">712 course stage2 difficulty2</option>
+                <option value="713">713 course stage2 difficulty3</option>
+                <option value="714">714 course stage2 difficulty4</option>
+                <option value="715">715 course stage2 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage3"></optgroup>
+                <option value="720">720 Course stage 3 difficulty undefined</option>
+                <option value="721">721 course stage3 difficulty1</option>
+                <option value="722">722 course stage3 difficulty2</option>
+                <option value="723">723 course stage3 difficulty3</option>
+                <option value="724">724 course stage3 difficulty4</option>
+                <option value="725">725 course stage3 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage4"></optgroup>
+                <option value="730">730 Course stage 4 difficulty undefined</option>
+                <option value="731">731 course stage4 difficulty1</option>
+                <option value="732">732 course stage4 difficulty2</option>
+                <option value="733">733 course stage4 difficulty3</option>
+                <option value="734">734 course stage4 difficulty4</option>
+                <option value="735">735 course stage4 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="coursestage5"></optgroup>
+                <option value="740">740 Course stage 5 difficulty undefined</option>
+                <option value="741">741 course stage5 difficulty1</option>
+                <option value="742">742 course stage5 difficulty2</option>
+                <option value="743">743 course stage5 difficulty3</option>
+                <option value="744">744 course stage5 difficulty4</option>
+                <option value="745">745 course stage5 difficulty5</option>
+                <optgroup label="　"></optgroup> <optgroup label="LR2IRconnection"></optgroup>
+                <option value="600">600 Not eligible for IR</option>
+                <option value="601">601 Loading IR</option>
+                <option value="602">602 IR loading completed</option>
+                <option value="603">603 No IR player</option>
+                <option value="604">604 IR connection failure</option>
+                <option value="605">605 BAN song</option>
+                <option value="606">606 Waiting for IR update</option>
+                <option value="607">607 IR accessing</option>
+                <option value="608">608 IR Busy</option>
+                <option value="620">620 Ranking is not displayed</option>
+                <option value="621">621 Ranking displayed</option>
+                <option value="622">622 Not a ghost battle</option>
+                <option value="623">623 Ghost battle in progress (only during the final performance to result)</option>
+                <option value="624">624 It is not a situation to compare your score with that of your opponent (Currently, the ranking is displayed and the rival folder is displayed)</option>
+                <option value="625">625 This is a situation where you should compare your score with that of your opponent.</option>
+                <option value="640">640 NOT PLAYED</option>
+                <option value="641">641 FAILED</option>
+                <option value="642">642 EASY CLEARED</option>
+                <option value="643">643 NORMAL CLEARED</option>
+                <option value="644">644 HARD CLEARED</option>
+                <option value="645">645 FULL COMBO</option>
+                <option value="650">650 AAA 89</option>
+                <option value="651">651 AA 79</option>
+                <option value="652">652 A 69</option>
+                <option value="653">653 B 59</option>
+                <option value="654">654 C 49</option>
+                <option value="655">655 D 39</option>
+                <option value="656">656 E 29</option>
+                <option value="657">657 F 19</option>
+                <optgroup label="　"></optgroup> <optgroup label="900-998"></optgroup> <optgroup
+
+                  label="Used for user-defined configs for skin customization"></optgroup>
+                <option value="999">999 always false</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>#DST_NUMBER</td>
+            <td>0</td>
+            <td><input class="small" name="time2" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dstx2" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dsty2" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dstw2" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="dsth2" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="sel_min" name="acc2" onchange="gen()">
+                <optgroup label="acc">
+                  <option selected="selected" value="0">0 constant velocity</option>
+                  <option value="1">1 acceleration</option>
+                  <option value="2">2 deceleration</option>
+                  <option value="3">3 discontinuous</option>
+                </optgroup>
+              </select>
+            </td>
+            <td><input class="small" name="a2" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="r2" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="g2" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td><input class="small" name="b2" value="255" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="sel_min" name="blend2" onchange="gen()">
+                <optgroup label="blend">
+                  <option selected="selected" value="0">0 None</option>
+                  <option value="1">1 alpha</option>
+                  <option value="2">2 Additive drawing</option>
+                  <option value="3">3 Subtraction drawing</option>
+                  <option value="4">4 multiplication drawing</option>
+                  <option value="6">6 XOR</option>
+                  <option value="9">9 Multiply by the inverse value of the destination color</option>
+                  <option value="10">10 Reverse drawing</option>
+                  <option value="11">11 Multiplication with alpha channel consideration</option>
+                </optgroup>
+              </select>
+            </td>
+            <td>
+              <select class="sel_min" name="filter2" onchange="gen()">
+                <optgroup label="filter">
+                  <option selected="selected" value="0">0 None</option>
+                  <option value="1">1 Yes</option>
+                </optgroup>
+              </select>
+            </td>
+            <td><input class="small" name="angle2" value="0" onblur="gen()"
+
+                type="text"></td>
+            <td>
+              <select class="sel_min" name="center2" onchange="gen()">
+                <optgroup label="center">
+                  <option selected="selected" value="0">0 center</option>
+                  <option value="1">1 Bottom left</option>
+                  <option value="2">2 bottom</option>
+                  <option value="3">3 Bottom right</option>
+                  <option value="4">4 left</option>
+                  <option value="5">5 center</option>
+                  <option value="6">6 right</option>
+                  <option value="7">7 Top left</option>
+                  <option value="8">8 top</option>
+                  <option value="9">9 Top right</option>
+                </optgroup>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>Calculation item name</td>
+            <td>(NULL)</td>
+            <td>time2</td>
+            <td>dstx2</td>
+            <td>dsty2</td>
+            <td>dstw2</td>
+            <td>dsth2</td>
+            <td>acc2</td>
+            <td>a2</td>
+            <td>r2</td>
+            <td>g2</td>
+            <td>b2</td>
+            <td>blend2</td>
+            <td>filter2</td>
+            <td>angle2</td>
+            <td>center2</td>
+          </tr>
+        </tbody>
+      </table>
+    <ul>
+      <li>If you change the definition name from the default, a comment line (option value, timer value details, etc.) will also be generated.</li>
+      <li>Numerical calculations can be performed within each box. (Example: 40+50)<br>*All wh values ​​on the DST side are rounded off for division purposes.</li>
+      <li>Item names can be used for numerical calculations. (Example: w/div_x)<br>*Only the addition is a little strange.</li>
+    </ul>
+      <textarea onclick="this.select();" name="generator" cols="180" rows="5">//SRC definition (NULL) gr x y w h div_x div_y cycle timer num align keta
+#SRC_NUMBER 0 0 0 0 0 0 1 1 0 0 10 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NUMBER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NUMBER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea><br>
+      <p><br>
+      </p>
+      <input value="reset" type="reset"><br>
+    </form>
+    <p><br>
+    </p>
+    <div>
+      <table class="src_number_commentary" border="1" bordercolor="#c0c0c0"
+
+        cellpadding="1" cellspacing="0">
+        <tbody>
+          <tr>
+            <td style="text-align: center;">（NULL）</td>
+            <td colspan="3" valign="top">Same as #IMAGE. In the NUMBER definition, entering anything other than 0 has no meaning.</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">gr</td>
+            <td colspan="3" valign="top">Specify the image number described in the #IMAGE definition.</td>
+          </tr>
+          <tr>
+            <td style="text-align: center; vertical-align: top;">xywh</td>
+            <td valign="top">Same as IMAGE, but the NUMBER definition specifies the coordinates of the entire number to be used, and refers to it by dividing it into divs. Therefore, it is necessary to keep the width of each number the same.<br>
+              <br>*It is not possible to specify character spacing on the csv side, so please add spaces at the image production stage if necessary.</td>
+          </tr>
+          <tr>
+            <td style="text-align: center; vertical-align: top;">divx_ div_y</td>
+            <td colspan="3" valign="top">The value of SRC_NUMBER multiplied by div_x and div_y must be one of the following:<br>Multiples of 10: Character set from 0 to 9<br>Multiples of 11: character set 0-9 and back 0<br>Multiples of 24: Character set from 0 to 9, plus 0 and + sign, and 0 to 9 when the value is negative, and 0 and - sign.<br>
+              <br>The ``zero'' here refers to the 0 used to fill in the digits when the number of displayed digits is less than the specified number of digits.<br>In the sample, I made it semi-transparent to make it easier to understand, but it doesn't necessarily have to be transparent, and there is no problem even if you divide it into 11 parts and do not prepare an image.<br>If you don't want to use 0 tails in 11 divisions, it would be faster to divide it into 10 in the first place, but if you want to refer to the negative value and not display 0 tails, you can use a method that divides into 24 and makes only 0 tails transparent.<br>
+              <br>*“Multiple of ○” means that div division animation can be used.</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">cycle</td>
+            <td colspan="3" valign="top">Enter only for div division animation numerical definition. Omitted with 0. As with the IMAGE definition, specify the animation period.</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">timer</td>
+            <td colspan="3" valign="top">Specify the start timer for the div division animation (cycle value).</td>
+          </tr>
+          <tr>
+            <td style="text-align: center; vertical-align: top;">num</td>
+            <td colspan="3" valign="top">Specify what numerical data to refer to in this number definition.<br>
+              <br>*Of course, it will be difficult if you make a mistake.</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">align</td>
+            <td colspan="3" valign="top">Placement specification for numerical definition.</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">keta</td>
+            <td colspan="3" valign="top">The skin-related documentation states that ``keta is the number of digits including the +- character'', but the correct specification is ``the number of digits excluding the +- sign''.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <script>//Manipulate text box characters
+function gen(){
+
+  document.NUMBER.generator.value="";
+  var str1 = $('#NUMBER [name=kugiri]:checked').val();
+  var gr = $('#NUMBER [name=gr]').val();
+  var x = $('#NUMBER [name=x]').val();
+  var y = $('#NUMBER [name=y]').val();
+  var w = $('#NUMBER [name=w]').val();
+  var h = $('#NUMBER [name=h]').val();
+  var div_x = $('#NUMBER [name=divx]').val();
+  var div_y = $('#NUMBER [name=divy]').val();
+  var cycle = $('#NUMBER [name=cycle]').val();
+  var timer = $('#NUMBER [name=timer]').val();
+  var num = $('#NUMBER [name=num]').val();
+  var align = $('#NUMBER [name=align]').val();
+  var keta = $('#NUMBER [name=keta]').val();
+  var time = $('#NUMBER [name=time]').vdstx = $('#NUMBER [name=dstx]').val();
+  var dsty = $('#NUMBER [name=dsty]').val();
+  var dstw = $('#NUMBER [name=dstw]').val();
+  var dsth = $('#NUMBER [name=dsth]').val();
+  var acc = $('#NUMBER [name=acc]').val();
+  var a = $('#NUMBER [name=a]').val();
+  var r = $('#NUMBER [name=r]').val();
+  var g = $('#NUMBER [name=g]').val();
+  var b = $('#NUMBER [name=b]').val();
+  var blend = $('#NUMBER [name=blend]').val();
+  var filter = $('#NUMBER [name=filter]').val();
+  var angle = $('#NUMBER [name=angle]').val();
+  var center = $('#NUMBER [name=center]').val();
+  var loop = $('#NUMBER [name=loop]').val();
+  var dsttimer = $('#NUMBER [name=dsttimer]').val();
+  var op1 = $('#NUMBER [name=op1]').val();
+  var op2 = $('#NUMBER [name=op2]').val();
+  var op3 = $('#NUMBER [name=op3]').val();
+  var time2 = $('#NUMBER [name=time2]').val();
+  var dstx2 = $('#NUMBER [name=dstx2]').val();
+  var dsty2 = $('#NUMBER [name=dsty2]').val();
+  var dstw2 = $('#NUMBER [name=dstw2]').val();
+  var dsth2 = $('#NUMBER [name=dsth2]').val();
+  var acc2 = $('#NUMBER [name=acc2]').val();
+  var a2 = $('#NUMBER [name=a2]').val();
+  var r2 = $('#NUMBER [name=r2]').val();
+  var g2 = $('#NUMBER [name=g2]').val();
+  var b2 = $('#NUMBER [name=b2]').val();
+  var blend2 = $('#NUMBER [name=blend2]').val();
+  var filter2 = $('#NUMBER [name=filter2]').val();
+  var angle2 = $('#NUMBER [name=angle2]').val();
+  var center2 =$('#NUMBER [name=center2]').val();
+  var strnum = $('#NUMBER [name=num] option:selected').text();
+  
+  if($('#NUMBER [name=timer]').val() > 0) {
+    var strtimer = " timer"+$('#NUMBER [name=timer] option:selected').text();
+  }
+  else{
+    var strtimer = ""
+  }
+  if($('#NUMBER [name=dsttimer]').val() > 0) {
+    var strdsttimer = " dsttimer"+$('#NUMBER [name=dsttimer] option:selected').text();
+  }
+  else{
+    var strdsttimer = ""
+  }
+  if($('#NUMBER [name=op1]').val() > 0) {
+    var strop1 = " op"+$('#NUMBER [name=op1] option:selected').text();
+  }
+  else{
+    var strop1 = ""
+  }
+  if($('#NUMBER [name=op2]').val() > 0) {
+    var strop2 = " op"+$('#NUMBER [name=op2] option:selected').text();).t}
+  else{
+    var strop2 = ""
+  }
+  if($('#NUMBER [name=op3]').val() > 0) {
+    var strop3 = " op"+$('#NUMBER [name=op3] option:selected').text();
+  }
+  else{
+    var strop3 = ""
+  }
+   
+  var strcsv = $('#NUMBER [name=csv]').val();
+  
+  if(strcsv=="Please enter the definition name") {
+    var strcomment = ""
+  }
+  else{
+    var strcomment = "//"+strcsv+str1+"//num"+strnum+strtimer+strdsttimer+strop1+strop2+strop3+"\n"
+  }
+  document.NUMBER.generator.value=strcomment+"//SRC definition"+str1+"(NULL)"+str1+"gr"+str1+"x"+str1+"y"+str1+"w"+str1+"h"+str1+"div_x"+str1+"div_y"+str1+" cycle"+str1+"timer"+str1+"num"+str1+"align"+str1+"keta"+"\n"+"#SRC_NUMBER"+str1+"0"+str1+eval(gr)+str1+eval(x)+str1+l(h)+str1+eval(div_x)+str1+eval(div_y)+str1+eval(cycle)+str1+timer+str1+num+str1+align+str1+eval(keta)+"\n"+"//DST definition"+str1+"(NULL)"+str1+"time"+str1+"x"+str1+"y"+str1+"w"+str1 +"h"+str1+"acc"+str1+"a"+str1+"r"+str1+"g"+str1+"b"+str1+"blend"+str1+"filter"+str1+"an gle"+str1+"center"+str1+"loop"+str1+"timer"+str1+"op1"+str1+"op2"+str1+"op3"+"\n"+"#DST_ NUMBER"+str1+"0"+str1+eval(time)+str1+eval(dstx)+str1+eval(dsty)+str1+Math.round(eval(dstw))+str1+Math.round(eval(dsth))+str1+acc+str1+eval(a)+str1+eval(r)+str1+eval(g)+str1+e val(b)+str1+blend+str1+filter+str1+eval(angle)+str1+center+str1+eval(loop)+str1+dsttimer+str1+op1+str1+op2+str1+op3+"\n"+"#DST_NUMBER"+str1+"0"+str1+eval(time2)+s2)+str1+eval(dsty2)+str1+Math.round(eval(dstw2))+str1+Math.round(eval(dsth2))+str1+acc2+str1+eval(a2 )+str1+eval(r2)+str1+eval(g2)+str1+eval(b2)+str1+blend2+str1+filter2+str1+eval(angle2)+str1+center2;
+
+}+str1+filter2+str1+eval(angle2)+str1+center2;
+
+}
+
+</script>
+  </body>
+</html>

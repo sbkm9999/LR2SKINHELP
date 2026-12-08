@@ -1,0 +1,1870 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head><title>LR2 skin definition</title>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<meta name="author" content=".RED">
+<meta name="GENERATOR" content="MSHTML 8.00.6001.23520">
+<meta name="ROBOTS" content="NOINDEX,NOFOLLOW"></head>
+<body>
+<style type="text/css">
+TD, TH {
+	FONT-SIZE: 12px
+}
+.value {
+	WIDTH: 16.56%; HEIGHT: 80%; FONT-SIZE: 12px; resize: none
+}
+.template {
+	WIDTH: 14.2%; FONT-SIZE: 12px; resize: none
+}
+#wide {
+	WIDTH: 99.4%
+}
+</style>
+<font size="2">
+<p>
+<table id="wide" border="0" cellspacing="0" cellpadding="0">
+  <tbody>
+  <tr align="middle">
+    <td width="16.56%"><strong>dst option</strong></td>
+    <td width="16.56%"><strong>number</strong></td>
+    <td width="16.56%"><strong>button</strong></td>
+    <td width="16.56%"><strong>text</strong></td>
+    <td width="16.56%"><strong>timer</strong></td>
+    <td width="16.56%"><strong>others &amp; slider &amp; 
+  bargraph</strong></td></tr></tbody></table><textarea class="value" wrap="off" rows="55" cols="30" readOnly name="dst_option">0 always true
+1 The selected bar is a folder
+2 When the selected bar is
+3 The selected bar is the course
+4 Selected bar indicates new course creation
+5 Selected bar is playable (true if song, course, etc.)
+
+10 true if double or double battle
+11 true for battle
+12 True if double or battle or double battle
+13 True for ghost battle or battle
+
+20 Panel not activated
+21 When starting panel 1
+22 When starting panel 2
+23 When starting panel 3
+24 When starting panel 4
+25 When starting panel 5
+26 When starting panel 6
+27 When starting panel 7
+28 When starting panel 8
+29 When starting panel 9
+
+30 BGA normal
+31 BGA extend
+32 autoplay off
+33 autoplay on
+34 ghosts
+35 ghost OSCRATCH 2P OFF
+57 AUTOSCRATCH 2P ON
+
+60 Score cannot be saved
+61 Score saved possible
+62 Clear save impossible
+63 EASY gauge (“Easy to save” in the specifications)
+64 NORMAL gauge ("Save in normalmal" in the specifications)
+65 HARD/G-ATTACK Gauge (“Save with Hard” in the specifications)
+66 DEATH/P-ATTACK gauge (“Full controller only” in the specifications)
+
+70 The level of beginner in the same folder does not exceed the specified value (5/10keys is within LV9, 7/14keys is within LV12, 9keys is within LV42)
+71 normal
+72 hyper
+73 another
+74 insane
+75 The level of beginner in the same folder exceeds the specified value.
+76 normal
+77 hyper
+78 another
+79 insane
+
+
+80 Load incom114 C 4/9
+115D 3/9
+116 E 2/9
+117 F 1/9
+
+//Cleared option flag (gauge)
+118 GROOVE
+119 SURVIVAL
+120 SUDDEN DEATH
+121 EASY
+122 PERFECT ATTACK
+123 GOOD ATTACK
+124 undecided
+125 undecided
+
+//Cleared option flag (random)
+126 regular
+127 MIRROR
+128 RANDOM
+129 S-RANDOM
+130 SCATTER
+131 CONVERGE
+132 undecided
+133 undecided
+
+//Cleared option flag (effect)
+134 None
+135 HIDDEN
+136 SUDDEN
+137 HID+SUD
+138 undecided
+139 Undecided
+140 undecided
+141 Undecided
+
+//Other option flags
+142 AUTO SCRATCH (It will disappear if you clear it with automatic plate removal)
+143 EXTRA MODE
+144 DOUBLE BATTLE
+145 SP TO DP (Maybe it will become a shared item with DP TO SP and 9 TO 7 in t60 7keys
+161 5keys
+162 14keys
+163 10keys
+164 9keys
+
+//Final number of keys after applying all options
+//165 7keys
+//166 5keys
+//167 14keys
+//168 10keys
+//169 9keys
+
+
+
+170 No BGA
+171 With BGA
+
+172 No long notes
+173 With long notes
+
+174 No accompanying text
+175 With accompanying text
+
+176 No BPM change
+177 BPM change
+
+178 No random command
+179 With random command
+
+180 Judgment very hard
+181 Judgment hard
+182 Judgment normal
+183 Judgment easy
+
+185 Level is within the specified value (5/10keys are within LV9, 7/14keys are within LV12, 9keys are within LV42)
+186Level exceeds specified value
+
+190 No STAGEFILE
+191 With STAGEFILE
+
+192 No BANNER
+193 With BAN211 2P AA
+212 2P A
+213 2P B
+214 2P C
+215 2P D
+216 2P E
+217 2P F
+
+220 AAA confirmed
+221AA confirmed
+222 A confirmed
+223 B confirmed
+224 C confirmed
+225D confirmed
+226 E confirmed
+227 F confirmed
+
+230 1P 0-10%
+231 1P 10-19%
+232 1P 20-29%
+233 1P 30-39%
+234 1P 40-49%
+235 1P 50-59%
+236 1P 60-69%
+237 1P 70-79%
+238 1P 80-89%
+239 1P 90-99%
+240 1P 100%
+
+241 1P PERFECT
+242 1P GREAT
+243 1P GOOD
+244 1P BAD
+245 1P POOR
+246 1P empty POOR
+
+//This is for the left and right neon of the official half skin. 2P side also
+247 1P POORBGA outside display time
+248 1P POORBGA during display time
+
+250 2P 0-10%
+251 2P 10-19%
+252 2P 20-29%
+253 2P 30-39%
+254 2P 40-49%
+255 2266 2P Sky POOR
+
+267 2P POORBGA outside display time
+268 2P POORBGA during display time
+
+270 1PSUD+ changing
+271 2P SUD+ changing
+
+280 Course Stage 1
+281 Course Stage 2
+282 Course Stage 3
+283 Course Stage 4
+289 Course Stage FINAL
+(Note: For example, if STAGE3 is the final stage, stage FINAL will take priority and will be 283 on and 282 off.)
+(Although it is not currently implemented, it may be a good idea to create images for STAGE5-9 corresponding to 284-288 in advance in preparation for future expansion.
+
+290 courses
+291 Nonstop
+292 Expert
+293 Dan certification
+
+//////////////////////////////////
+//Liza
+
+300 1P AAA
+301 1P AA
+302 1P A
+303 1P B
+304 1P C
+305 1P DBO updated
+332 Minimum B+P updated
+333 Trial updated
+334 IR ranking updated
+335 Score rank updated
+
+340 After update AAA
+341 After update AA
+342 After update A
+343 After update B
+344 After update C
+345 After update D
+346 After update E
+347 After update F
+
+350 Result flip disabled (without #FLIPRESULT command in play skin or after #DISABLEFLIP command
+351 Result flip enabled (with #FLIPRESULT command in play skin
+
+352 1PWIN 2PLOSE
+353 1PLOSE 2PWIN
+354 DRAW
+
+///////////////////////////////////
+//key config
+
+400 7/14KEYS
+401 9KEYS
+402 5/10KEYS
+
+
+///////////////////////////////////
+//Other
+500 Beginner score does not exist in the same folder
+501 Normal score doesexist
+509 Insane sheet music exists in the same folder
+
+
+510 There is one beginner score in the same folder
+511 One normal score exists in the same folder
+512 One hyper score exists in the same folder
+513 One other score exists in the same folder
+514 One nsane score exists in the same folder
+
+515 Multiple beginner scores exist in the same folder
+516 Multiple normal scores exist in the same folder
+517 Multiple hyper scores exist in the same folder
+518 Multiple another scores exist inthe same folder
+519 Multiple nsane scores exist in the same folder
+
+520 level bar beginner no play
+521 level bar beginner failed
+522 level bar beginner easy
+523 Level bar beginner clear
+524 leed
+542 level bar hyper easy
+543 Level bar hyper clear
+544 Level bar hyper hardclear
+545 Level bar hyper full combo
+
+550 level bar another no play
+551 Level bar another failed
+552 level bar another easy
+553 Level bar another clear
+554 Level bar another hardclear
+555 Level bar another full combo
+
+560 level bar insane no play
+561 level bar insane failed
+562 level bar insane easy
+563 level bar insane clear
+564 level bar insane hardclear
+565 level bar insane full combo
+
+
+////////////////////////////////////
+//　Course selection related
+
+580 course number of stages 1 or more
+581 Course number of stages 2 or more
+582 Course number of stages 3 or more
+583 Course number of staage2 selected
+592 Course selection stage3 selected
+593 Course selection stage4 selected
+594 Course selection stage5 selected
+595 Course selection stage6 selected
+596 Course selection stage 7 selected
+597 Course selection stage8 selected
+598 Course selection stage 9 selected
+599 Course selection stage 10 selected
+
+571 Course selection in progress
+572 Not during course selection
+
+//course stage1
+700 Course stage 1 difficulty undefined
+701 course stage1 difficulty1
+702 course stage1 difficulty2
+703 course stage1 difficulty3
+704 Course stage1 difficulty4
+705 course stage1 difficulty5
+
+//course stage2
+710 Course stage 2 difficulty undefined
+711 course stage2 difficulty1
+71difficulty3
+724 course stage3 difficulty4
+725 course stage3 difficulty5
+
+//course stage4
+730 Course stage 4 difficulty undefined
+731 course stage4 difficulty1
+732 course stage4 difficulty2
+733course stage4 difficulty3
+734 course stage4 difficulty4
+735 course stage4 difficulty5
+
+//course stage5
+740 Course stage 5 difficulty undefined
+741 course stage5 difficulty1
+742 course stage5 difficulty2
+743 course stage5 difficulty3
+744 course stage5 difficulty4
+745 course stage5 difficulty5
+
+
+///////////////////////////////////
+//LR2IR related
+600 Not eligible for IR
+601 Loading IR
+602 IR loading completed
+603 No IR player
+604 IR connection failure
+605 BAN song
+606 WaitingNot (Currently, ranking is displayed and rival folder)
+625 This is a situation where you should compare your score with that of your opponent.
+
+
+
+
+640 NOT PLAYED
+641 FAILED
+642 EASY CLEARED
+643 NORMAL CLEARED
+644 HARD CLEANED
+645 FULL COMBO
+
+650 AAA 8/9
+651 AA 7/9
+652 A 6/9
+653 B 5/9
+654 C 4/9
+655 D 3/9
+656 E 2/9
+657 F 1/9
+
+
+
+///////////////////////////////////
+// 900-998Used for user-defined configs for skin customization
+
+
+
+/////////////////////////////////
+999 always false There is one beginner score in da
+511 One normal score exists in the same folder
+512 One hyper score exists in the same folder
+513 One other score exists in the same folder
+514 One nsane score exists in the same folder
+
+515 Multiple beginner scores exist in the same folder
+516 Multiple normal scores exist in the same folder
+517 Multiple hyper scores exist in the same folder
+518 Multiple another scores exist in the same folder
+519 Multiple nsane scores exist in the same folder
+
+520 level bar beginner no play
+521 level bar beginner failed
+522 level bar beginner easy
+523 Level bar beginner clear
+524 level bar beginner hardclear
+525 level bar beginner fullcombo
+
+530 Level bar normal no play
+531 Level bar normal failed
+532 Level bar normal easy
+533 Level bar normal clear
+534 Level bar normal hardclear
+535 Level bar normal fullcombo
+
+540 level bar hyper no play
+541 Level bar hyper failed
+542 level bar hyper easy
+543 Level bar hyper clear
+544 Level bar hyper hardclear
+545 Level bar hyper fullcombo
+
+550 level bar another no play551 Level bar another failed
+552 level bar another easy
+553 Level bar another clear
+554 Level bar another hardclear
+555 Level bar another fullcombo
+
+560 level bar insane no play
+561 level bar insane failed
+562 level bar insane easy
+563 level bar insane clear
+564 level bar insane hardclear
+565 level bar insane fullcombo
+
+
+/////////////////////////////////////
+//　Course selection related
+
+580 course number of stages 1 or more
+581 Course number of stages 2 or more
+582 Course number of stages 3 or more
+583 Course number of stages 4 or more
+584 Course number of stages 5 or more
+585 Course number of stages 6 or more
+586 Course number of stages 7 or more
+587 Course number of stages 8 or more
+588 Course number of stages 9 or more
+589 Course number of stages 10 or more
+
+590 Course selection stage 1 selected
+591 Course selection stage2 selected
+592 Course selection stage3 selected
+593 Course selection stage4 selected
+594 Course selection stage5 selected
+595 Course selection stage6 selected
+596 Course selection stage 7 selected
+597 Course selection stage8 selected
+598 Course selection stage 9 selected
+599 Course selection stage 10 selected
+
+571 Course selection in progress
+572 Not during course selection
+
+//course stage1
+700 Course stage 1 difficulty undefined
+701 course stage1 difficulty1
+702 course stage1 difficulty2
+703Course stage1 difficulty3
+704 Course stage1 difficulty4
+705 course stage1 difficulty5
+
+//course stage2
+710 Course stage 2 difficulty undefined
+711 course stage2 difficulty1
+712 course stage2 difficulty2
+713 course stage2 difficulty3
+714 course stage2 difficulty4
+715 course stage2 difficulty5
+
+//Course stage3
+720 Course stage 3 difficulty undefined
+721 course stage3 difficulty1
+722 course stage3 difficulty2
+723 course stage3 difficulty3
+724 course stage3 difficulty4
+725 course stage3 difficulty5
+
+//course stage4
+730 Course stage 4 difficulty undefined
+731 course stage4 difficulty1
+732 course stage4 difficulty2
+733 course stage4 difficulty3
+734 course stage4 difficulty4
+735 course stage4 difficulty5
+
+//course stage5
+740 Course stage 5 difficulty undefined
+741 course stage5 difficulty1
+742 course stage5 difficulty2
+743 course stage5 difficulty3
+744 course stage5 difficulty4
+745 course stage5 difficulty5
+
+
+///////////////////////////////////
+//LR2IR related
+600 Not eligible for IR
+601 Loading IR
+602 IR loading completed
+603 No IR player604 IR connection failure
+605 BAN song
+606 Waiting for IR update
+607 IR accessing
+608 IR Busy
+
+
+620 Ranking is not displayed
+621 Ranking displayed
+
+622 Not a ghost battle
+623 Ghost battle in progress (only during the final performance to result)
+
+624 It is not a situation to compare your score with that of your opponent (Currently, the ranking is displayed and the rival folder is displayed)
+625 This is a situation where you should compare your score with that of your opponent.
+
+
+
+
+640 NOT PLAYED
+641 FAILED
+642 EASY CLEARED
+643 NORMAL CLEARED
+644 HARD CLEARED
+645 FULL COMBO
+
+650 AAA 8/9
+651 AA 7/9
+652 A 6/9
+653 B 5/9
+654 C 4/9
+655 D 3/9
+656 E 2/9
+657 F 1/9
+
+
+
+///////////////////////////////////
+// 900-998
+Used for user-defined configs for skin customization
+
+
+
+/////////////////////////////////
+999 always false</textarea><textarea class="value" wrap="off" rows="55" cols="30" readOnly name="number">//play options etc.
+
+10 HS-1P
+11 HS-2P
+
+12 JUDGE TIMING
+13 DEFAULT TARGET RATE
+
+14 SUD+ / 1P
+15 SUD+ / 2P
+
+
+//Something like that
+20fps
+21 years
+22 months
+23 days
+24 hours
+25 minutes
+26 seconds
+
+//Player status etc.
+
+30 TOTAL PLAY COUNT
+31 TOTAL CLEAR COUNT
+32 TOTAL FAIL COUNT
+
+33 TOTAL PERFECT
+34 TOTAL GREAT
+35 TOTAL GOOD
+36 TOTAL BAD
+37 TOTAL POOR
+
+38 RUNNING COMBO
+39 RUNNING COMBO(MAX)
+
+40 TRIAL LEVEL
+41 TRIAL LEVEL-1 (may be used for update display)
+
+
+45 Song level of beginner score in the same folder
+46 Song level of normal score in the same folder
+47 Song level of hyper score in the same folder
+48 Song level of another score in the same folderFX1 P1
+63 FX1 P2
+64 FX2 P1
+65 FX2 P2
+
+66 PITCH
+
+//When selecting music
+70 score
+71exscore
+72 exscore theoretical value
+73 rates
+74 total notes
+75 max combo
+76 min b+p
+77 play counts
+78clear
+79 fail
+//
+80 perfect
+81 great
+82 good
+83 bad
+84 poor
+85% perfect
+86 great%
+87 good%
+88 bad%
+89% poor
+
+90 bpm max
+91 bpm
+
+92 IR rank
+93 IR totalplayer
+94 IR clear rate
+
+95 IR Differences with rivals
+
+
+
+//When playing bms
+
+//1P
+100 score
+101exscore
+102 rate
+103 rate (last two decimal places
+104 nowcombo
+105 max combo
+106 total notes
+107 groove gauge
+108 Difference with exscore2p
+110 perfect
+111 great
+112 good
+113 bad
+114 poor
+115 total rate
+116 to 24 now combo
+125 max combo
+126 total notes
+127 groove gauge
+128 Difference with exscore2p
+130 perfect
+131 great
+132 good
+133 bad
+134 poor
+135 total rate
+136 total rate (last two decimal places
+
+//120-139 is undefined as high score or ghost depending on the settings, so if you specify it on the score graph and display it
+//#DISABLEFLIP required when used in results
+150 High score current value
+151 Target current value
+152 Difference between high score and 1p score
+153 Difference between target and 1p score
+154 Difference from next rank
+155 High score rate
+156 High score rate 2 decimal places
+157 target rate
+158 Target rate 2 decimal places
+
+
+
+
+//BMS status
+160 bpm
+1(Before update)
+
+183 rate before update
+184 Before rate update (last two digits of decimal point
+
+
+
+
+//IR(for beta3 or later)
+
+200 IR TOTAL PLAYER
+201 IR TOTAL number of plays
+
+210 FAILEDNumber of people
+211 FAILED percentage
+212 EASYNumber of people
+213 EASY percentage
+214 CLEARNumber of people
+215 CLEAR percentage
+216 HARD number of people
+217 HARD percentage
+218 FULLCOMBO number of people
+219 FULLCOMBO percentage
+
+220 Time remaining until IR automatic update
+
+250 course level stage1
+251 stage2
+252 stage3
+253 stage4
+254 stage5
+
+
+//Rival when selecting music270 score
+271exscore
+272 exscore theoretical value
+273 rate
+274 total notes
+275 maxcombo
+276 min b+p
+277 play counts
+278 clear
+279 fail
+//
+280 perfect
+281 great
+282 good
+283 bad
+284 poor
+285% perfect
+286 great%
+287 good%
+288 bad%
+289% poor
+
+290 bpm max
+291 bpmmin
+
+292 IR rank
+293 IR totalplayer
+294 IR clear rateBP after update
+178 Minimum BP difference
+
+179 IR rank
+180 IR totalplayer
+181 IR clear rate
+182 IR rank (before update)
+
+183 rate before update
+184 Before rate update (last two digits of decimal point
+
+
+
+
+//IR(for beta3 or later)
+
+200 IR TOTAL PLAYER
+201 IR TOTAL number of plays
+
+210 FAILEDNumber of people
+211 FAILED percentage
+212 EASYNumber of people
+213 EASY percentage
+214 CLEARNumber of people
+215 CLEAR percentage
+216 HARD number of people
+217 HARD percentage
+218 FULLCOMBO number of people
+219 FULLCOMBO percentage
+
+220 Time remaining until IR automatic update
+
+250 course level stage1
+251 stage2
+252 stage3
+253 stage4
+254 stage5
+
+
+//Rival when selecting music
+270 score
+271exscore
+272 exscore theoretical value
+273 rate
+274 total notes
+275 maxcombo
+276 min b+p
+277 play counts
+278 clear
+279 fail
+//
+280 perfect
+281 great
+282 good
+283 bad
+284 poor
+285 perfect%
+286 great%
+287 good%
+288 bad%
+289%
+
+290 bpm max
+291 bpm min
+
+292 IR rank
+293 IR totalplayer
+294 IR clearrate</textarea><textarea class="value" wrap="off" rows="55" cols="30" readOnly name="button">////////////////////////////////
+//Panel activation button
+Click to launch the panel.
+Right-click on the panel or click the same button to exit the panel.
+
+1 panel 1 status
+off/on
+2 Panel 2 status
+off/on
+3 panel 3 states
+off/on
+4 panel 4 states
+off/on
+5 panel 5 status
+off/on
+6 panel 6 states
+off/on
+7 panel 7 status
+off/on
+8 panels 8 states
+off/on
+9 panel 9 status
+off/on
+
+////////////////////////////////
+//Song list display options
+
+10 Current score difficulty filter (overall)
+off/easy/normal/hard/expert/crazy
+11 Current number of keys filter (overall)
+off/5keys priority/7keys priority/10keys priority/14keys priority/9keys
+12 Current sort
+off/level/title/cleaFX0 FX name
+21 FX1 FX name
+22 FX2 FX name
+OFF/REVERB/DELAY/LOWPASS/HIGHPASS/FLANGER/CHORUS/DISTORTION/PITCH
+
+23 FX0
+OFF/ON
+24 FX1
+OFF/ON
+25FX2
+OFF/ON
+
+26 FX0 TARGET
+MASTER/KEY/BGM
+27 FX1TARGET
+MASTER/KEY/BGM
+28 FX2 TARGET
+MASTER/KEY/BGM
+
+//EQ button is still pending
+29 EQ
+OFF/ON
+30 EQ PRESET
+USER/FLAT/ROCK/TECHNO/DANCE/JAZZ/CLASSIC
+
+31 VOLUME CONTROL
+OFF/ON
+
+32 PITCH
+OFF/ON
+
+33 PITCH TYPE
+FREQENCY/PITCH/SPEED
+
+
+////////////////////////////////
+//play options
+
+40 gauge 1P
+41 Gauge 2P
+GROOVE/SURVIVAL/DEATH/EASY
+
+42 Random 1P
+43 Random 2P
+OFF/MIRROR/RANDOM/S-RANDOM/SCATTER
+
+44 Assist 1P
+45 Assist 2P
+OFF/AUTOSCRATCH
+
+46 Shutter
+
+
+48 ReservatHID+SUD
+
+52 Reservation
+53 Reservation
+
+
+54DP FLIP
+OFF/ON
+
+55 HS-FIX
+OFF/MAXBPM/MINBPM/AVERAGE/CONSTANT
+
+56 BATTLE
+OFF/BATTLE(VS HUMAN)/BATTLE(VS GHOST)/DOUBLE BATTLE/ONLINE BATTLE
+
+57 HS-1P
+58 HS-2P
+(Numeric change function only)
+
+
+
+70 SCOREGRAPH
+off/on
+
+71 GHOST POSITION
+off/a/b/c
+
+72 BGA
+off/on/autoplay only
+
+73 BGA SIZE
+normal/extend
+
+74 JUDGE TIMING
+(Numericchange function only)
+
+75 JUDGE TIMING AUTO ADJUST
+off/on
+
+76 DEFAULT TARGET RATE
+(Numeric change function only)
+
+77 TARGET
+(Numeric change function only)
+
+
+
+
+////////////////////////////////
+//other options
+
+80 SCREEN MODE
+full/window
+
+81 COLOR MODE
+32bit/16bit
+
+82 VSYNC
+o////////////////////////////////
+//Song selection by difficulty level
+Specify difficulty directly
+
+91 all
+92 beginning
+93 normal
+94 hyper
+95 another
+96 insane
+
+
+
+
+////////////////////////////////
+//For key config
+
+101 1P 1
+off/on
+102 1P 2
+off/on
+103 1P 3
+off/on
+104 1P 4
+off/on
+105 1P 5
+off/on
+106 1P 6
+off/on
+107 1P 7
+off/on
+108 1P 8 (9 keys only)
+off/on
+109 1P 9 (9 keys only)
+off/on
+
+110 1P SC LEFT
+off/on
+111 1P SC RIGHT
+off/on
+112 1P START
+off/on
+113 1P SELECT
+off/on
+
+121 2P 1
+off/on
+122 2P 2
+off/on
+123 2P 3
+off/on
+124 2P 4
+off/on
+125 2P5
+off/on
+126 2P 6
+off/on
+127 2P 7
+off/on
+128 2P 8 (9 keys only)
+off/on
+129 2P 9 (9 keys onlyART
+off/on
+133 2P SELECT
+off/on
+
+140 Keyboard change button (for 7 keys)
+none/1P1/1P2/1P3/1P4/1P5/1P6/1P7/1PLEFT/1PRIGHT/1PSTART/1PSELECT/2P1/2P2/2P3/2P4/2P5/2P6/2P7/2PLEFT/2PRIGHT/2PSTART/2PSELECT
+
+141 Keyboard change button (for 9 keys)
+none/1/2/3/4/5/6/7/8/9/START/SELECT
+
+142 Keyboard change button (for 5 keys)
+none/1P1/1P2/1P3/1P4/1P5/1PLEFT/1PRIGHT/1PSTART/1PSELECT/2P1/2P2/2P3/2P4/2P5/2PLEFT/2PRIGHT/2PSTART/2PSELECT
+
+143 7 key → 9 key → 5 key button
+#7/9/5
+
+
+150 KEYCONFIG SLOT #0
+off/on
+151 KEYCONFIG SLOT #1
+off/on
+152 KEYCONFIG SLOT #2
+off/on
+153 KEYCONFIG SLOT #3
+off/on
+154 KEYCONFIG SLOT #4
+off/on
+155 KEYCONFIG SLOT #5
+off/on
+156 KEYCONFIG SLOT #6
+off/oYS
+off/on
+172 SKINSELECT 14KEYS
+off/on
+173 SKINSELECT 10KEYS
+off/on
+174 SKINSELECT 9KEYS
+off/on
+175 SKINSELECT SELECT
+off/on
+176 SKINSELECT DECIDE
+off/on
+177 SKINSELECT RESULT
+off/on
+178 SKINSELECT KEYCONFIG
+off/on
+179 SKINSELECT SKINSELECT
+off/on
+180 SKINSELECT SOUNDSET
+off/on
+181 SKINSELECT THEME
+off/on
+182 SKINSELECT BATTLE7
+off/on
+183 SKINSELECT BATTLE5
+off/on
+184 SKINSELECT BATTLE9
+off/on
+185 SKINSELECT COURSE RESULT
+off/on
+
+190 SKINSELECT Skin switching button
+(Function only)
+
+200-209
+Help file display button
+The help body must be defined in advance with #HELPFILE.
+200 Start Help 1
+201 Start Help 2
+202 Start Help 3
+203 Start Help 4
+204 Help 5 stOpen the IR page in your browser. If it is full screen, it will change to window mode.
+
+220-229
+Skin customization switching button
+220 Skin customization/item 1 switching
+221 Skin customization/item 2 switching
+222 Skin customization/Item 3 switching
+223 Skin customization/item 4 switching224 Skin customization/item 5 switching
+225 Skin customization/item 6 switching
+226 Skin customization/item 7 switching
+227 Skin customization/item 8 switching
+228 Skin customization/item 9 switching
+229 Skin customization/item 10 switching
+
+230 Course selection decided
+231 Course Select Cancel
+232 Course view Start course editing
+233 Course view Delete course
+
+250 Course option: ChangChange type
+269 Overall course option Default gauge change
+251 Course options Change course gauge
+252 Course options Changing option enable/disable
+253 Course options Changing IR enable/disable
+
+260 Random course option Optimal level change
+261 Random course option Level upper limit change
+262 Random course option Change of lower level limit
+263 Random course option Change bpm fluctuation range
+264 Random course option Change bpm upper limit
+265 Random course option　Bpm lower limit change
+266 Random course option Change number of stages
+
+268 Overall course option default link behavior
+201 Start Help 2
+202 Start Help 3
+203 Start Help 4
+204 Help 5 start
+205 Start Help 6
+206 Start Help 7
+207 Start Help 8
+208 Start Help 9
+209 Start Help 10
+
+210 IR page connection button
+Open the IR page in your browser. If it is full screen, it will change to window mode.
+
+220-229
+Skin customization switching button
+220 Skin customization/item 1 switching
+221 Skin customization/item 2 switching
+222 Skin customization/Item 3 switching
+223 Skin customization/item 4 switching
+224 Skin customization/item 5 switching
+225 Skin customization/item 6 switching
+226 Skin customization/item 7 switching
+227 Skin customization/item 8 switching
+228 Skin customization/item 9 switching
+229 Skin customization/item 10 switching
+
+230 Course selection decided
+231 Course Select Cancel
+232 Course view Start course editing
+233 Course view Delete course
+
+250 Course option: Change the presence or absence of soflan
+251 Course options Change course gauge
+252 Course options Changing option enable/disable
+253 Course options Changing IR enable/disable
+
+260 Random course option Optimal level change
+261 Random course option Level upper limit change
+262 Random course option Change of lower level limit
+263 Random course option Change bpm fluctuation range
+264 Random course option Change bpm upper limit
+265 Random course option　Bpm lower limit change
+266 Random course option Change number of stages268 Overall course option Change default connection type
+269 Overall course option Default gauge change</textarea><textarea class="value" wrap="off" rows="55" cols="30" readOnly name="text">1 Target/opponent name, current rival name if in rival mode during song selection, current cursor in ranking mode
+2 Your name
+
+10 Current song title
+11 Current song subtitle
+12 Current song title + subtitle
+13 Current song genre
+14 Current Song Artist
+15 Sub-artists of the current song
+16 Current song search tag
+17 Current song play level value
+18 Difficulty category value of current song
+
+
+Please use the following for editing.
+20 Current song title
+21 Current song subtitle
+
+23 Current song genre
+24 Current Song Artist
+25 Sub-artists of the current song
+26 Search tag for current song
+27 Current song play level value
+28 Difficulty category value of current song
+29 Insa2 Difficulty #DIFFICULTY,ALL,EASY,STANDARD,HARD,EXPERT,ULTIMATE,
+
+
+63 Random 1P
+64 Random 2P
+65 gauge 1P
+66 Gauge 2P
+67 Assist 1P
+68 Assist 2P
+69 Battle
+70 flip
+71 Score graph
+72 Ghost
+73Shutter
+74 Scroll type
+
+75 BGA size
+76 BGA drawing
+
+77 Number of screen colors
+78 vsync
+79 Screen mode
+
+80 Judge automatic adjustment
+81 Replay storage method
+
+82 Trial 1st line
+83 Trial 2nd line
+
+84 Effect 1P
+85 Effect 2P
+
+
+
+100-109 Skin customization/category name
+100 Skin customization/category name 1st
+101 Skin customization/category name 2nd
+102 Skin customization/category name 3rd
+103 Skin customization/category name 4th
+104 Skin customization/category name 5th
+Mize/item name 4th
+114 Skin customization/item name 5th
+115 Skin customization/item name 6th
+116 Skin customization/item name 7th
+117 Skin customization/item name 8th
+118 Skin customization/item name 9th
+119 Skin customization/item name 10th
+
+120-129 Ranking table Player name
+120 Ranking table Player name 1st
+121 Ranking table Player name 2nd person
+122 Ranking Table Player Name 3rd
+123 Ranking table Player name 4th
+124 Ranking table Player name 5th
+125 Ranking table Player name 6th
+126 Ranking table Player name 7th
+127 Ranking table Player name 8th
+128 Ranking table Player name 9th
+129 Ranking table Player name 10th
+
+130-131 Clear string (tentative)
+130:
+131:
+
+150 Co60 course song subtitle 1stage
+161 Course song subtitle 2stage
+162 Course song subtitle 3stage
+163 Course song subtitle 4stage
+164 Course song subtitle 5stage
+165 Course song subtitle 6stage
+166 Course song subtitle 7stage
+167 Course song subtitle 8stage
+168 Course song subtitle 9stage
+169 Course song subtitle 10stage
+
+170 Course editor and course view/course name (both can be edited)
+
+171 Course option connection mode stage1-2
+172 Course option connection mode stage2-3
+173 Course option connection mode stage3-4
+174 Course option connection mode stage4-5
+175 Course option connection mode stage5-6
+176 Course option connection mode stage6-7
+177 Course option connection mode Option bpm fluctuation range
+
+194 Random course option bpm upper limit
+
+195 Random course option bpm lower limit
+
+196 Random course option Number of stages
+
+198 Overall course option Default connection type
+
+199 Overall course option default gaugeGauge type
+182 Course options Options prohibited
+183 Course Options IR
+
+
+190 Random course option Optimal level
+
+191 Random course option Level upper limit
+
+192 Random course option lower level level
+
+193 Random course table Player name
+120 Ranking table Player name 1st
+121 Ranking table Player name 2nd person
+122 Ranking Table Player Name 3rd
+123 Ranking table Player name 4th
+124 Ranking table Player name 5th
+125 Ranking table Player name 6th
+126 Ranking table Player name 7th
+127 Ranking table Player name 8th
+128 Ranking table Player name 9th
+129 Ranking table Player name 10th
+
+130-131 Clear string (tentative)
+130:
+131:
+
+150 Course editor and course view/Song title for each stage
+150 course songs tightle 1 stage
+151 Course song title 2stage
+152 Course song title 3stage
+153 Course song title 4stage
+154 Course song title 5stage
+155 Course song title 6stage
+156 Course song title 7stage
+157 Course song title 8stage
+158 Course song title 9stage
+159 Course song title 10stage
+
+160 Course editor and course view/Song subtitles for each stage
+160 course song subtitle 1stage
+161 Course song subtitle 2stage
+162 Course song subtitle 3stage
+163 Course song subtitle 4stage
+164 Course song subtitle 5stage
+165 Course song subtitle 6stage
+166 Course song subtitle 7stage
+167 Course song subtitle 8stage
+168 Course song subtitle 9stage
+169 Course song subtitle 10stage
+
+170 Course editor and course view/course name (both can be edited)
+
+171 Course option connection mode stage1-2
+172 Course option connection mode stage2-3
+173 Course option connection mode stage3-4
+174 Course option connection mode stage4-5
+175 Course option connection mode stage5-6
+176 Course option connection mode stage6-7
+177 Course option connection mode stage7-8
+178 Course option connection mode stage8-9
+179 Course option connection mode stage9-10
+
+
+
+180 Course option Soflan
+181 Course option Gauge type
+182 Course options Options prohibited
+183 Course Options IR
+
+
+190 Random course option Optimal level
+
+191 Random course option Level upper limit
+
+192 Randomcobase option level lower limit
+
+193 Random course option bpm fluctuation range
+
+194 Random course option bpm upper limit
+
+195 Random course option bpm lower limit
+
+196 Random course option Number of stages
+
+198 Overall course option Default connection type
+
+199 Overall course option default gauge</textarea><textarea class="value" wrap="off" rows="55" cols="30" readOnly name="timer">0 main timer
+Fires at the start of the scene.
+
+1 Input start timer
+It fires after the time defined by #STARTINPUT.
+
+2 Fade out timer
+Activates during fade out.
+When the time defined by #FADEOUT has passed, the scene will move to the next scene.
+
+3 Closing timer
+It operates when the store is closed.
+When the time defined by #CLOSE has passed, the scene will move to the next scene.
+
+4 character input end timer
+It will work once the character input is complete.
+It is basically used within the program, and I feel that it has little practical use on the skin side.
+
+
+
+
+10 Song list movement timer
+Activates when starting to move the song list.
+It turns off when the song list Dome end timer
+Activates when the attached text display ends.
+It turns off when you open it.
+
+17 Course selection start timer
+18 Course selection end timer
+
+
+
+21-29 Panel 1-9 launch
+It is activated when the panel 1-8 activation button is pressed.
+It turns off when the panel is closed.
+21 Launch panel 1
+22 Launch panel 2
+23 Launch panel 3
+24 Panel 4 launch
+25 Launch panel 5
+26 Panel 6 launch
+27 Launch panel 7
+28 Panel 8 launch
+29 Launch panel 9
+
+31-39 Control panel 1-9 exit
+Activates when panels 1-9 are closed.
+31 End of panel 1
+32 End of panel 2
+33 End of panel 3
+34 End of panel 4
+35 End of panel 5
+36 End of panel 6
+37 End of panel 7
+38 End of panel 8
+39 End o46 Judge Timer 1P
+47 Judge Timer 2P
+This is a timer that operates at the time of judgment.
+
+48 Full control timer 1P
+49 Full control timer 2P
+This is a timer that operates when full control is achieved.
+
+50-Bomb timer
+Activates when judged as GREAT or higher.
+50 1P Bomb Timer Dish
+51 1P bomb timer 1 key
+52 1P bomb timer 2 keys
+53 1P bomb timer 3 keys
+54 1P bomb timer 4 keys
+55 1Pbomb timer 5 keys
+56 1P bomb timer 6 keys
+57 1P bomb timer 7 keys
+58 1P bomb timer 8 keys
+59 1P bomb timer 9 keys
+
+60 2P Bomb Timer Dish
+61 2P bomb timer 1 key
+62 2P bomb timer 2 keys
+63 2P bomb timer 3 keys
+64 2P bomb timer 4 keys
+65 2P bomb timer 5 keys
+66 2P bomb timer 6 keys
+67 2P bo79 1PLN Effect Timer 9 keys
+
+80 2PLN Effect Timer Dish
+81 2PLN Effect Timer 1 key
+82 2PLN Effect Timer 2 keys
+83 2PLN Effect Timer 3 keys
+84 2PLN Effect Timer 4 keys
+85 2PLN Effect Timer 5 keys
+86 2PLN Effect Timer 6 keys
+87 2PLN Effect Timer 7 keys
+88 2PLN Effect Timer 8 keys
+89 2PLN Effect Timer 9 keys
+
+100-Key on timer
+It works when the key is turned on.
+It will stop when the key is off.
+100 1P key-on timer plate
+101 1P key-on timer 1 key
+102 1P key-on timer 2 keys
+103 1P key-on timer 3 keys
+104 1P key-on timer 4 keys
+105 1P key-on timer 5 keys
+106 1P key-on timer 6keys
+107 1P key-on timer 7 keys
+108 1P key-on timer 8 keys
+109 1P key-on timer 9 keys
+
+110 2P keStop when the key is on.
+120 1P key off timer plate
+121 1P key off timer 1 key
+122 1P key off timer 2 keys
+123 1P key off timer 3 keys
+124 1P key off timer 4 keys
+125 1P key off timer 5 keys
+126 1P key off timer 6 keys
+127 1P key off timer 7 keys
+128 1P key off timer 8 keys
+129 1P key off timer 9 keys
+
+130 2P key off timer plate
+131 2P key off timer 1 key
+132 2P key off timer 2 keys
+133 2P key off timer 3 keys
+134 2P key off timer 4 keys
+135 2P key off timer 5 keys
+136 2P key off timer 6 keys
+137 2P key off timer 7 keys
+138 2P key off timer 8 keys
+139 2P key off timer 9 keys
+
+140 Rhythm timer
+This is a timer when one beat is 1000.
+It operates at the same time as the core update timer
+It will work if you press any key after drawing the graph in the result.
+
+170Ddatabase loading timer
+171 Database load completion timer
+
+172 IR connection start timer
+173 IR Connection Success Timer
+174 IR Connection Failure Timer
+
+180 Course Editor Start Timer
+181 Course editor end timer timer
+Activates when graph drawing starts in the result.
+
+151 Result graph drawing end timer (play rank display timer)
+Activates when the graph drawing ends in the result.
+If you press the key while drawing a graph, it will skip and the timer will start running immediately.
+
+152 Result high ditimer 1P
+47 Judge Timer 2P
+This is a timer that operates at the time of judgment.
+
+48 Full control timer 1P
+49 Full control timer 2P
+This is a timer that operates when full control is achieved.
+
+50- Bomb timer
+Activates when judged as GREAT or higher.
+50 1P Bomb Timer Dish
+51 1P bomb timer 1 key
+52 1P bomb timer 2 keys
+53 1P bomb timer 3 keys
+54 1P bomb timer 4 keys
+55 1P bomb timer 5 keys
+56 1P bomb timer 6 keys
+57 1P bomb timer 7 keys
+58 1P bomb timer 8 keys
+59 1P bomb timer 9 keys
+
+60 2P Bomb Timer Dish
+61 2P bomb timer 1 key
+62 2P bomb timer 2 keys
+63 2P bomb timer 3 keys
+64 2P bomb timer 4 keys
+65 2P Bomb Timer5 keys
+66 2P bomb timer 6 keys
+67 2P bomb timer 7 keys
+68 2P bomb timer 8 keys
+69 2P bomb timer 9 keys
+
+70- Hold effect timer
+Activates when a long note hold starts and stops when the hold ends.
+70 1PLN Effect Timer Dish
+71 1PLN Effect Timer 1 key
+72 1PLN Effect Timer 2 keys
+73 1PLN Effect Timer 3 keys
+74 1PLN Effect Timer 4 keys
+75 1PLN Effect Timer 5 keys
+76 1PLN Effect Timer 6 keys
+77 1PLN Effect Timer 7 keys
+78 1PLN Effect Timer 8 keys
+79 1PLN Effect Timer 9 keys
+
+80 2PLN Effect Timer Dish
+81 2PLN Effect Timer 1 key
+82 2PLN Effect Timer 2 keys
+83 2PLN Effect Timer 3 keys
+84 2PLN Effect Timer 4 keys
+85 2PLN Effect Timer 5 keys
+86 2PLN Effect Timer 6 keys
+87 2PLN Effect Timer 7 keys
+88 2PLN Effect Timer 8 keys
+89 2PLN Effect Timer 9 keys
+
+100- Key on timer
+It works when the key is turned on.
+It will stop when the key is off.
+100 1P key-on timer plate
+101 1P key-on timer 1 key
+102 1P key-on timer 2 keys
+103 1P key-on timer 3 keys
+104 1P key-on timer 4 keys
+105 1P key-on timer 5 keys
+106 1P key-on timer 6 keys
+107 1P key-on timer 7 keys
+108 1P key-on timer 8 keys
+109 1P key-on timer 9 keys
+
+110 2P key-on timer plate
+111 2P key-on timer 1 key
+112 2P key-on timer 2 keys
+113 2P key-on timer 3 keys
+114 2P key-on timer 4 keys
+115 2P key-on timer 5 keys116 2P key-on timer 6 keys
+117 2P key-on timer 7 keys
+118 2P key-on timer 8 keys
+119 2P key-on timer 9 keys
+
+120- Key off timer
+It works when the key is turned off.
+Stop when the key is on.
+120 1P key off timer plate
+121 1P key off timer 1 key
+122 1P key off timer 2 keys
+123 1P key off timer 3 keys
+124 1P key off timer 4 keys
+125 1P key off timer 5 keys
+126 1P key off timer 6 keys
+127 1P key off timer 7 keys
+128 1P key off timer 8 keys
+129 1P key off timer 9 keys
+
+130 2P key off timer plate
+131 2P key off timer 1 key
+132 2P key off timer 2 keys
+133 2P key off timer 3 keys
+134 2P key off timer 4 keys
+135 2P key off timer 5 keys
+136 2P key off timer 6 keys
+137 2P key off timer 7 keys
+138 2P key off timer 8 keys
+139 2P key off timer 9 keys
+
+140 Rhythm timer
+This is a timer when one beat is 1000.
+It operates at the same time as the song starts.
+It is reset each time a measure changes.
+
+143 Last note timer 1P
+144 Last note timer 2P
+Activates when the last note is judged.
+
+
+
+150 Result graph drawing start timer
+Activates when graph drawing starts in the result.
+
+151 Result graph drawing end timer (play rank display timer)
+Activates when the graph drawing ends in the result.
+If you press the key while drawing a graph, it will skip and the timer will start running immediately.
+
+152 Result high score update timer
+It will work if you press any key after drawing the graph in the result.
+
+170 Database loading timer
+171 Database load completion timer172 IR connection start timer
+173 IR Connection Success Timer
+174 IR Connection Failure Timer
+
+180 Course Editor Start Timer
+181 Course editor end timer</textarea><textarea class="value" wrap="off" rows="55" cols="30" readOnly name="others &amp; slider &amp; bargraph">//number align
+0 right alignment
+1 left alignment
+2 Centered
+
+//text align
+0 left alignment
+1 Centered
+2 Right alignment
+
+//panel
+0 Not specified
+1 Only when starting panel 1
+2 Only when starting panel 2
+3 Only when starting panel 3
+4 Only when starting panel 4
+5 Only when starting panel 5
+6 Only when starting panel 6
+7 Only when starting panel 7
+8 Only when starting panel 8
+9 Only when starting panel 9
+-1 All panels are OFF
+
+//blend
+0 None
+1 alpha
+2 Additive drawing
+3 Subtraction drawing
+4 multiplication drawing
+6 XOR
+9 Multiply by the inverse value of the destination color
+10 Reverse drawing
+11 Multiplication with alpha channel consideration
+
+//special grVOLUME
+18 KEY VOLUME
+19 BGM VOLUME
+ 
+20 MASTER FX P1
+21 MASTER FX P2
+22 KEY FX P1
+23 KEY FX P2
+24 BGM FX P1
+25 BGM FX P2
+
+26 PITCH
+
+
+////bar graph
+//Information while playing
+1 song progress status
+2 songs loaded
+
+3 Level bar (maximum value is 9/12/42), if you want it to shine when it is exceeded, you should branch it with dstop185/186
+
+5 Level of the song in the beginning score in the same folder
+6 The level of the song on the normal score in the same folder
+7 Levels of songs in hyper scores in the same folder
+8 The level of the song in another score in the same folder
+9 Level of the song in the same folder's insane score
+
+
+//Score graph related
+10 1P EXSCORE
+1s // 2
+
+
+30 2P(target)PG/totalnotes
+31 2P(target)GR/totalnotes
+32 2P(target)GD/totalnotes
+33 2P(target)BD/totalnotes
+34 2P(target) PR/totalnotes
+35 2P(target) MAXCOMBO/totalnotes
+36 2P(target) SCORE/200000
+37 2P(target) exscore/totalnotes//2
+
+//For displaying score data when selecting music
+
+40 HIGHSCORE PG/totalnotes
+41 HIGHSCORE GR/totalnotes
+42 HIGHSCORE GD/totalnotes
+43 HIGHSCORE BD/totalnotes
+44 HIGHSCORE PR/totalnotes
+45 HIGHSCORE MAXCOMBO/totalnotes
+46 HIGHSCORE SCORE/200000
+47 HIGHSCORE EXSCORE/totalnotes // Level of 2-score song
+8 The level of the song in another score in the same folder
+9 Level of the song in the same folder's insane score
+
+
+//Score graph related
+10 1P EXSCORE
+11 1P EXSCORE predicted value
+12 1P HIGHSCORE current value
+13 1P HIGHSCORE final value
+14 2P(target) EXSCORE current value
+15 2P(target) EXSCORE final value
+
+//For results
+20 1P PG/totalnotes
+21 1P GR/totalnotes
+22 1P GD/totalnotes
+23 1P BD/totalnotes
+24 1P PR/totalnotes
+25 1P MAXCOMBO/totalnotes
+26 1P SCORE/200000
+27 1P EXSCORE/totalnotes // 2
+
+
+30 2P(target) PG/totalnotes
+31 2P(target) GR/totalnotes
+32 2P(target) GD/totalnotes
+33 2P(target) BD/totalnotes
+34 2P(target) PR/totalnotes
+35 2P(target) MAXCOMBO/totalnotes
+36 2P(target) SCORE/200000
+37 2P(target) exscore/totalnotes//2
+
+//For displaying score data when selecting music
+
+40 HIGHSCORE PG/totalnotes
+41 HIGHSCORE GR/totalnotes
+42 HIGHSCORE GD/totalnotes
+43HIGHSCORE BD/totalnotes
+44 HIGHSCORE PR/totalnotes
+45 HIGHSCORE MAXCOMBO/totalnotes
+46 HIGHSCORE SCORE/200000
+47 HIGHSCORE EXSCORE/totalnotes // 2</textarea></p>
+<p>
+<table id="wide" cellspacing="0" cellpadding="0">
+  <tbody>
+  <tr>
+    <td width="14.2%" colspan="2">
+      <p align="center"><strong>IMAGE definition</strong></p></td>
+    <td width="14.2%" colspan="2">
+      <p align="center"><strong>NUMBER definition</strong></p></td>
+    <td width="14.2%" colspan="2">
+      <p align="center"><strong>BUTTON definition</strong></p></td>
+    <td width="14.2%" colspan="2">
+      <p align="center"><strong>SLIDER definition</strong></p></td>
+    <td width="14.2%" colspan="2">
+      <p align="center"><strong>BARGRAPH definition</strong></p></td>
+    <td width="14.2%" colspan="2">
+      <p align="center"><strong>TEXT definition</strong></p></td>
+    <td width="14.2%" colspan="2">
+      <p align="center"><strong>ONMOUSE definition</strong></p></td></tr></tbody></table><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=image_txt>//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_IMAGE,0,0,0,0,0,0,1,1,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_IMAGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_IMAGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=number_txt>//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,num,align,keta
+#SRC_NUMBER,0,0,0,0,0,0,1,1,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_NUMBER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_NUMBER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=button_txt>//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,type,click,panel,plusonly
+#SRC_BUTTON,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BUTTON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BUTTON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=slider_txt>//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,muki,range,type,disable
+#SRC_SLIDER,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_SLIDER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_SLIDER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=bargraph_txt>//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,type,muki
+#SRC_BARGRAPH,0,0,0,0,0,0,1,1,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op1,op3
+#DST_BARGRAPH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BARGRAPH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=text_txt>//SRC definition,(NULL),font,st,align,edit,panel
+#SRC_TEXT,0,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,size,acc,a,r,g,b,blend,filter,(NULL),(NULL),loop,timer,op1,op2,op3
+#DST_TEXT,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_TEXT,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=onmouse_txt>//SRC definition,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,panel,x2,y2,w2,h2
+#SRC_ONMOUSE,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0
+//DST definition,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_ONMOUSE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_ONMOUSE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0</textarea><br>
+<textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=image_csv>//SRC definition (NULL) gr x y w h div_x div_y cycle time
+#SRC_IMAGE 0 0 0 0 0 0 1 1 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_IMAGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_IMAGE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=number_csv>//SRC definition (NULL) gr x y w h div_x div_y cycle timer num align keta
+#SRC_NUMBER 0 0 0 0 0 0 1 1 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_NUMBER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_NUMBER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=button_csv>//SRC definition (NULL) gr x y w h div_x div_y cycle timer type click panel plusonly
+#SRC_BUTTON 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_BUTTON 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BUTTON 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=slider_csv>//SRC definition (NULL) gr x y w h div_x div_y cycle timer muki range type disable
+#SRC_SLIDER 0 0 0 0 0 0 1 1 0 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_SLIDER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_SLIDER 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=bargraph_csv>//SRC definition (NULL) gr x y w h div_x div_y cycle timer type muki
+#SRC_BARGRAPH 0 0 0 0 0 0 1 1 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op1 op3
+#DST_BARGRAPH 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_BARGRAPH 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=text_csv>//SRC definition (NULL) font st align edit panel
+#SRC_TEXT 0 0 0 0 0 0
+//DST definition (NULL) time x y w size acc a r g b blend filter (NULL) (NULL) loop timer op1 op2 op3
+#DST_TEXT 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_TEXT 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea><textarea class="template" onclick="this.select();" wrap=off cols=10 readOnly name=onmouse_csv>//SRC definition (NULL) gr x y w h div_x div_y cycle timer panel x2 y2 w2 h2
+#SRC_ONMOUSE 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0
+//DST definition (NULL) time x y w h acc a r g b blend filter angle center loop timer op1 op2 op3
+#DST_ONMOUSE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0 0 0 0 0 0
+#DST_ONMOUSE 0 0 0 0 0 0 0 255 255 255 255 0 0 0 0</textarea></p></font></body></html>
