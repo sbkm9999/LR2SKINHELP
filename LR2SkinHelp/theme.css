@@ -1,0 +1,126 @@
+html {
+    color-scheme: dark;
+    background: #0b0b10;
+}
+
+body {
+    margin: 12px;
+    background: #0b0b10;
+    color: #dedee8;
+    font: 14px/1.55 "Segoe UI", Arial, sans-serif;
+}
+
+#main,
+#footer {
+    position: static;
+}
+
+#footer {
+    width: auto;
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid #494754;
+}
+
+#main {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+#main li {
+    margin-bottom: 14px;
+}
+
+a:link {
+    color: #b6a8ff;
+}
+
+a:visited {
+    color: #a293df;
+}
+
+a:hover,
+a:focus {
+    color: #d3cbff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: #f0eff7;
+    line-height: 1.3;
+}
+
+h1 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #49465d;
+}
+
+h3 {
+    background: #191923;
+    border: 1px solid #39374b;
+    border-left: 4px solid #8274c6;
+    border-radius: 2px;
+}
+
+table {
+    border-color: #494754;
+}
+
+td,
+th {
+    padding: 5px 7px;
+    border-color: #494754;
+}
+
+tr:nth-child(even) {
+    background: #13131b;
+}
+
+textarea,
+input,
+select,
+button {
+    background: #15151e;
+    color: #e5e4ed;
+    border: 1px solid #555267;
+    font: inherit;
+}
+
+textarea {
+    padding: 6px;
+}
+
+textarea.template,
+textarea.value {
+    font-family: Consolas, "Courier New", monospace;
+    line-height: 1.45;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    outline: 2px solid #8274c6;
+    outline-offset: 1px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #494754;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.caution {
+    color: #e5c984;
+}
+
+div#important {
+    background: #15151e;
+    border-left: 3px solid #8274c6;
+}
